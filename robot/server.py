@@ -396,6 +396,100 @@ def review_continuity(job):
         save(job)
 
 
+TABLE = RUNS / "_table"
+tables: dict[str, dict] = {}
+
+TABLE_SYS = """You are a first assistant director doing a table read before a previs shoot. You see the opening frame
+of one shot (and its planned end frame when there is one) and the script for that shot. The shot will be generated as
+ONE continuous take of about five seconds that starts exactly on the opening frame, with one camera setup: the camera
+can move a little (pan, tilt, push in) but cannot cut or jump to another place.
+Find problems that will waste takes:
+- "already_done": the opening frame already shows an action the script says happens during the shot.
+- "other_setup": a beat needs a view this camera cannot reach in one take (inside versus outside, an insert of
+  something out of frame, another place).
+- "too_much": more distinct beats than fit in the length.
+- "frame_mismatch": the opening frame contradicts the script (missing character or prop, wrong place, wrong state).
+- "end_mismatch": the planned end frame cannot be reached from the opening frame in one take.
+- "unfilmable": something a silent camera cannot show (what a line of dialogue says, a thought, a sound).
+Report at most 3 issues, the ones most likely to waste takes, most important first. Ignore small things: left/right
+layout differences from the camera note, exact colours, prop details, and dialogue (assume lines are added in sound;
+only the visible reaction matters). Do not invent problems. A shot that is fine is "ready". Return JSON only:
+{"verdict": "ready"|"risky"|"blocked", "issues": [{"type": one of the above, "what": short phrase, "fix": short suggestion}],
+ "summary": one sentence}
+"blocked": at least one scripted beat cannot be delivered as written. "risky": likely to need several takes."""
+
+CUT_SYS = CONT_SYS.replace("A is the last frame of one shot as\nrehearsed.", "A is the planned last frame of one shot.")
+
+
+def _local_frame(story, name, url):
+    out = TABLE / story / f"{name}.jpg"
+    if not out.exists():
+        out.parent.mkdir(parents=True, exist_ok=True)
+        raw = out.with_suffix(".src")
+        raw.write_bytes(requests.get(url, timeout=120).content)
+        to_jpeg(raw, out)
+        raw.unlink()
+    return out
+
+
+def table_read(story):
+    """Read the whole film before shooting anything: is each shot doable from its opening frame, and does each planned
+    end frame cut cleanly into the next opening frame? Uses no generations."""
+    t = tables[story]
+    try:
+        film = scriptstudio.film(story)
+        shots = [s for s in film["shots"] if s.get("start_frame")]
+        t.update(title=film["title"], total=len(shots), done=0)
+
+        def one(s):
+            start = _local_frame(story, s["id"], s["start_frame"])
+            end = _local_frame(story, s["id"] + "_end", s["end_frame"]) if s.get("end_frame") else None
+            content = [{"type": "text", "text": "Opening frame"}, img_block(start.read_bytes())]
+            if end:
+                content += [{"type": "text", "text": "Planned end frame"}, img_block(end.read_bytes())]
+            content.append({"type": "text", "text": f"Shot {s['id']} ({s.get('shot_type')}), {s.get('duration_s')} s\n"
+                            f"Scripted action: {s['action']}\nCamera: {s.get('camera')}\n"
+                            f"Checklist: {'; '.join(s.get('qc') or [])}"})
+            try:
+                r = ask_json(content, TABLE_SYS, 1500)
+            except Exception as e:
+                r = {"verdict": "risky", "issues": [], "summary": f"table read failed: {type(e).__name__}"}
+            r.update(frame=f"/runs/_table/{story}/{s['id']}.jpg", end=f"/runs/_table/{story}/{s['id']}_end.jpg" if end else None)
+            t["shots"][s["id"]] = r
+            t["done"] += 1
+
+        list(pool.map(one, shots))
+        t["phase"] = "checking the cuts"
+
+        def cut(pair):
+            a, b = pair
+            try:
+                c = ask_json([{"type": "text", "text": f"A: planned last frame of shot {a['id']}"},
+                              img_block((TABLE / story / f"{a['id']}_end.jpg").read_bytes()),
+                              {"type": "text", "text": f"B: planned first frame of shot {b['id']}"},
+                              img_block((TABLE / story / f"{b['id']}.jpg").read_bytes()),
+                              {"type": "text", "text": f"Shot {a['id']} action: {a['action']}\nShot {b['id']} action: {b['action']}"}],
+                             CUT_SYS, 1500)
+                c["into"] = b["id"]
+                t["cuts"][a["id"]] = c
+            except Exception:
+                pass
+
+        pairs = [(a, b) for a, b in zip(film["shots"], film["shots"][1:])
+                 if a.get("end_frame") and b.get("start_frame") and a.get("start_frame")]
+        list(pool.map(cut, pairs))
+        t["status"], t["phase"] = "done", ""
+    except Exception as e:
+        t["status"], t["phase"] = "error", f"{type(e).__name__}: {e}"[:300]
+    (TABLE / f"{story}.json").write_text(json.dumps(t))
+
+
+def get_table(story):
+    if story not in tables and (TABLE / f"{story}.json").exists():
+        tables[story] = json.loads((TABLE / f"{story}.json").read_text())
+    return tables.get(story)
+
+
 def finish_script(job):
     stitch(job)
     full = sum(1 for s in job["steps"] if s["chosen"] and not s.get("partial"))
@@ -411,29 +505,47 @@ def finish_script(job):
 def script_loop(job):
     """Rehearse scripted shots one by one. Each shot opens on its own start frame from Script Studio."""
     try:
+        table = (get_table(job["film"]["story"]) or {}).get("shots", {})
+        work = []
         for shot in job["shots"]:
             step = {"i": len(job["steps"]) + 1, "shot_id": shot["id"], "state": shot["state"], "rollouts": [],
                     "chosen": None, "action": None, "brief": shot["action"], "qc": shot.get("qc") or [],
-                    "camera": shot.get("camera"), "n": shot.get("n"), "end": shot.get("end")}
+                    "camera": shot.get("camera"), "n": shot.get("n"), "end": shot.get("end"),
+                    "table": table.get(shot["id"])}
             job["steps"].append(step)
+            work.append((step, shot))
+        finished = []
+
+        def phase(msg=None):
+            job["status"] = "running"
+            job["phase"] = f"{len(finished)} of {len(work)} shots rehearsed" + (f" · {msg}" if msg else "")
+            save(job)
+
+        def one(pair):
+            step, shot = pair
             image = abs_path(step["state"]).read_bytes()
-            critiques, ok = [], []
+            critiques = []
+            blocked = (step.get("table") or {}).get("verdict") == "blocked"
             for attempt in (1, 2):
-                job["status"], job["phase"] = "running", f"shot {shot['id']}: writing takes" + (" (rewrite after rejected takes)" if attempt == 2 else "")
-                save(job)
+                phase(f"{shot['id']}: writing takes" + (" again after rejected takes" if attempt == 2 else ""))
                 beats, cands = propose_takes(image, shot, critiques)
                 if not step.get("beats"):
                     step["beats"] = beats[:4]
                 scs = [new_sc(job, step, "candidate", "success", c) for c in cands]
-                job["phase"] = f"shot {shot['id']}: shooting {len(scs)} takes in the world model"
-                save(job)
+                phase(f"{shot['id']}: shooting {len(scs)} takes")
                 simulate_all(job, scs)
-                ok = [sc for sc in scs if passed(sc["versions"][-1])]
-                if ok:
+                if any(passed(sc["versions"][-1]) for sc in scs):
+                    break
+                if blocked:      # the table read already said this shot cannot be done as written: do not pay for a rewrite
+                    step["skipped_rewrite"] = True
                     break
                 critiques = [critique(sc) for sc in scs]
             pick_take(step, shot["id"])
-            save(job)
+            finished.append(shot["id"])
+            phase()
+
+        with ThreadPoolExecutor(max_workers=2) as two:
+            list(two.map(one, work))
         job["phase"] = "checking continuity between shots"
         save(job)
         review_continuity(job)
@@ -525,6 +637,22 @@ def script(story: str):
         raise HTTPException(502, f"Script Studio: {e}"[:300])
 
 
+@app.post("/api/scripts/{story}/tableread")
+def start_table(story: str, fresh: bool = False):
+    t = get_table(story)
+    if t and not fresh and t.get("status") in ("running", "done"):
+        return t
+    tables[story] = {"story": story, "status": "running", "phase": "reading every shot", "done": 0, "total": 0,
+                     "shots": {}, "cuts": {}}
+    threading.Thread(target=table_read, args=(story,), daemon=True).start()
+    return tables[story]
+
+
+@app.get("/api/scripts/{story}/tableread")
+def read_table(story: str):
+    return get_table(story) or {"story": story, "status": "none", "shots": {}, "cuts": {}}
+
+
 class ScriptJob(BaseModel):
     story: str
     shots: list[str]
@@ -533,7 +661,7 @@ class ScriptJob(BaseModel):
 @app.post("/api/script_jobs")
 def create_script_job(body: ScriptJob):
     film = scriptstudio.film(body.story)
-    picked = [s for s in film["shots"] if s["id"] in body.shots and s["start_frame"]][:4]
+    picked = [s for s in film["shots"] if s["id"] in body.shots and s["start_frame"]][:8]
     if not picked:
         raise HTTPException(400, "no shots with a start frame selected")
     jid = time.strftime("%H%M%S-") + uuid.uuid4().hex[:4]
@@ -749,6 +877,42 @@ def demo():
     return {"id": jid if jid and (RUNS / jid / "job.json").exists() else None}
 
 
+def notes_md(job):
+    """Script supervisor's notes for a script run, as markdown."""
+    out = [f"# Previs notes: {job['goal']}", "", job.get("phase", ""), ""]
+    for s in job["steps"]:
+        if not s.get("shot_id"):
+            continue
+        cands = [r for r in s["rollouts"] if r["kind"] == "candidate" and r["versions"][-1].get("verdict")]
+        ok = sum(1 for r in cands if passed(r["versions"][-1]))
+        out += [f"## {s['shot_id']}", "", f"Script: {s['brief']}", "",
+                f"- Takes: {ok} of {len(cands)} pass every check. Chosen: {s.get('action') or 'none'}"]
+        t = s.get("table")
+        if t:
+            out.append(f"- Table read: {t['verdict']}. {t.get('summary', '')}")
+            out += [f"  - {i['type']}: {i['what']} (fix: {i.get('fix', '')})" for i in t.get("issues", [])]
+        miss = {}
+        for r in cands:
+            for c in r["versions"][-1]["verdict"].get("checks", []):
+                if c["pass"] is False:
+                    miss[c["item"]] = miss.get(c["item"], 0) + 1
+        out += [f"- Missed in {n} of {len(cands)} takes: {item}" for item, n in sorted(miss.items(), key=lambda x: -x[1])]
+        if s.get("end_match"):
+            out.append(f"- Lands on the planned end frame: {round(s['end_match'].get('match', 0) * 100)}%. {s['end_match'].get('summary', '')}")
+        c = s.get("continuity")
+        if c:
+            out.append(f"- Cut into {c['into']}: " + ("continuity holds" if c.get("ok") else "; ".join(
+                f"{b['severity']}: {b['what']}" for b in c.get("breaks", []))))
+        out.append("")
+    return "\n".join(out)
+
+
+@app.get("/api/jobs/{jid}/notes")
+def notes(jid: str):
+    from fastapi.responses import PlainTextResponse
+    return PlainTextResponse(notes_md(get(jid)), media_type="text/markdown")
+
+
 @app.get("/api/jobs/{jid}/export")
 def export(jid: str):
     """Dataset zip: every simulated rollout (latest finished version) with its judged label."""
@@ -775,6 +939,8 @@ def export(jid: str):
                              "checks": vd.get("checks"), "shot": s.get("shot_id"),
                              "summary": vd.get("summary"), "chosen_for_plan": sc["id"] == s["chosen"],
                              "source": sc["kind"], "seed": sc["seed"], "caption": ver.get("caption")})
+        if job.get("mode") == "script":
+            z.writestr("notes.md", notes_md(job))
         z.writestr("labels.jsonl", "\n".join(json.dumps(r) for r in rows) + "\n")
         z.writestr("plan.json", json.dumps({"goal": job["goal"], "status": job["status"], "phase": job["phase"],
                                             "constraints": job["constraints"],

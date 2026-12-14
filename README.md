@@ -55,6 +55,17 @@ Tick up to four shots and press "Rehearse selected shots". For each shot:
 - the take that passes everything goes into the cut. If none does, the closest take is used and marked
   "closest take, k of m checks", with the missing items listed.
 
+### Film board and table read
+
+Loading a story opens a **film board**: every shot of the script by scene, on its opening frame. **Table read** checks
+the whole film before any take is shot (it uses no generations): is each shot doable from its opening frame in one
+take, and does each planned end frame cut cleanly into the next opening frame? Shots are marked ready, risky or
+blocked, with the reason (already in the opening frame, needs another camera setup, too much for one take, and so on).
+
+Select shots, or a whole scene (up to 8 shots a run), and rehearse them. Two shots are rehearsed at a time. A shot the
+table read marked blocked does not get a rewrite round. `GET /api/jobs/<id>/notes` returns the script supervisor's
+notes as markdown; the export zip includes them as `notes.md`.
+
 Saved example: `http://localhost:8004/#162529-b049` (shots S09 and S21, itemised review).
 
 ## Scenes and characters

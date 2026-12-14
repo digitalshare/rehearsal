@@ -105,6 +105,16 @@
   .tally { min-width:260px; } .segs { display:flex; gap:3px; } .segs i { flex:1; height:14px; border-radius:3px; max-width:26px; }
   .leg { display:flex; gap:12px; font-size:11px; color:var(--dim); margin-top:5px; } .leg i { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:4px; }
   .plan { grid-template-columns:minmax(320px, 520px) 1fr !important; }
+  .bpanel { margin-bottom:16px; } .bhead { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+  .bscene { display:flex; align-items:center; gap:10px; margin:14px 0 8px; } .bscene button { padding:2px 9px; font-size:11px; }
+  .bgrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:10px; }
+  .bcard { background:#12161c; border:2px solid var(--line); border-radius:9px; overflow:hidden; cursor:pointer; position:relative; }
+  .bcard.on { border-color:var(--accent, #5aa0ff); box-shadow:0 0 0 2px #5aa0ff55; } .bcard.off { opacity:.4; cursor:default; }
+  .bcard img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; background:#000; }
+  .bcard .verd { width:24px; height:24px; font-size:14px; } .bcard.r img { filter:saturate(.6); }
+  .bbody { padding:6px 8px 8px; display:flex; flex-wrap:wrap; gap:4px; } .bbody em { font-style:normal; font-size:11px; color:var(--dim); width:100%; line-height:1.3; }
+  .bbody .chip { font-size:10px; padding:2px 7px; white-space:normal; }
+  .bcut { font-size:10px; font-weight:700; padding:3px 8px; text-align:right; } .bcut.g { color:var(--ok); } .bcut.y { color:var(--warn); background:#40300f55; }
   .empty { color:var(--dim); padding:60px 20px; text-align:center; max-width:640px; margin:0 auto; }
   small { color:var(--dim); } a { color:var(--acc); }
 </style>
@@ -130,6 +140,7 @@
     <div id="history"><small>none yet</small></div>
   </div>
   <div>
+    <div id="board"></div>
     <div class="bar" id="bar"></div>
     <div id="plan"></div>
     <div id="steps-out"><div class="empty">Pick a scene, give the robot a job and press Rehearse.<br><br>The job is broken into shots. For every shot the planner writes three takes, FastPAN2 simulates each one from where the last shot ended, and a vision model reviews every take for mishaps and impossible physics. The best clean take goes into the final cut, which is the robot's verified plan. Rejected takes and deliberate outtakes become labelled training data. If no take passes, the robot does not move.</div></div>
@@ -153,24 +164,61 @@ async function init() {
   if (location.hash.length > 1) load(location.hash.slice(1));
   else { const d = await (await fetch("/api/demo")).json(); if (d.id) load(d.id); }
 }
+// ---------- film board: the whole script at a glance, table read before any take is shot ----------
+let film = null, table = null, picked = new Set(), ttimer = null, boardOpen = true;
+const TYPES = {already_done:"already in the opening frame", other_setup:"needs another camera setup", too_much:"too much for one take",
+  frame_mismatch:"opening frame contradicts script", end_mismatch:"end frame out of reach", unfilmable:"camera can't show it"};
 $("loadscript").onclick = async () => {
   $("script").innerHTML = '<div class="row" style="margin-top:8px"><div class="spin"></div><small>Reading Script Studio…</small></div>';
-  const r = await fetch("/api/scripts/" + encodeURIComponent($("story").value.trim()));
+  const story = $("story").value.trim();
+  const r = await fetch("/api/scripts/" + encodeURIComponent(story));
   if (!r.ok) { $("script").innerHTML = `<small style="color:var(--bad)">${esc((await r.json()).detail)}</small>`; return; }
-  const f = await r.json();
-  $("script").innerHTML = `<div style="margin-top:8px"><b>${esc(f.title)}</b><br><small>${esc(f.logline || "")}</small></div>
-    <div class="shots">${f.shots.map(x => `<label class="shot" style="text-transform:none;letter-spacing:0;margin:0"><input type="checkbox" value="${x.id}" ${x.start_frame ? "" : "disabled"}>
-      <img loading="lazy" src="${x.start_frame || ""}"><div><b>${x.id} · ${esc(x.shot_type || "")}</b><span>${esc(x.action)}</span></div></label>`).join("")}</div>
-    <div class="row" style="margin-top:8px"><button id="goscript">Rehearse selected shots</button><small>the script is the robot&rsquo;s job: up to 4 shots, 3 takes each</small></div>`;
-  $("goscript").onclick = async () => {
-    const shots = [...$("script").querySelectorAll("input:checked")].map(c => c.value).slice(0, 4);
-    if (!shots.length) return;
-    $("goscript").disabled = true;
-    const r = await fetch("/api/script_jobs", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({story: f.story, shots})});
-    if (!r.ok) { alert((await r.json()).detail); $("goscript").disabled = false; return; }
-    job = await r.json(); reset(); poll(); $("goscript").disabled = false;
-  };
+  film = await r.json(); picked = new Set(); boardOpen = true;
+  table = await (await fetch(`/api/scripts/${encodeURIComponent(story)}/tableread`)).json();
+  $("script").innerHTML = `<small>${esc(film.title)} · ${film.shots.length} shots on the film board →</small>`;
+  board(); if (table.status === "running") tpoll();
 };
+async function tpoll() {
+  clearTimeout(ttimer);
+  table = await (await fetch(`/api/scripts/${encodeURIComponent(film.story)}/tableread`)).json();
+  board(); if (table.status === "running") ttimer = setTimeout(tpoll, 1500);
+}
+function board() {
+  const el = $("board"); if (!film) { el.innerHTML = ""; return; }
+  const T = table?.shots || {}, C = table?.cuts || {}, read = table?.status === "done";
+  const n = {ready:0, risky:0, blocked:0}; Object.values(T).forEach(x => n[x.verdict] = (n[x.verdict] || 0) + 1);
+  const breaks = Object.values(C).filter(c => !c.ok).length;
+  const scenes = []; film.shots.forEach(x => { let g = scenes.find(y => y.name === x.scene); if (!g) scenes.push(g = {name: x.scene, shots: []}); g.shots.push(x); });
+  const cardOf = x => { const t = T[x.id], c = C[x.id];
+    const v = t ? (t.verdict === "ready" ? "g" : t.verdict === "blocked" ? "r" : "y") : "";
+    return `<div class="bcard ${v} ${picked.has(x.id) ? "on" : ""} ${x.start_frame ? "" : "off"}" data-id="${x.id}" title="${esc(x.action)}${t ? "\n\nTable read: " + esc(t.summary || "") : ""}">
+      <div class="media"><img loading="lazy" src="${t?.frame || x.start_frame || ""}"><div class="tag">${x.id}</div>
+        ${t ? `<div class="verd ${v}">${t.verdict === "ready" ? "✓" : t.verdict === "blocked" ? "✗" : "!"}</div>` : ""}</div>
+      <div class="bbody"><em>${esc(short(x.action, 74))}</em>
+        ${(t?.issues || []).map(i => `<span class="chip ${t.verdict === "blocked" ? "r" : "y"}" title="${esc(i.what)} — fix: ${esc(i.fix || "")}">${esc(TYPES[i.type] || i.type)}</span>`).join("")}</div>
+      ${c ? `<div class="bcut ${c.ok ? "g" : "y"}" title="${esc(c.summary || "")}${(c.breaks || []).map(b => "\n" + b.severity + ": " + b.what).join("")}">${c.ok ? "cut ✓" : "cut: " + (c.breaks || []).length + " break" + ((c.breaks || []).length === 1 ? "" : "s")}</div>` : ""}
+    </div>`; };
+  el.innerHTML = `<div class="panel bpanel">
+    <div class="bhead"><div><label style="margin:0">Film board</label><b style="font-size:17px">${esc(film.title)}</b></div>
+      ${read ? `<div class="tally"><div class="segs">${film.shots.map(x => `<i class="${T[x.id] ? (T[x.id].verdict === "ready" ? "g" : T[x.id].verdict === "blocked" ? "r" : "y") : ""}" style="background:${T[x.id] ? "" : "#2a313c"}"></i>`).join("")}</div>
+        <div class="leg"><span><i class="g"></i>${n.ready} ready</span><span><i class="y"></i>${n.risky} risky</span><span><i class="r"></i>${n.blocked} blocked</span><span>✂ ${breaks} of ${Object.keys(C).length} cuts break</span></div></div>` : ""}
+      <div class="row">${table?.status === "running" ? `<div class="spin"></div><small>table read ${table.done || 0}/${table.total || "…"} ${esc(table.phase || "")}</small>`
+        : `<button class="ghost" id="tread">${read ? "Table read again" : "Table read · no takes spent"}</button>`}
+        <button id="goscript" ${picked.size ? "" : "disabled"}>Rehearse ${picked.size || ""} shot${picked.size === 1 ? "" : "s"}</button>
+        <button class="ghost" id="btoggle">${boardOpen ? "Hide" : "Show"}</button></div></div>
+    ${boardOpen ? scenes.map((g, k) => `<div class="bscene"><b>${esc(g.name || "Scene " + (k + 1))}</b><button class="ghost bsel" data-k="${k}">select scene</button></div>
+      <div class="bgrid">${g.shots.map(cardOf).join("")}</div>`).join("") + `<small style="display:block;margin-top:10px">Click shots to select them (up to 8 a run). The table read checks every opening frame against its script and every planned cut, before any take is shot.</small>` : ""}</div>`;
+  el.querySelectorAll(".bcard:not(.off)").forEach(c => c.onclick = () => { const id = c.dataset.id; picked.has(id) ? picked.delete(id) : picked.size < 8 && picked.add(id); board(); });
+  el.querySelectorAll(".bsel").forEach(b => b.onclick = () => { picked = new Set(scenes[+b.dataset.k].shots.filter(x => x.start_frame).slice(0, 8).map(x => x.id)); board(); });
+  $("btoggle").onclick = () => { boardOpen = !boardOpen; board(); };
+  if ($("tread")) $("tread").onclick = async () => { table = await (await fetch(`/api/scripts/${encodeURIComponent(film.story)}/tableread${read ? "?fresh=true" : ""}`, {method:"POST"})).json(); board(); tpoll(); };
+  $("goscript").onclick = async () => {
+    $("goscript").disabled = true;
+    const r = await fetch("/api/script_jobs", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({story: film.story, shots: [...picked]})});
+    if (!r.ok) { alert((await r.json()).detail); $("goscript").disabled = false; return; }
+    job = await r.json(); boardOpen = false; board(); reset(); poll();
+  };
+}
 function pick(n) { scene = n; $("file").value = ""; $("scenes").querySelectorAll("img").forEach(i => i.classList.toggle("on", i.dataset.n === n)); if (GOALS[n]) $("goal").value = GOALS[n]; }
 $("file").onchange = () => { $("scenes").querySelectorAll("img").forEach(i => i.classList.remove("on")); };
 
@@ -236,7 +284,7 @@ function render() {
     const hs = JSON.stringify([s.chosen, s.mining, s.state, s.no_take, s.action]);
     if (sig["h" + s.i] !== hs) { sig["h" + s.i] = hs;
       el.querySelector(".shead").innerHTML = `<img src="${s.state}"><div style="flex:1"><h2>Shot ${s.shot_id || s.i}${s.action ? " — " + esc(s.action.replace(/^S\d+: /, "")) : ""}${s.no_take ? ' <span class="badge r">no clean take</span>' : ""}</h2>
-        <small>${s.shot_id ? "Opens on the script's own start frame" : s.i === 1 ? "Opens on the scene photo" : "Opens on the last frame of shot " + (s.i - 1) + "'s chosen take"}</small></div>
+        <small>${s.table?.issues?.length ? s.table.issues.map(i => `<span class="chip ${s.table.verdict === "blocked" ? "r" : "y"}" title="${esc(i.what)} — fix: ${esc(i.fix || "")}">table read: ${esc(TYPES[i.type] || i.type)}</span>`).join(" ") + (s.skipped_rewrite ? ' <span class="chip">no rewrite round spent</span>' : "") : s.shot_id ? "Opens on the script's own start frame" : s.i === 1 ? "Opens on the scene photo" : "Opens on the last frame of shot " + (s.i - 1) + "'s chosen take"}</small></div>
         ${s.chosen && s.rollouts.some(r => r.kind === "candidate" && r.id !== s.chosen) ? `<button class="ghost fcmp">Side by side</button>` : ""}
         ${s.chosen ? `<button class="ghost fmine" ${s.mining ? "disabled" : ""}>${s.mining ? "Shooting outtakes…" : "Shoot outtakes: how could this fail?"}</button>` : ""}`;
       const cb = el.querySelector(".fcmp"); if (cb) cb.onclick = async () => { cb.disabled = true; cb.textContent = "Cutting…";
