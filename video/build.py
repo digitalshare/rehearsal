@@ -171,7 +171,7 @@ def slide_close():
     im, d = canvas()
     header(d, "What you get", "A world model as safety check, planner and data source")
     cols = [("SAFETY CHECK", "The robot does not move unless a take passes every rule.", "refused: 6 of 6 takes broke the keep-out rule", BAD),
-            ("PLAN", "The final cut is the plan: chosen takes chained from last frame to first.", "3 shots planned from one photo", OK),
+            ("PLAN", "The final cut is the plan: chosen takes chained from last frame to first.", "4 shots planned from one photo", OK),
             ("TRAINING DATA", "Outtakes and scripted failures export as labelled clips with itemised checks.", "20 labelled clips from one script run", WARN)]
     for k, (name, body, stat, col) in enumerate(cols):
         x = 40 + k * 405
@@ -205,7 +205,7 @@ def scene_ui():
 
 def scene_takes():
     im, d = canvas()
-    header(d, "Demo 1 · shot 2 of 3", "Three takes from the same frame")
+    header(d, "Demo 1 · shot 2 of 4", "Three takes from the same frame")
     top, t = canvas(True)
     vids = []
     for k, (cid, name, ok, why) in enumerate([("c4", "Take A · lift with both hands", True, "3 of 3 checks"),
@@ -229,8 +229,8 @@ def scene_plan():
     header(d, "Demo 1 · final cut", "The plan: chosen takes, chained")
     d.rounded_rectangle((196, 106, 1084, 606), 14, fill=PANEL, outline=OK, width=3)
     top, t = canvas(True)
-    tag(t, 214, 122, "1 grip   ·   2 lift and turn   ·   3 carry to the ledge", font=f(19, True))
-    return im, [(RUNS / "163443-480d/plan.mp4", 200, 110, 880, 496, 2.0)], top
+    tag(t, 214, 122, "1 grip   ·   2 lift and turn   ·   3 carry to the ledge   ·   4 set down", font=f(19, True))
+    return im, [(RUNS / "163443-480d/plan.mp4", 200, 110, 880, 496, 2.6)], top
 
 
 def scene_refuse():

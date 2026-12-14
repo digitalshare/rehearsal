@@ -70,7 +70,7 @@ Large, clearly visible objects work much better than small ones.
 
 The page opens on the run named in `demo.txt`. All of these replay without new generations:
 
-- `http://localhost:8004/#163443-480d`: Kesar in the shop, three shots (grip the box, lift and turn, carry to the ledge). The default.
+- `http://localhost:8004/#163443-480d`: Kesar in the shop, four shots (grip the box, lift and turn, carry to the ledge, set it down). The default.
 - `http://localhost:8004/#163647-3517`: the refusal. A keep-out zone rule makes all six takes fail, and the robot does not move.
 - `http://localhost:8004/#162529-b049`: Marlowe performs two scripted shots of "Last Bus Home"; S21 surfaces a script problem.
 - `http://localhost:8004/#164107-d277`: three consecutive scripted shots (S17 to S19) with continuity checks; S18 cannot be done as one shot.

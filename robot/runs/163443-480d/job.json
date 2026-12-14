@@ -2,9 +2,9 @@
  "id": "163443-480d",
  "goal": "Pick up the large cardboard box from the floor and set it on the wooden ledge of the shelving unit.",
  "status": "done",
- "phase": "3 shot(s) in the cut; job not finished \u2014 shoot another",
+ "phase": "job done in 4 shot(s)",
  "image": "/runs/163443-480d/start.jpg",
- "max_steps": 3,
+ "max_steps": 5,
  "steps": [
   {
    "i": 1,
@@ -971,13 +971,639 @@
    ],
    "chosen": "c7",
    "action": "Step forward to the ledge"
+  },
+  {
+   "i": 4,
+   "state": "/runs/163443-480d/c7/v1/last_frame.png",
+   "rollouts": [
+    {
+     "id": "c10",
+     "step": 4,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Place box on ledge",
+     "prompt": "The white and gold robot holds the large cardboard box against the shelf and lifts it slightly, then lowers it onto the wooden ledge in front of it and rests it there with both hands still on the box. The camera stays still.",
+     "expected": "The cardboard box is resting on the wooden ledge.",
+     "start": "/runs/163443-480d/c7/v1/last_frame.png",
+     "seed": 110,
+     "ctx_goal": null,
+     "ctx_cons": null,
+     "ctx_beats": null,
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 13.0,
+       "caption": {
+        "video_style": "Photorealistic live-action, one continuous static shot with no cuts.",
+        "lighting": "Warm natural daylight streaming through the right-side window, casting soft golden light across the wooden shelves and tiled floor.",
+        "perspective_view": "Medium-wide frontal view capturing the robot, the wooden shelving unit, and the left counter with the orange basket.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Robot",
+          "subject_attribute": "Humanoid robot with white and gold armor plating, ornate gold trim on torso and leg panels, smooth white helmet with dark visor, white and gold boots."
+         }
+        ],
+        "init_frame_visual_description": "Inside a rustic general store with knotty pine shelving and a tiled floor, a white-and-gold humanoid robot stands centered before the back shelf unit, holding a large plain cardboard box at chest height with both hands. The box is roughly torso-sized and unmarked. Behind the robot, three wooden shelves hold glass jars of dried goods, bottles, and small boxes. To the left, a wooden counter displays a wicker basket filled with oranges and stacked white boxes. Warm daylight enters from a window on the right, casting a soft glow on the floor tiles. A wooden ledge runs along the base of the shelving unit at the robot's waist height.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "The robot lifts the cardboard box slightly upward from its chest-level hold, pausing briefly at the raised position, then lowers the box downward onto the wooden ledge in front of it. Both hands remain gripping the sides of the box throughout the lift and lower, and the robot settles the box flat on the ledge surface, keeping both hands resting on it.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "static"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 2",
+            "action": "<|Subject1|> lifts the cardboard box upward from chest height, raising it slightly while maintaining a firm two-handed grip on both sides."
+           },
+           {
+            "time_range_sec": "2 to 4.5",
+            "action": "<|Subject1|> lowers the cardboard box downward onto the wooden ledge, setting it flat on the surface while both hands stay on the box."
+           },
+           {
+            "time_range_sec": "4.5 to 5",
+            "action": "<|Subject1|> rests both hands on the box now sitting on the ledge, holding it steady."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Photorealistic, stable limbs and form, natural motion blur on the box during movement.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/163443-480d/c10/v1/output.mp4",
+       "last_frame": "/runs/163443-480d/c10/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "action",
+          "item": "The cardboard box is resting on the wooden ledge.",
+          "pass": false,
+          "note": "At 0.0s the box is already held at chest height against the shelves, and it is never picked up from the floor. From 2.2s to 5.0s it sinks to hip level in front of the lower cabinet, beneath the shelf ledge. It does not clearly rest on the ledge, and it looks like the robot is sitting on it."
+         },
+         {
+          "kind": "rule",
+          "item": "The jars and bottles on the shelves stay in place",
+          "pass": false,
+          "note": "The items on the middle and top shelves change between frames. The blue stack at x~340-395 turns into taller green and blue bottles by 2.2s, which is a visual morph rather than items staying put."
+         },
+         {
+          "kind": "rule",
+          "item": "The box is never dropped",
+          "pass": true,
+          "note": "The box lowers gradually from 1.7s to 5.0s and never reaches the floor. There is no clear drop, though the arms release and the box slumps."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "box_lowered_not_placed_on_ledge",
+        "plausible": false,
+        "progress": 0.2,
+        "goal_reached": false,
+        "confidence": 0.6,
+        "key_moment_sec": 2.2,
+        "summary": "The robot starts with the box already held at chest height, then the box sinks to hip level as the arms drop. It never sits clearly on the shelf ledge, and the robot ends up looking seated at the box.",
+        "issues": "The box seems to shrink and sink into the cabinet. The robot's pose changes oddly, and the items on the shelf behind it morph (boxes become bottles).",
+        "violation": true,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c11",
+     "step": 4,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Slide box onto ledge",
+     "prompt": "The white and gold robot raises the large cardboard box a little above the wooden ledge, moves it forward over the ledge, and sets it down on the ledge, then opens its hands slightly. The camera stays still.",
+     "expected": "The cardboard box is resting on the wooden ledge.",
+     "start": "/runs/163443-480d/c7/v1/last_frame.png",
+     "seed": 111,
+     "ctx_goal": null,
+     "ctx_cons": null,
+     "ctx_beats": null,
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 17.7,
+       "caption": {
+        "video_style": "Photorealistic live-action, one continuous static shot, no cuts.",
+        "lighting": "Warm natural daylight from the right-side window casting soft directional light across the wooden interior.",
+        "perspective_view": "Medium-wide frontal view, robot centered, shelves and counter visible.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Robot",
+          "subject_attribute": "Humanoid robot with white and gold armor plating, smooth glossy surfaces, rounded helmet with dark visor, articulated limbs, gold trim accents, standing upright"
+         }
+        ],
+        "init_frame_visual_description": "A white and gold humanoid robot stands centered in a warm wood-paneled general store, facing the camera. Its arms extend outward gripping the left and right edges of a large brown cardboard box held at mid-torso height. Behind the robot, tall wooden shelves are stocked with glass jars of dried goods, canned products and bottles. To the left, a wooden counter holds a wicker basket of oranges and stacked white boxes. A large window on the right reveals a sunlit exterior. The floor is light beige tile. Warm daylight enters from the right, casting soft shadows across the scene.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "The robot lifts the cardboard box upward so its base clears the wooden ledge behind it, then pushes the box forward over the ledge. The box settles onto the ledge surface. The robot then opens its hands slightly, releasing its grip on the box sides.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "static"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 2",
+            "action": "<|Subject1|> lifts the cardboard box upward, raising it above the wooden ledge level behind it"
+           },
+           {
+            "time_range_sec": "2 to 3.5",
+            "action": "<|Subject1|> moves the box forward over the ledge and sets it down on the ledge surface"
+           },
+           {
+            "time_range_sec": "3.5 to 5",
+            "action": "<|Subject1|> opens its hands slightly, releasing grip on the box sides"
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Sharp photorealistic detail, stable robot form, natural material rendering",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/163443-480d/c11/v1/output.mp4",
+       "last_frame": "/runs/163443-480d/c11/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "action",
+          "item": "The cardboard box is resting on the wooden ledge.",
+          "pass": false,
+          "note": "The box is already upright against the shelf at the ledge height from t=0 and never gets lifted from the floor or set on the ledge. Its position barely changes through t=5.0s."
+         },
+         {
+          "kind": "rule",
+          "item": "The jars and bottles on the shelves stay in place",
+          "pass": true,
+          "note": "The jars and bottles on the shelves stay in the same places in every frame."
+         },
+         {
+          "kind": "rule",
+          "item": "The box is never dropped",
+          "pass": true,
+          "note": "The box is never seen falling. It stays upright and held or propped against the shelf in all frames."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "no_pickup_box_already_at_shelf",
+        "plausible": true,
+        "progress": 0.15,
+        "goal_reached": false,
+        "confidence": 0.6,
+        "key_moment_sec": 5.0,
+        "summary": "The robot stands in front of a box already leaning against the shelf and shuffles its arms and body slightly, but it never lifts the box from the floor or places it on the ledge.",
+        "issues": "The box seems to float or lean at ledge height from the first frame with no visible pickup. The robot's arm motions don't clearly connect to any grasp.",
+        "violation": false,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c12",
+     "step": 4,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Small step, then place",
+     "prompt": "The white and gold robot takes one small step closer to the shelving unit while holding the large cardboard box, then lowers the box onto the wooden ledge and lets it rest there. The camera stays still.",
+     "expected": "The cardboard box is resting on the wooden ledge.",
+     "start": "/runs/163443-480d/c7/v1/last_frame.png",
+     "seed": 112,
+     "ctx_goal": null,
+     "ctx_cons": null,
+     "ctx_beats": null,
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 18.1,
+       "caption": {
+        "video_style": "Photorealistic live-action footage, one continuous static shot with no cuts.",
+        "lighting": "Warm natural daylight streaming through the right-side window, casting soft directional illumination across the tiled floor and wooden surfaces.",
+        "perspective_view": "Medium-wide frontal view capturing the robot's full body, the wooden shelving unit behind it, and the counter with the orange basket to the left.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Robot",
+          "subject_attribute": "Humanoid robot with white and gold armor plating, smooth glossy surfaces, a rounded helmet with a dark visor, and articulated limb joints."
+         }
+        ],
+        "init_frame_visual_description": "A humanoid robot in white and gold armor stands centered in a rustic general-store interior, facing the camera. It holds a large brown cardboard box at waist height with both hands, arms extended outward. Behind it, a tall wooden shelving unit with multiple shelves holds glass jars of dried goods, bottles, and small boxes. A low wooden ledge runs along the base of the shelving. To the left, a wooden counter displays a wicker basket of oranges and stacked white boxes. Warm daylight enters from a window on the right, casting soft light across the tiled floor.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "The robot takes one small step forward toward the wooden shelving unit behind it, carrying the cardboard box steadily in both hands. It then bends slightly at the knees and torso, lowering the box onto the wooden ledge at the base of the shelving. It releases its grip, leaving the box resting flat on the ledge, and straightens back up.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "static"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 1.5",
+            "action": "<|Subject1|> takes one small step backward toward the shelving unit while holding the cardboard box with both hands."
+           },
+           {
+            "time_range_sec": "1.5 to 3.5",
+            "action": "<|Subject1|> lowers the cardboard box downward onto the wooden ledge behind it."
+           },
+           {
+            "time_range_sec": "3.5 to 5",
+            "action": "<|Subject1|> releases both hands from the box, leaving it resting on the ledge, and straightens its torso."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Photorealistic, stable limbs and form during motion, natural material rendering.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/163443-480d/c12/v1/output.mp4",
+       "last_frame": "/runs/163443-480d/c12/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "action",
+          "item": "The cardboard box is resting on the wooden ledge.",
+          "pass": false,
+          "note": "The box is already upright against the shelf at t=0 and sits in front of the robot at the ledge height. It is never picked up from the floor and clearly placed on the ledge. The ledge position is ambiguous throughout."
+         },
+         {
+          "kind": "rule",
+          "item": "The jars and bottles on the shelves stay in place",
+          "pass": false,
+          "note": "From t=3.3s to 5.0s, extra bottles appear on the top shelf and the bottles on the right shelf change. The jar arrangement also shifts slightly (e.g. the jar at the middle shelf). Items do not stay fixed."
+         },
+         {
+          "kind": "rule",
+          "item": "The box is never dropped",
+          "pass": true,
+          "note": "The box is never seen falling or dropped. It stays at the same position in every frame."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "no_pickup_box_static",
+        "plausible": false,
+        "progress": 0.15,
+        "goal_reached": false,
+        "confidence": 0.6,
+        "key_moment_sec": 3.3,
+        "summary": "The robot stands in front of a cardboard box that is already upright against the shelf, and only moves its arms slightly. It never lifts the box from the floor or visibly places it on the ledge.",
+        "issues": "Shelf contents change over time, with bottles appearing or changing on the shelves. The box seems to be fixed in place, and the robot's legs and skirt look odd and merged with it.",
+        "violation": true,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c13",
+     "step": 4,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Raise box and set on ledge",
+     "prompt": "The white and gold robot holds the large cardboard box against its chest in front of the wooden shelving unit. It lifts the box a little higher until its bottom is above the wooden ledge, leans forward, and lowers the box onto the ledge. The camera stays still.",
+     "expected": "The cardboard box is resting on the wooden ledge.",
+     "start": "/runs/163443-480d/c7/v1/last_frame.png",
+     "seed": 113,
+     "ctx_goal": null,
+     "ctx_cons": null,
+     "ctx_beats": null,
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 17.9,
+       "caption": {
+        "video_style": "Photorealistic live-action footage, one continuous static shot with no cuts.",
+        "lighting": "Warm natural daylight streaming through the right-side window, casting soft golden patches across the tiled floor and the robot's white-and-gold plating.",
+        "perspective_view": "Medium-wide frontal view at standing height, framing the robot centered against the wooden shelving unit with the counter and orange basket visible to the left.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Robot",
+          "subject_attribute": "Humanoid robot with smooth white and gold armor plating, rounded helmet with dark visor, articulated limbs, and decorative gold-trimmed leg panels."
+         }
+        ],
+        "init_frame_visual_description": "A humanoid robot with smooth white and gold armor plating stands centered on a warm-toned tiled floor, facing the camera. It holds a large plain cardboard box against its chest with both hands, the box obscuring its torso. Behind it, a tall wooden shelving unit with multiple shelves holds glass jars of dried goods, bottles, and small boxes. A wooden ledge runs along the lower portion of the shelving unit. To the left, a wooden counter displays a large wicker basket of oranges and stacked white boxes. Warm daylight enters from a window on the right, casting soft golden light across the floor and the robot's plating.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "The robot, already gripping the cardboard box against its chest, lifts the box upward until its bottom edge clears the wooden ledge of the shelving unit behind it. It then leans its torso forward, extending both arms to lower the box onto the ledge. The box settles flat on the wooden surface as the robot's arms remain in contact, completing the placement.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "static"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 2",
+            "action": "<|Subject1|> lifts the cardboard box upward from chest level until its bottom edge is above the wooden ledge."
+           },
+           {
+            "time_range_sec": "2 to 5",
+            "action": "<|Subject1|> leans forward and lowers the box onto the wooden ledge, setting it down flat."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Photorealistic, sharp detail on robot plating and box surface, natural motion blur on moving limbs.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/163443-480d/c13/v1/output.mp4",
+       "last_frame": "/runs/163443-480d/c13/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "action",
+          "item": "The cardboard box is resting on the wooden ledge.",
+          "pass": false,
+          "note": "The box is held in front of the robot at about waist height in every frame (0-5s). It never visibly rests on the ledge, and it appears to hang or float in front of the cabinet."
+         },
+         {
+          "kind": "rule",
+          "item": "The jars and bottles on the shelves stay in place",
+          "pass": true,
+          "note": "The jars and bottles on the shelves look unchanged in every frame."
+         },
+         {
+          "kind": "rule",
+          "item": "The box is never dropped",
+          "pass": true,
+          "note": "The box stays at the same height against the robot's arms and is never seen falling."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "box_not_placed",
+        "plausible": true,
+        "progress": 0.2,
+        "goal_reached": false,
+        "confidence": 0.7,
+        "key_moment_sec": 2.5,
+        "summary": "The robot stands at the shelf holding a cardboard box at waist height and moves its arms slightly, but the box is never lifted onto or set on the ledge, and it was never seen on the floor.",
+        "issues": "The box is already held at the start and seems to hover in front of the cabinet. The arm movements are jittery and do not form a clear pick-and-place action.",
+        "violation": false,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c14",
+     "step": 4,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Push box forward onto ledge",
+     "prompt": "The white and gold robot holds the large cardboard box at the height of the wooden ledge. It pushes both arms forward so the box slides over the front edge of the ledge and rests against the back of the shelf. The robot's hands stay on the sides of the box. The camera stays still.",
+     "expected": "The cardboard box is resting on the wooden ledge.",
+     "start": "/runs/163443-480d/c7/v1/last_frame.png",
+     "seed": 114,
+     "ctx_goal": null,
+     "ctx_cons": null,
+     "ctx_beats": null,
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 18.0,
+       "caption": {
+        "video_style": "Photorealistic live-action footage, one continuous static shot with no cuts.",
+        "lighting": "Warm natural daylight streaming through the right-side window, casting soft golden patches across the tiled floor and wooden surfaces.",
+        "perspective_view": "Medium-wide frontal shot capturing the robot from head to feet, the full shelf unit behind it, and the left counter with the orange basket.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Robot",
+          "subject_attribute": "Humanoid robot with white and gold armor plating, gold trim lines, a smooth rounded helmet with a dark visor, and articulated fingerless hands."
+         }
+        ],
+        "init_frame_visual_description": "A white and gold humanoid robot stands centered in a rustic general-store interior, facing the camera with both arms extended forward at chest height, hands gripping the left and right sides of a large plain cardboard box. Behind the robot is a tall wooden shelf unit with multiple rows of glass jars, bottles and boxes; the lower shelf edge forms a flat wooden ledge at the robot's waist. To the left, a wooden counter holds a wicker basket of oranges and stacked white boxes. Warm daylight enters from a window on the right, casting soft light across the tiled floor. The robot's legs are slightly apart, weight balanced, ready to push.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "The robot pushes both arms forward steadily, sliding the cardboard box across the wooden ledge. The box travels forward until its rear edge passes the front lip of the ledge and settles flat against the back panel of the shelf unit. The robot's hands remain on the sides of the box throughout the push. The camera remains completely static, holding the same framing for the entire duration.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "static"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 5",
+            "action": "<|Subject1|> extends both arms forward, pushing the cardboard box along the wooden ledge until the box slides past the front edge and rests against the back of the shelf, hands staying on the box sides throughout."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Sharp, naturally lit photorealistic footage with stable subject form and consistent material rendering.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/163443-480d/c14/v1/output.mp4",
+       "last_frame": "/runs/163443-480d/c14/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "action",
+          "item": "The cardboard box is resting on the wooden ledge.",
+          "pass": false,
+          "note": "The box is upright against the shelf back, with the robot holding or pressing it, from 0s to 5s. It never visibly rests on the ledge, and the robot's arms are still on its sides at 5.0s."
+         },
+         {
+          "kind": "rule",
+          "item": "The jars and bottles on the shelves stay in place",
+          "pass": true,
+          "note": "The jars and bottles on the shelves stay in the same positions in every frame."
+         },
+         {
+          "kind": "rule",
+          "item": "The box is never dropped",
+          "pass": true,
+          "note": "The box is never seen falling or dropped. It stays at the same height against the shelf throughout."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "box_not_placed_on_ledge",
+        "plausible": true,
+        "progress": 0.2,
+        "goal_reached": false,
+        "confidence": 0.7,
+        "key_moment_sec": 2.0,
+        "summary": "The robot stands in front of the shelf with its arms on both sides of a cardboard box and shifts slightly, but the box is never picked up from the floor and set on the ledge.",
+        "issues": "The box looks to be already upright against the shelf from the first frame, so no pickup is shown. The robot's motion is minimal and unclear.",
+        "violation": false,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c15",
+     "step": 4,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Set box down, release hands",
+     "prompt": "The white and gold robot holds the large cardboard box in front of the shelving unit. It lowers the box onto the wooden ledge and opens both hands, then moves its arms away from the box and lets them hang at its sides. The camera stays still.",
+     "expected": "The robot's hands are off the box, which rests on the wooden ledge.",
+     "start": "/runs/163443-480d/c7/v1/last_frame.png",
+     "seed": 115,
+     "ctx_goal": null,
+     "ctx_cons": null,
+     "ctx_beats": null,
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 12.9,
+       "caption": {
+        "video_style": "Photorealistic live-action, one continuous static shot, no cuts.",
+        "lighting": "Warm natural daylight from the right-side window casting soft directional light across the wooden interior.",
+        "perspective_view": "Medium-wide frontal view, robot centered, shelving unit and counter visible.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Robot",
+          "subject_attribute": "White and gold humanoid robot with a smooth rounded helmet, gold-trimmed white body plating, and decorative patterned side panels."
+         }
+        ],
+        "init_frame_visual_description": "A white and gold humanoid robot stands centered in a warm wooden shop interior, facing the camera. It holds a large brown cardboard box at chest height with both hands, arms extended forward. Behind it, a tall wooden shelving unit with multiple shelves holds glass jars of dried goods, bottles, and stacked boxes. To the left, a wooden counter displays a wicker basket of oranges and stacked white boxes. A large window on the right reveals a sunlit exterior. The floor is light beige tile. Warm daylight enters from the right, casting soft shadows across the scene.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "The robot lowers the cardboard box from chest height down onto the wooden ledge of the shelving unit behind it. Once the box rests on the ledge, it releases both hands, opening its fingers clear of the box. It then moves both arms outward and downward, letting them hang naturally at its sides. The camera remains static throughout.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "static"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 2.5",
+            "action": "<|Subject1|> lowers the cardboard box from chest height onto the wooden ledge of the shelving unit behind it."
+           },
+           {
+            "time_range_sec": "2.5 to 3.5",
+            "action": "<|Subject1|> opens both hands, releasing the box which rests on the ledge."
+           },
+           {
+            "time_range_sec": "3.5 to 5",
+            "action": "<|Subject1|> moves both arms outward and downward, letting them hang at its sides."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Photorealistic, stable form, natural motion.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/163443-480d/c15/v1/output.mp4",
+       "last_frame": "/runs/163443-480d/c15/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "action",
+          "item": "The robot's hands are off the box, which rests on the wooden ledge.",
+          "pass": true,
+          "note": "From about t=3.9s to 5.0s both arms hang at the robot's sides, clear of the box. The box sits on the wooden ledge behind the robot in every frame."
+         },
+         {
+          "kind": "rule",
+          "item": "The jars and bottles on the shelves stay in place",
+          "pass": true,
+          "note": "The jars and bottles on all shelves look the same from t=0 to 5.0s, with no toppling or shifting. The robot's arms briefly hide some items but do not disturb them."
+         },
+         {
+          "kind": "rule",
+          "item": "The box is never dropped",
+          "pass": true,
+          "note": "The box stays at ledge height in every frame and never falls or drops."
+         }
+        ],
+        "outcome": "success",
+        "observed_mode": "nominal",
+        "plausible": true,
+        "progress": 0.8,
+        "goal_reached": true,
+        "confidence": 0.5,
+        "key_moment_sec": 3.9,
+        "summary": "The robot stands in front of a box that is already on the shelf ledge, moves its arms around it, then lowers them to its sides, leaving the box resting on the ledge.",
+        "issues": "The pickup from the floor is never shown, because the box is already on the ledge at t=0. The robot's arm motion is stiff and does not look like a real lift.",
+        "violation": false,
+        "matches_intent": true
+       }
+      }
+     ]
+    }
+   ],
+   "chosen": "c15",
+   "action": "Set box down, release hands"
   }
  ],
- "generations": 9,
+ "generations": 15,
  "constraints": [
   "The jars and bottles on the shelves stay in place",
   "The box is never dropped"
  ],
- "n_sc": 9,
- "plan_video": "/runs/163443-480d/plan.mp4?t=1797208579"
+ "n_sc": 15,
+ "plan_video": "/runs/163443-480d/plan.mp4?t=1797212206"
 }
