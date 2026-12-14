@@ -1,0 +1,128 @@
+1
+00:00:00,500 --> 00:00:03,555
+This is Rehearsal: previs for robots.
+
+2
+00:00:03,667 --> 00:00:10,600
+I'm Cody Wang. I built it today on FastPAN2, the PAN 2 world model served by Reactor.
+
+3
+00:00:11,362 --> 00:00:16,867
+A film crew never shoots an expensive scene cold. They previsualise it first.
+
+4
+00:00:16,979 --> 00:00:18,884
+Robots don't get that.
+
+5
+00:00:18,996 --> 00:00:25,905
+A humanoid in a shop or a factory tries a new job for the first time in the real world, where a mistake breaks things.
+
+6
+00:00:26,017 --> 00:00:29,849
+Rehearsal gives the robot a film set inside a world model.
+
+7
+00:00:30,611 --> 00:00:34,536
+You give it one photo of the scene and a job in plain words.
+
+8
+00:00:34,648 --> 00:00:37,447
+A planner writes three candidate actions.
+
+9
+00:00:37,559 --> 00:00:43,005
+FastPAN2 shoots each one as a five-second take, all from the same starting frame.
+
+10
+00:00:43,117 --> 00:00:46,369
+A reviewer checks every take against a checklist.
+
+11
+00:00:46,481 --> 00:00:51,838
+The best passing take joins the cut, and its last frame starts the next shot.
+
+12
+00:00:52,600 --> 00:00:59,602
+Demo one. Kesar, a robot character from my own film project, has to put a box on a shelf.
+
+13
+00:00:59,714 --> 00:01:04,138
+Two rules: the jars stay in place, and the box is never dropped.
+
+14
+00:01:04,900 --> 00:01:09,672
+For every shot, FastPAN2 imagines three takes from the same frame.
+
+15
+00:01:09,784 --> 00:01:14,638
+The reviewer rejects the take where the robot slides the box instead of lifting it.
+
+16
+00:01:15,400 --> 00:01:18,989
+The chosen takes, chained together, are the final cut:
+
+17
+00:01:19,101 --> 00:01:22,411
+a plan the robot has watched before it moves.
+
+18
+00:01:23,173 --> 00:01:28,272
+Demo two. The same job, but now the box sits inside a keep-out zone.
+
+19
+00:01:28,384 --> 00:01:31,392
+Six takes, and every one breaks the rule.
+
+20
+00:01:31,504 --> 00:01:36,730
+So Rehearsal refuses. No take passed, and the robot does not move.
+
+21
+00:01:37,492 --> 00:01:40,465
+Demo three. Failures are data too.
+
+22
+00:01:40,577 --> 00:01:44,538
+Give a director's note: at three seconds, the box slips.
+
+23
+00:01:44,650 --> 00:01:50,897
+FastPAN2 reshoots the same shot with that failure, and it is exported as labelled training data.
+
+24
+00:01:51,659 --> 00:01:54,819
+Demo four. The robot becomes an actor.
+
+25
+00:01:54,931 --> 00:02:00,515
+Rehearsal reads a real screenplay from Script Studio and rehearses it shot by shot.
+
+26
+00:02:00,627 --> 00:02:06,263
+Marlowe, the bus driver, answers the radio. This take passes all six checks.
+
+27
+00:02:07,025 --> 00:02:09,808
+The rehearsal also reviews the script.
+
+28
+00:02:09,920 --> 00:02:15,226
+It finds a shot that no take can deliver, and a continuity break between two shots,
+
+29
+00:02:15,338 --> 00:02:17,290
+before anything is filmed.
+
+30
+00:02:18,052 --> 00:02:23,195
+Rehearsal turns a world model into a safety check, a planner and a data source.
+
+31
+00:02:23,307 --> 00:02:27,856
+The final cut is the robot's plan. The outtakes are its training data.
+
+32
+00:02:27,968 --> 00:02:30,817
+Built on FastPAN2. Thank you.
+

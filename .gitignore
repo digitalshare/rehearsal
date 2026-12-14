@@ -1,0 +1,26 @@
+.env
+.venv/
+__pycache__/
+.DS_Store
+*.pid
+*.log
+# early prototypes and scratch output (kept locally)
+/rehearsal/
+/planner/
+/previs/
+/runs/
+robot/static/index.before-visual.html
+robot/job_*
+robot/last_job
+robot/chartest/*/
+robot/seed/*/
+*_src
+# saved runs: only the demo runs are published
+robot/runs/*
+!robot/runs/163443-480d/
+!robot/runs/163647-3517/
+!robot/runs/162529-b049/
+!robot/runs/164107-d277/
+!robot/runs/155057-a2ee/
+robot/runs/*/path.txt
+video/build/

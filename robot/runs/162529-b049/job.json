@@ -1,0 +1,1765 @@
+{
+ "id": "162529-b049",
+ "mode": "script",
+ "goal": "Last Bus Home: S09, S21",
+ "film": {
+  "story": "story-108",
+  "title": "Last Bus Home",
+  "logline": "On the final rainy night of Route 9, an android bus driver who has driven the same loop fourteen thousand times without really looking picks up one stranded passenger, and her curiosity teaches it to see the city it has been carrying people through, and to take one gentle, unscheduled turn toward her door."
+ },
+ "status": "done",
+ "phase": "1 of 2 scripted shots pass every check; 1 use the closest take and list what is missing",
+ "image": "/runs/162529-b049/start.jpg",
+ "max_steps": 2,
+ "constraints": [],
+ "shots": [
+  {
+   "id": "S09",
+   "shot_type": "CU",
+   "duration_s": 4.0,
+   "action": "Marlowe turns to face Ines. Its amber eyes brighten very slightly, as if registering a person for the first time in a long time. It speaks the fare in its formal voice.",
+   "qc": [
+    "Eyes brighter than S06 by a notch only",
+    "Fare reader box visible with amber screen"
+   ],
+   "risk": "mouth may appear; eyes may over-brighten into a glare",
+   "camera": "eye level, slightly from Ines's side of the fare reader, DRIFT_IN_SLOW, Marlowe centre-right, amber fare reader box screen-left",
+   "state": "/runs/162529-b049/S09.jpg"
+  },
+  {
+   "id": "S21",
+   "shot_type": "CU",
+   "duration_s": 4.0,
+   "action": "Marlowe holds the umbrella in its lap and watches Ines walk to her little blue door, rain thinning. At her door she turns and gives a small wave. It lifts a hand in return. Its eyes shine fully.",
+   "qc": [
+    "Umbrella held against his chest",
+    "Eyes at full brightness",
+    "Blue door and lantern visible in the soft background"
+   ],
+   "risk": "umbrella may be dropped or held wrong; blue door may not read",
+   "camera": "eye level through the windshield, slightly from the front, PUSH_IN_SLOW, Marlowe centre, umbrella lower left, blue door and Ines soft in the windshield behind",
+   "state": "/runs/162529-b049/S21.jpg"
+  }
+ ],
+ "steps": [
+  {
+   "i": 1,
+   "shot_id": "S09",
+   "state": "/runs/162529-b049/S09.jpg",
+   "rollouts": [
+    {
+     "id": "c1",
+     "step": 1,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Balanced turn and glow",
+     "prompt": "The robot bus driver Marlowe, in the navy uniform and cap with its hand resting on the amber fare reader box, slowly turns its head and shoulders toward the camera. As it settles facing forward, its two amber eyes brighten very slightly, only a small notch, with no glare. It then holds a formal, attentive gaze, its head giving one small precise nod as if stating the fare. Its smooth black faceplate stays blank with no mouth. The fare reader with its glowing amber screen stays in the frame. The camera drifts in slowly.",
+     "expected": "Marlowe turns to face the camera, its eyes brighten subtly, it gives a small formal nod, the faceplate stays blank, and the amber fare reader stays visible.",
+     "start": "/runs/162529-b049/S09.jpg",
+     "seed": 101,
+     "ctx_goal": "Marlowe turns to face Ines. Its amber eyes brighten very slightly, as if registering a person for the first time in a long time. It speaks the fare in its formal voice.",
+     "ctx_cons": [
+      "Eyes brighter than S06 by a notch only",
+      "Fare reader box visible with amber screen"
+     ],
+     "ctx_beats": [
+      "Marlowe turns its head and torso to face Ines, who is off-screen toward the camera.",
+      "Its amber eyes brighten very slightly, a single notch, as it registers a person.",
+      "Marlowe holds its gaze on Ines in a formal, attentive pose as if delivering the fare, with its smooth black faceplate unchanged and no mouth appearing.",
+      "The amber fare reader box stays visible beside it with its lit screen."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 17.8,
+       "caption": {
+        "video_style": "Cinematic sci-fi realism, one uninterrupted continuous shot with a slow camera drift inward.",
+        "lighting": "Warm amber glow from the fare reader screen illuminates the robot's faceplate and hand; cool pink and cyan neon from rain-streaked windows provides rim light; dim warm interior ceiling lamps fill the bus cabin.",
+        "perspective_view": "Medium close-up, chest-level framing, centered on the robot driver with the fare reader visible at lower right and rain-covered windows behind.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "Humanoid robot bus driver with smooth black faceplate, two round amber glowing eyes, navy peaked cap with gold RTP badge, navy uniform jacket with ROUTE 9 shoulder patch and MARLOWE name tag, dark green tie, black segmented mechanical fingers"
+         }
+        ],
+        "init_frame_visual_description": "Inside a dimly lit bus cabin at night, a humanoid robot driver sits in the driver's seat facing slightly to its right. Its smooth black faceplate bears two round amber eyes glowing steadily with no mouth. It wears a navy peaked cap with a small gold RTP badge, a navy uniform jacket with a ROUTE 9 patch on the left shoulder and a MARLOWE name tag on the right breast, and a dark green tie. Its black segmented mechanical right hand rests on top of a dark fare reader box whose amber screen displays MIDDOWN $2.50 THANK YOU. Behind rain-streaked windows, a bright pink neon sign reading MIDDOWN BUS TERMINAL glows against blurred cyan and magenta city lights. A small sign reading PLEASE MOVE TO THE REAR is visible in the upper left. Warm amber light from the fare screen illuminates the robot's faceplate and hand from below-right.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "The robot driver slowly rotates its head and shoulders from the slight rightward angle toward the camera. As it settles facing forward, its two amber eyes brighten by a small notch without producing glare. It then holds a formal, attentive gaze and gives one small precise nod, as if stating the fare. Its smooth black faceplate remains blank with no mouth throughout. The fare reader with its glowing amber screen stays visible at lower right. The camera drifts slowly inward, tightening the framing on the robot's face and upper torso.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "dolly_forward"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 2.5",
+            "action": "<|Subject1|> slowly turns its head and shoulders toward the camera, settling into a forward-facing posture"
+           },
+           {
+            "time_range_sec": "2.5 to 3.2",
+            "action": "<|Subject1|> amber eyes brighten slightly by a small notch, no glare produced"
+           },
+           {
+            "time_range_sec": "3.2 to 5",
+            "action": "<|Subject1|> holds a formal attentive gaze and gives one small precise nod"
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Sharp cinematic detail with stable robot form, natural motion blur on the turning movement, and readable faceplate and screen text",
+         "text_logos_overlays": "MIDDOWN BUS TERMINAL neon sign, ROUTE 9 patch, MARLOWE name tag, RTP cap badge, MIDDOWN $2.50 THANK YOU fare screen, PLEASE MOVE TO THE REAR sign",
+         "artifacts": null
+        }
+       },
+       "video": "/runs/162529-b049/c1/v1/output.mp4",
+       "last_frame": "/runs/162529-b049/c1/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "Marlowe turns its head and torso to face Ines, who is off-screen toward the camera.",
+          "pass": true,
+          "note": "From 0.0s to 5.0s the head and torso rotate gradually from a three-quarter view toward the camera, with the face more frontal by 3.3-5.0s. The camera also drifts, but the body rotation is visible."
+         },
+         {
+          "kind": "beat",
+          "item": "Its amber eyes brighten very slightly, a single notch, as it registers a person.",
+          "pass": true,
+          "note": "The eyes look slightly brighter and larger from about 3.3s onward than at 0.0s, but the increase is subtle and could be a lighting or camera effect. This is a weak pass."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe holds its gaze on Ines in a formal, attentive pose as if delivering the fare, with its smooth black faceplate unchanged and no mouth appearing.",
+          "pass": true,
+          "note": "In 3.9-5.0s Marlowe faces the camera in an upright, formal pose. The faceplate stays smooth and black with no mouth. Holding the gaze is plausible, though the clip does not show speech."
+         },
+         {
+          "kind": "beat",
+          "item": "The amber fare reader box stays visible beside it with its lit screen.",
+          "pass": true,
+          "note": "The fare reader shows its amber MIDTOWN $2.50 screen in every frame, although it is partly cropped at the frame edge by the end."
+         },
+         {
+          "kind": "rule",
+          "item": "Eyes brighter than S06 by a notch only",
+          "pass": true,
+          "note": "The brightening is only a slight notch, with no dramatic glow change."
+         },
+         {
+          "kind": "rule",
+          "item": "Fare reader box visible with amber screen",
+          "pass": true,
+          "note": "The fare box is visible with a lit amber screen throughout the clip."
+         }
+        ],
+        "outcome": "success",
+        "observed_mode": "nominal",
+        "plausible": true,
+        "progress": 0.85,
+        "goal_reached": true,
+        "confidence": 0.6,
+        "key_moment_sec": 3.3,
+        "summary": "Marlowe the robot driver slowly turns its head and torso toward the camera while the camera pushes in. Its amber eyes brighten slightly, and the faceplate stays smooth and black beside the lit fare reader.",
+        "issues": "",
+        "violation": false,
+        "matches_intent": true
+       }
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "step": 1,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Long turn, late eye glow",
+     "prompt": "The robot bus driver Marlowe, in the navy uniform and cap, slowly and deliberately turns its head from the rain-streaked window toward the camera over most of the clip, its hand staying on the amber fare reader box. Only as the turn completes do its amber eyes brighten very slightly, a gentle warm increase, not a glare. It then holds still, facing forward, with a faint formal tilt of the head. The faceplate remains smooth and black with no mouth. The camera drifts in slowly.",
+     "expected": "A slow, deliberate head turn dominates, the eyes warm up subtly at the end, and Marlowe holds a formal pose beside the lit fare reader.",
+     "start": "/runs/162529-b049/S09.jpg",
+     "seed": 102,
+     "ctx_goal": "Marlowe turns to face Ines. Its amber eyes brighten very slightly, as if registering a person for the first time in a long time. It speaks the fare in its formal voice.",
+     "ctx_cons": [
+      "Eyes brighter than S06 by a notch only",
+      "Fare reader box visible with amber screen"
+     ],
+     "ctx_beats": [
+      "Marlowe turns its head and torso to face Ines, who is off-screen toward the camera.",
+      "Its amber eyes brighten very slightly, a single notch, as it registers a person.",
+      "Marlowe holds its gaze on Ines in a formal, attentive pose as if delivering the fare, with its smooth black faceplate unchanged and no mouth appearing.",
+      "The amber fare reader box stays visible beside it with its lit screen."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 17.6,
+       "caption": {
+        "video_style": "Cinematic live-action, one continuous slow shot with gentle camera drift, moody near-future atmosphere.",
+        "lighting": "Dim interior with warm amber glow from the fare reader and overhead lamps; cool pink and cyan neon from rain-streaked windows casting colored reflections across the metal faceplate and uniform.",
+        "perspective_view": "Medium close-up, chest-level framing of the robot driver, slightly angled from the front-right.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "Robot bus driver with smooth black faceplate, two round amber glowing eyes, navy peaked cap with RTP badge, navy uniform jacket with ROUTE 9 patch and MARLOWE name tag, dark tie, dark segmented mechanical fingers."
+         }
+        ],
+        "init_frame_visual_description": "Inside a dimly lit bus at night, a robot driver sits near the front, its body angled toward a rain-streaked window on the right. Its smooth black faceplate is turned toward the glass, the two round amber eyes glowing steadily. A navy peaked cap with a small RTP badge sits atop the head, and a navy uniform jacket shows a ROUTE 9 patch on the left shoulder and a MARLOWE name tag on the chest. Its dark segmented mechanical hand rests on a black fare reader box with an amber-lit screen reading MIDTOWN $2.50 THANK YOU. Through the wet window, a pink neon sign reading MIDTOWN BUS TERMINAL glows amid blurred city lights. A small sign reading PLEASE MOVE TO THE REAR is visible in the background. Warm interior light and cool neon reflections play across the metal surfaces.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "The robot driver slowly and deliberately rotates its head from the rain-streaked window toward the camera, the turn occupying most of the clip. Its dark segmented hand remains resting on the amber fare reader box throughout, unchanged. As the head turn completes near the end, the two amber eyes brighten very slightly, a gentle warm increase in glow rather than a glare. The driver then holds still facing forward with a faint formal tilt of the head. The smooth black faceplate remains mouthless throughout. The camera drifts in slowly, gradually tightening the framing on the faceplate and upper uniform.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "dolly_forward"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 4",
+            "action": "<|Subject1|> slowly rotates its head from the window toward the camera in a smooth deliberate turn, its hand staying on the fare reader box."
+           },
+           {
+            "time_range_sec": "4 to 4.5",
+            "action": "<|Subject1|> amber eyes brighten slightly with a gentle warm increase in glow as the head turn completes."
+           },
+           {
+            "time_range_sec": "4.5 to 5",
+            "action": "<|Subject1|> holds still facing forward with a faint formal tilt of the head."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Sharp cinematic detail, stable faceplate and uniform form during motion, natural material rendering of metal, fabric and glass.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/162529-b049/c2/v1/output.mp4",
+       "last_frame": "/runs/162529-b049/c2/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "Marlowe turns its head and torso to face Ines, who is off-screen toward the camera.",
+          "pass": true,
+          "note": "From 0.0s to 5.0s Marlowe's head and torso turn from a three-quarter view toward the right to face the camera, where Ines is off-screen. By 4.4-5.0s it is almost frontal."
+         },
+         {
+          "kind": "beat",
+          "item": "Its amber eyes brighten very slightly, a single notch, as it registers a person.",
+          "pass": true,
+          "note": "The eyes are dim amber at 0-1.7s and noticeably brighter and larger by 3.9-5.0s. The increase is visible, though it may be more than a single notch."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe holds its gaze on Ines in a formal, attentive pose as if delivering the fare, with its smooth black faceplate unchanged and no mouth appearing.",
+          "pass": true,
+          "note": "At 4.4-5.0s the head is held frontal toward the camera in a formal posture. The faceplate stays smooth black with no mouth. The hold is short, only about 1s."
+         },
+         {
+          "kind": "beat",
+          "item": "The amber fare reader box stays visible beside it with its lit screen.",
+          "pass": false,
+          "note": "The reader is visible at 0-2.8s. It drifts out of frame as the camera pushes in, and by 3.3s only a sliver of the screen shows. At 3.9-5.0s it is gone."
+         },
+         {
+          "kind": "rule",
+          "item": "Eyes brighter than S06 by a notch only",
+          "pass": false,
+          "note": "The eyes brighten and enlarge strongly, with a glow halo by 3.9-5.0s. This is more than a notch."
+         },
+         {
+          "kind": "rule",
+          "item": "Fare reader box visible with amber screen",
+          "pass": false,
+          "note": "The reader with its amber screen is not visible in the final frames (3.9-5.0s)."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "eyes_over_bright_reader_leaves_frame",
+        "plausible": true,
+        "progress": 0.6,
+        "goal_reached": false,
+        "confidence": 0.7,
+        "key_moment_sec": 3.9,
+        "summary": "Marlowe turns from the fare reader to face the camera while its eyes brighten, but the reader drifts out of frame and no spoken fare is visible.",
+        "issues": "The camera push-in and reframing lose the fare reader. The eye brightening is exaggerated and includes a glow.",
+        "violation": true,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "step": 1,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Quick turn, long formal hold",
+     "prompt": "The robot bus driver Marlowe, in the navy uniform and cap with its hand on the amber fare reader box, turns its head to face the camera in a quick, crisp motion. Its amber eyes brighten very slightly, one notch only, and stay steady. It then holds a long, upright, formal stare with a slight lift of the chin, as if announcing the fare. The black faceplate stays smooth with no mouth. The amber fare reader screen stays visible at left of the robot. The camera drifts in slowly.",
+     "expected": "A crisp turn, a subtle eye brightening, then a long steady formal gaze at the camera with the fare reader visible and no mouth.",
+     "start": "/runs/162529-b049/S09.jpg",
+     "seed": 103,
+     "ctx_goal": "Marlowe turns to face Ines. Its amber eyes brighten very slightly, as if registering a person for the first time in a long time. It speaks the fare in its formal voice.",
+     "ctx_cons": [
+      "Eyes brighter than S06 by a notch only",
+      "Fare reader box visible with amber screen"
+     ],
+     "ctx_beats": [
+      "Marlowe turns its head and torso to face Ines, who is off-screen toward the camera.",
+      "Its amber eyes brighten very slightly, a single notch, as it registers a person.",
+      "Marlowe holds its gaze on Ines in a formal, attentive pose as if delivering the fare, with its smooth black faceplate unchanged and no mouth appearing.",
+      "The amber fare reader box stays visible beside it with its lit screen."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 17.8,
+       "caption": {
+        "video_style": "Cinematic sci-fi realism, one continuous slow-dolly shot inside a rain-streaked night bus interior.",
+        "lighting": "Warm amber interior cabin light contrasting with cool pink and cyan neon city glow filtering through rain-covered windows.",
+        "perspective_view": "Medium close-up, chest-level framing of the robot bus driver.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "Robot bus driver with smooth black faceplate, glowing amber eyes, navy uniform jacket with brass buttons, Route 9 shoulder patch, MARLOWE name tag, navy cap with RTP badge, dark segmented mechanical hand"
+         }
+        ],
+        "init_frame_visual_description": "Inside a dimly lit bus cabin at night, the robot driver Marlowe sits in a navy uniform jacket with brass buttons, a Route 9 patch on the left shoulder, and a MARLOWE name tag. Its smooth black faceplate holds two glowing amber eyes, topped by a navy cap bearing an RTP badge. Its dark segmented mechanical hand rests on a black fare reader box whose amber screen displays MIDDOWN $2.50 THANK YOU. Rain-streaked windows behind show blurred pink and cyan neon signs reading MIDDOWN BUS TERMINAL. Warm interior light illuminates the uniform and faceplate against the cool neon backdrop.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "Marlowe's head turns quickly and crisply from its angled position toward the camera, settling into a long, upright, formal stare with a slight lift of the chin, as if announcing the fare. Its amber eyes brighten by one subtle notch and remain steady. The black faceplate stays smooth with no mouth. The fare reader box with its amber screen remains visible beside the robot throughout. The camera drifts in slowly the entire time.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "dolly_forward"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 5",
+            "action": "<|Subject1|> turns its head quickly toward the camera, lifts its chin slightly, and holds a formal upright stare as its amber eyes brighten one notch and stay steady."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Sharp cinematic detail, stable faceplate and uniform throughout motion",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/162529-b049/c3/v1/output.mp4",
+       "last_frame": "/runs/162529-b049/c3/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "Marlowe turns its head and torso to face Ines, who is off-screen toward the camera.",
+          "pass": true,
+          "note": "From 0.0s to 5.0s the head and torso rotate and the figure moves toward the camera, ending with the face turned to the viewer (Ines). The turn is gradual and clear."
+         },
+         {
+          "kind": "beat",
+          "item": "Its amber eyes brighten very slightly, a single notch, as it registers a person.",
+          "pass": true,
+          "note": "The eyes look dimmer at 0.0s and brighter with a glow at 0.6s onward. The change is subtle."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe holds its gaze on Ines in a formal, attentive pose as if delivering the fare, with its smooth black faceplate unchanged and no mouth appearing.",
+          "pass": true,
+          "note": "From about 3.3s to 5.0s Marlowe faces the camera in an upright, formal pose. The faceplate stays smooth black and no mouth appears."
+         },
+         {
+          "kind": "beat",
+          "item": "The amber fare reader box stays visible beside it with its lit screen.",
+          "pass": false,
+          "note": "The fare box drifts out of frame. By 4.4s only a sliver is visible, and by 5.0s nearly all of it is cropped. The lit screen is not clearly visible at the end."
+         },
+         {
+          "kind": "rule",
+          "item": "Eyes brighter than S06 by a notch only",
+          "pass": true,
+          "note": "The brightening is modest, one notch, with no blow-out."
+         },
+         {
+          "kind": "rule",
+          "item": "Fare reader box visible with amber screen",
+          "pass": false,
+          "note": "The box and its amber screen are visible through about 3.3s but are cropped out by 4.4-5.0s, so it does not stay visible."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "fare_box_leaves_frame",
+        "plausible": true,
+        "progress": 0.75,
+        "goal_reached": false,
+        "confidence": 0.6,
+        "key_moment_sec": 3.3,
+        "summary": "Marlowe turns to face the camera and its eyes brighten slightly, but the camera framing pushes in and the fare box ends up almost entirely out of frame.",
+        "issues": "The fare box is cropped out by the end. The 'MIDTOWN BUS TERMINAL' sign text and the name tag shift slightly and distort between frames.",
+        "violation": true,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c4",
+     "step": 1,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Even turn, nod at the end",
+     "prompt": "The robot bus driver Marlowe, in the blue uniform and cap with the glowing amber eyes, keeps its black gloved hand resting on the amber fare reader box. Over about two seconds it turns its head and shoulders from the three-quarter pose to face the camera. As it settles, its amber eyes brighten very slightly and it gives one small formal nod, as if announcing the fare. The smooth black faceplate stays blank with no mouth. The fare reader box with its lit amber screen does not move and stays in the lower right of the frame. The camera drifts in extremely slowly, only a hair closer, keeping the robot and the fare reader both fully in frame.",
+     "expected": "Marlowe turns to face the camera, its eyes brighten a notch, and it makes one small nod. The faceplate stays blank and the lit fare reader stays in frame to the end.",
+     "start": "/runs/162529-b049/S09.jpg",
+     "seed": 104,
+     "ctx_goal": "Marlowe turns to face Ines. Its amber eyes brighten very slightly, as if registering a person for the first time in a long time. It speaks the fare in its formal voice.",
+     "ctx_cons": [
+      "Eyes brighter than S06 by a notch only",
+      "Fare reader box visible with amber screen"
+     ],
+     "ctx_beats": [
+      "Marlowe turns its head and torso to face Ines, who is off-screen toward the camera.",
+      "Its amber eyes brighten very slightly, a single notch, as it registers a person.",
+      "Marlowe holds its gaze on Ines in a formal, attentive pose as if delivering the fare, with its smooth black faceplate unchanged and no mouth appearing.",
+      "The amber fare reader box stays visible beside it with its lit screen."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 17.9,
+       "caption": {
+        "video_style": "Cinematic sci-fi short, one uninterrupted continuous shot, moody rain-soaked night atmosphere with shallow depth of field and soft neon bokeh.",
+        "lighting": "Dim warm interior light from the bus cabin, punctuated by cool pink and cyan neon glow filtering through rain-streaked windows; the fare reader screen and the robot's eyes emit warm amber light.",
+        "perspective_view": "Medium close-up, chest-level framing, robot positioned left of center with the fare reader box in the lower right, rain-covered window and neon signage visible behind.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "Robot bus driver with smooth black faceplate, glowing amber eyes, dark blue uniform jacket with brass buttons, Route 9 shoulder patch, MARLOWE name tag, dark blue cap with RTP badge, black gloved hands."
+         },
+         {
+          "subject_id": "<|Subject2|>",
+          "display_name": "Fare reader box",
+          "subject_attribute": "Dark matte rectangular box with a lit amber screen displaying MIDDOWN $2.50 THANK YOU, coin slot below the screen."
+         }
+        ],
+        "init_frame_visual_description": "Inside a dimly lit bus cabin at night, a robot bus driver sits in a three-quarter pose angled slightly away from the camera. Its smooth black faceplate is blank with no mouth, flanked by two round glowing amber eyes. It wears a dark blue uniform jacket with brass buttons, a Route 9 patch on the left shoulder, a MARLOWE name tag, and a dark blue cap bearing an RTP badge. Its black gloved right hand rests on top of a dark fare reader box positioned in the lower right of the frame. The fare reader's amber screen glows with text. Through the rain-streaked window behind, a pink neon sign reading MIDDOWN BUS TERMINAL and scattered cyan and pink city bokeh are visible. Warm interior light catches the edges of the cap brim and shoulder seams.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 2",
+          "event_description": "The robot begins in a three-quarter pose facing slightly left. It smoothly rotates its head and upper torso toward the camera, its gloved hand remaining on the fare reader box throughout the turn. The camera drifts in almost imperceptibly closer.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 2",
+            "camera_motion": [
+             "dolly_forward"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 2",
+            "action": "<|Subject1|> turns its head and shoulders from the three-quarter pose to face the camera while its gloved hand stays resting on <|Subject2|>."
+           }
+          ]
+         },
+         {
+          "event_index": 1,
+          "time_range_sec": "2 to 5",
+          "event_description": "Now facing the camera directly, the robot's amber eyes brighten very slightly. It performs one small, deliberate formal nod downward and back up, as if announcing the fare. The fare reader box remains stationary in the lower right with its amber screen glowing. The camera continues its barely perceptible slow push inward, keeping both the robot and the fare reader fully in frame.",
+          "camera_motion": [
+           {
+            "time_range_sec": "2 to 5",
+            "camera_motion": [
+             "dolly_forward"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "2 to 3",
+            "action": "<|Subject1|>'s amber eyes brighten slightly as it settles facing the camera."
+           },
+           {
+            "time_range_sec": "3 to 4.5",
+            "action": "<|Subject1|> performs one small formal nod downward and back up."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "High detail, stable faceplate and uniform form during motion, natural shallow depth of field, no waxy or noisy rendering.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/162529-b049/c4/v1/output.mp4",
+       "last_frame": "/runs/162529-b049/c4/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "Marlowe turns its head and torso to face Ines, who is off-screen toward the camera.",
+          "pass": true,
+          "note": "From 0s to 5s the head and torso rotate and shift toward the camera. The eyes move from looking left to facing forward, and the shoulders turn more frontal."
+         },
+         {
+          "kind": "beat",
+          "item": "Its amber eyes brighten very slightly, a single notch, as it registers a person.",
+          "pass": true,
+          "note": "The eyes look slightly brighter and more glowing by about 1.7-2.2s, but the change is subtle and hard to separate from lighting and camera shifts."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe holds its gaze on Ines in a formal, attentive pose as if delivering the fare, with its smooth black faceplate unchanged and no mouth appearing.",
+          "pass": true,
+          "note": "From about 3.3s to 5.0s the head is held facing the camera in an upright, formal pose. The faceplate stays smooth black and no mouth appears."
+         },
+         {
+          "kind": "beat",
+          "item": "The amber fare reader box stays visible beside it with its lit screen.",
+          "pass": false,
+          "note": "The reader box with its amber screen is visible at first, but it drifts out of frame to the lower right. By 5.0s the screen is cropped and the fare text is cut off."
+         },
+         {
+          "kind": "rule",
+          "item": "Eyes brighter than S06 by a notch only",
+          "pass": true,
+          "note": "The brightness change is modest, with no dramatic flare or overbright eyes."
+         },
+         {
+          "kind": "rule",
+          "item": "Fare reader box visible with amber screen",
+          "pass": false,
+          "note": "The reader and its amber screen are visible through about 4.4s, but by 5.0s only a sliver is left, with the text cut off."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "turn_with_reader_drifting_out_of_frame",
+        "plausible": true,
+        "progress": 0.7,
+        "goal_reached": false,
+        "confidence": 0.6,
+        "key_moment_sec": 3.3,
+        "summary": "Marlowe turns from the side to face the camera and holds a formal pose with its faceplate unchanged and the eyes slightly brighter, while the fare reader slides toward the bottom-right corner and is mostly cropped by the end.",
+        "issues": "The camera drifts or reframes, so the fare reader is cropped out and the fare text is cut off by the end. The hand also shifts position.",
+        "violation": true,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c5",
+     "step": 1,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Quick turn, steady formal hold",
+     "prompt": "The robot bus driver Marlowe, in the blue uniform and cap, with its gloved hand resting on the amber fare reader box, quickly turns its head to face the camera in about one second. Its amber eyes brighten slightly as the turn finishes. It then holds a still, formal, attentive gaze at the camera for the rest of the clip, with one small dip of the chin midway as if stating the fare. The faceplate stays smooth and black with no mouth. The fare reader box and its glowing amber screen stay in the lower right of the frame the whole time. The camera drifts in very slowly and slightly, not enough to crop the reader.",
+     "expected": "A brisk head turn is followed by a steady frontal gaze with a small chin dip. The eyes are a touch brighter, there is no mouth, and the amber fare reader stays fully visible.",
+     "start": "/runs/162529-b049/S09.jpg",
+     "seed": 105,
+     "ctx_goal": "Marlowe turns to face Ines. Its amber eyes brighten very slightly, as if registering a person for the first time in a long time. It speaks the fare in its formal voice.",
+     "ctx_cons": [
+      "Eyes brighter than S06 by a notch only",
+      "Fare reader box visible with amber screen"
+     ],
+     "ctx_beats": [
+      "Marlowe turns its head and torso to face Ines, who is off-screen toward the camera.",
+      "Its amber eyes brighten very slightly, a single notch, as it registers a person.",
+      "Marlowe holds its gaze on Ines in a formal, attentive pose as if delivering the fare, with its smooth black faceplate unchanged and no mouth appearing.",
+      "The amber fare reader box stays visible beside it with its lit screen."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 18.1,
+       "caption": {
+        "video_style": "Cinematic live-action, one continuous shot, no cuts. Rainy neon-noir atmosphere with shallow depth of field and soft bokeh.",
+        "lighting": "Warm amber glow from the fare reader screen and interior dome lamps, cool magenta and cyan neon from rain-streaked windows, soft reflections on the metal faceplate.",
+        "perspective_view": "Medium close-up, chest-up framing, robot centered, fare reader visible in the lower right corner throughout.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "Robot bus driver with smooth black metal faceplate, two round glowing amber eyes, dark blue uniform jacket with brass buttons, Route 9 shoulder patch, MARLOWE name tag, dark blue cap with RTP badge, dark green tie, black segmented mechanical glove on right hand."
+         }
+        ],
+        "init_frame_visual_description": "Inside a dimly lit bus at night, a robot bus driver sits centered in a medium close-up, chest-up. Its smooth black metal faceplate shows two round glowing amber eyes and no mouth. It wears a dark blue uniform jacket with brass buttons, a Route 9 patch on the left shoulder, a MARLOWE name tag, a dark green tie, and a dark blue cap with an RTP badge. Its black segmented mechanical right hand rests on a dark fare reader box in the lower right of the frame. The reader's amber screen glows with the text MIDTOWN $2.50 THANK YOU. Through rain-streaked windows behind, a pink neon sign reads MIDTOWN BUS TERMINAL, with scattered cyan and magenta city bokeh. A small sign reading PLEASE MOVE TO THE REAR is visible in the upper left background. Warm interior light illuminates the robot's faceplate and uniform.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "The robot bus driver, initially facing slightly to its left, quickly rotates its head to face the camera within the first second. As the turn completes, its amber eyes brighten slightly. It then holds a still, formal, attentive gaze directly at the camera. Midway through the clip, the head performs one small, deliberate dip of the chin, as if announcing the fare, then returns to the steady forward gaze. The gloved right hand remains resting on the fare reader box throughout. The fare reader's amber screen stays visible in the lower right. The camera drifts in very slowly and subtly, without cropping the reader box.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "dolly_forward"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 1",
+            "action": "<|Subject1|> quickly turns its head from a slight leftward angle to face directly at the camera, amber eyes brightening as the turn finishes."
+           },
+           {
+            "time_range_sec": "1 to 2.5",
+            "action": "<|Subject1|> holds a still, formal, attentive gaze at the camera."
+           },
+           {
+            "time_range_sec": "2.5 to 3.5",
+            "action": "<|Subject1|> performs one small deliberate dip of the chin, then returns to the steady forward gaze."
+           },
+           {
+            "time_range_sec": "3.5 to 5",
+            "action": "<|Subject1|> continues holding the still, attentive gaze at the camera with gloved hand resting on the fare reader."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Cinematic, sharp focal subject with soft background bokeh, stable faceplate and uniform detail during motion, natural rain and neon atmosphere.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/162529-b049/c5/v1/output.mp4",
+       "last_frame": "/runs/162529-b049/c5/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "Marlowe turns its head and torso to face Ines, who is off-screen toward the camera.",
+          "pass": false,
+          "note": "Marlowe is already roughly facing the camera at 0s. Across the clip the head and torso shift slightly and the camera pushes in and drifts, but there is no clear turn toward Ines."
+         },
+         {
+          "kind": "beat",
+          "item": "Its amber eyes brighten very slightly, a single notch, as it registers a person.",
+          "pass": false,
+          "note": "The eyes are dim amber at 0s and glow slightly brighter from 0.6s, but this is mixed with the camera drift. A single-notch brightening on registering a person is not clearly distinguishable."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe holds its gaze on Ines in a formal, attentive pose as if delivering the fare, with its smooth black faceplate unchanged and no mouth appearing.",
+          "pass": true,
+          "note": "From about 1.7s to 5.0s Marlowe stays facing forward in a formal pose. The faceplate is smooth black with no mouth appearing."
+         },
+         {
+          "kind": "beat",
+          "item": "The amber fare reader box stays visible beside it with its lit screen.",
+          "pass": false,
+          "note": "The reader is visible with its lit amber screen through 3.3s. After that the camera drift pushes it out of frame, so it is cropped to the screen's top edge at 4.4s and 5.0s, and the text is cut off."
+         },
+         {
+          "kind": "rule",
+          "item": "Eyes brighter than S06 by a notch only",
+          "pass": null,
+          "note": "No S06 reference is available. The eyes look consistently amber with a slight increase from the first frame."
+         },
+         {
+          "kind": "rule",
+          "item": "Fare reader box visible with amber screen",
+          "pass": true,
+          "note": "The reader with its amber screen is visible in every frame, though partly cropped at the end."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "minimal_motion_camera_drift",
+        "plausible": true,
+        "progress": 0.3,
+        "goal_reached": false,
+        "confidence": 0.6,
+        "key_moment_sec": 0.6,
+        "summary": "Marlowe stays roughly facing the camera while the camera pushes in and drifts, so the reader slides toward the edge. There is no clear turn toward Ines and no readable fare delivery.",
+        "issues": "The fare reader is progressively cropped out of frame by the camera drift. The text on the reader shifts and gets cut off at the end.",
+        "violation": false,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c6",
+     "step": 1,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Slow turn, eye glow emphasis",
+     "prompt": "The robot bus driver Marlowe, in the blue uniform and cap, keeps its hand on the amber fare reader box. It turns its head toward the camera smoothly and finishes facing it by about three seconds. During the turn its amber eyes warm up and brighten by a small notch, as if noticing a person for the first time in a long while, without becoming a glare. At the end it gives a slight formal nod. The faceplate stays blank and smooth with no mouth. The fare reader with its lit amber $2.50 screen stays in place in the lower right, fully in view. The camera drifts in very slowly, with a tiny movement, and the fare reader stays in frame.",
+     "expected": "A smooth turn to face the camera with the eye glow rising subtly to a gentle nod. No mouth appears, and the amber fare reader remains visible and lit at the end.",
+     "start": "/runs/162529-b049/S09.jpg",
+     "seed": 106,
+     "ctx_goal": "Marlowe turns to face Ines. Its amber eyes brighten very slightly, as if registering a person for the first time in a long time. It speaks the fare in its formal voice.",
+     "ctx_cons": [
+      "Eyes brighter than S06 by a notch only",
+      "Fare reader box visible with amber screen"
+     ],
+     "ctx_beats": [
+      "Marlowe turns its head and torso to face Ines, who is off-screen toward the camera.",
+      "Its amber eyes brighten very slightly, a single notch, as it registers a person.",
+      "Marlowe holds its gaze on Ines in a formal, attentive pose as if delivering the fare, with its smooth black faceplate unchanged and no mouth appearing.",
+      "The amber fare reader box stays visible beside it with its lit screen."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 17.9,
+       "caption": {
+        "video_style": "Cinematic live-action with a moody, rain-soaked atmosphere, presented as one continuous uninterrupted shot.",
+        "lighting": "Dimly lit bus interior with warm amber accents from the fare reader and soft, colorful neon city lights filtering through rain-streaked windows.",
+        "perspective_view": "Medium close-up focusing on the upper body of the robot driver, with the fare reader visible in the lower right corner.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "A robot bus driver with a smooth, blank black faceplate, glowing amber eyes, wearing a dark blue uniform jacket, a dark tie, and a matching blue cap with a gold badge."
+         }
+        ],
+        "init_frame_visual_description": "A medium close-up shot inside a dimly lit bus interior. The robot bus driver, Marlowe, is positioned slightly left of center, wearing a dark blue uniform jacket, a dark tie, and a matching blue cap with a gold badge. Its face is a smooth, blank black faceplate with two glowing amber eyes. Its right hand rests on a dark grey fare reader box located in the lower right corner, which displays a bright amber screen reading 'MIDTOWN $2.50 THANK YOU'. Through the rain-streaked window behind the driver, a neon sign reading 'MIDTOWN BUS TERMINAL' is visible in pink and blue hues.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 3",
+          "event_description": "The robot driver smoothly turns its head to face directly toward the camera. As it turns, the amber glow of its eyes brightens slightly, conveying a subtle sense of awareness. The camera begins a very slow, subtle drift forward.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 3",
+            "camera_motion": [
+             "dolly_forward"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 3",
+            "action": "<|Subject1|> turns its head smoothly to face the camera while its amber eyes brighten slightly."
+           }
+          ]
+         },
+         {
+          "event_index": 1,
+          "time_range_sec": "3 to 5",
+          "event_description": "The robot driver gives a slight, formal nod toward the camera. The camera continues its slow forward drift, keeping the driver and the fare reader fully in frame.",
+          "camera_motion": [
+           {
+            "time_range_sec": "3 to 5",
+            "camera_motion": [
+             "dolly_forward"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "3 to 5",
+            "action": "<|Subject1|> gives a slight, formal nod toward the camera."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "High quality, sharp focus on the subject with a shallow depth of field blurring the background neon lights.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/162529-b049/c6/v1/output.mp4",
+       "last_frame": "/runs/162529-b049/c6/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "Marlowe turns its head and torso to face Ines, who is off-screen toward the camera.",
+          "pass": false,
+          "note": "Marlowe's head and torso stay in nearly the same pose from 0s to 5s. There is a slight camera push-in and a small head drift, but no clear turn toward Ines."
+         },
+         {
+          "kind": "beat",
+          "item": "Its amber eyes brighten very slightly, a single notch, as it registers a person.",
+          "pass": true,
+          "note": "The eyes look slightly brighter from 0.0s to 0.6s and stay bright after that. The change is subtle and may be a lighting shift or a one-notch brightening."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe holds its gaze on Ines in a formal, attentive pose as if delivering the fare, with its smooth black faceplate unchanged and no mouth appearing.",
+          "pass": false,
+          "note": "The face is frontal and attentive, the faceplate stays smooth and black, and no mouth appears. But there is no visible turn toward Ines and no sign of delivering the fare. It looks like a static hold."
+         },
+         {
+          "kind": "beat",
+          "item": "The amber fare reader box stays visible beside it with its lit screen.",
+          "pass": true,
+          "note": "The fare reader shows an amber 'MIDTOWN $2.50' screen in every frame, though the camera push-in crops it partly at the end."
+         },
+         {
+          "kind": "rule",
+          "item": "Eyes brighter than S06 by a notch only",
+          "pass": true,
+          "note": "The eyes brighten by a single modest notch at 0.0s to 0.6s with no extreme glow. There is no S06 reference frame, so this is judged from the clip alone."
+         },
+         {
+          "kind": "rule",
+          "item": "Fare reader box visible with amber screen",
+          "pass": true,
+          "note": "The reader and its amber screen are visible throughout."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "no_turn_static_pose",
+        "plausible": true,
+        "progress": 0.3,
+        "goal_reached": false,
+        "confidence": 0.65,
+        "key_moment_sec": 0.6,
+        "summary": "Marlowe stays in a mostly frontal pose with a slight camera push-in. Its eyes brighten a little at the start and the fare reader stays lit, but there is no clear turn toward Ines.",
+        "issues": "Minor drift in the head and nameplate text, which is garbled and changes between frames. Otherwise there are no major glitches.",
+        "violation": false,
+        "matches_intent": false
+       }
+      }
+     ]
+    }
+   ],
+   "chosen": "c1",
+   "action": "S09: Balanced turn and glow",
+   "brief": "Marlowe turns to face Ines. Its amber eyes brighten very slightly, as if registering a person for the first time in a long time. It speaks the fare in its formal voice.",
+   "qc": [
+    "Eyes brighter than S06 by a notch only",
+    "Fare reader box visible with amber screen"
+   ],
+   "camera": "eye level, slightly from Ines's side of the fare reader, DRIFT_IN_SLOW, Marlowe centre-right, amber fare reader box screen-left",
+   "beats": [
+    "Marlowe turns its head and torso to face Ines, who is off-screen toward the camera.",
+    "Its amber eyes brighten very slightly, a single notch, as it registers a person.",
+    "Marlowe holds its gaze on Ines in a formal, attentive pose as if delivering the fare, with its smooth black faceplate unchanged and no mouth appearing.",
+    "The amber fare reader box stays visible beside it with its lit screen."
+   ],
+   "partial": false
+  },
+  {
+   "i": 2,
+   "shot_id": "S21",
+   "state": "/runs/162529-b049/S21.jpg",
+   "rollouts": [
+    {
+     "id": "c7",
+     "step": 2,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Balanced watch, wave, return",
+     "prompt": "The robot bus driver Marlowe, in the navy uniform and peaked cap with glowing amber eyes, holds the folded yellow umbrella against its chest with its right hand and looks out through the windshield. In the soft background, the woman in the yellow coat reaches the blue door under the lantern, turns, and gives a small wave. Marlowe lifts its left hand from the steering wheel to chest height in a small wave back, and its amber eyes glow fully bright. The umbrella stays held against its chest. The camera pushes in slowly.",
+     "expected": "Marlowe keeps the umbrella at its chest, the woman waves at the blue door, Marlowe waves back with a small hand lift, and its eyes shine bright.",
+     "start": "/runs/162529-b049/S21.jpg",
+     "seed": 107,
+     "ctx_goal": "Marlowe holds the umbrella in its lap and watches Ines walk to her little blue door, rain thinning. At her door she turns and gives a small wave. It lifts a hand in return. Its eyes shine fully.",
+     "ctx_cons": [
+      "Umbrella held against his chest",
+      "Eyes at full brightness",
+      "Blue door and lantern visible in the soft background"
+     ],
+     "ctx_beats": [
+      "Marlowe holds the folded yellow umbrella against its chest and looks out through the windshield, with rain thinning.",
+      "Ines, in the yellow coat, reaches her blue door in the soft background.",
+      "Ines turns at the door and gives a small wave.",
+      "Marlowe lifts its free hand in a small wave back while its eyes glow at full brightness."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 19.3,
+       "caption": {
+        "video_style": "Cinematic stylized realism with a moody, atmospheric quality. One continuous shot throughout.",
+        "lighting": "Warm amber interior glow from a single overhead lamp contrasts with cool blue-teal rain-washed city light outside. Neon pink and cyan reflections streak across wet glass and pavement. The robot's amber eyes cast a localized warm glow on its visor edges.",
+        "perspective_view": "Medium close-up from inside the bus cabin, framing the driver from the chest up with the windshield and left-side window visible behind him. The steering wheel occupies the lower foreground.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "Robot bus driver with a dark rounded visor head, two glowing amber circular eyes, navy peaked cap with a small brass RTP badge, navy uniform jacket with brass buttons, name tag reading MARLOWE, ROUTE 9 shield patch on the left sleeve, dark tie, and black segmented gloves."
+         },
+         {
+          "subject_id": "<|Subject2|>",
+          "display_name": "Woman in yellow coat",
+          "subject_attribute": "Human woman wearing a knee-length yellow coat, carrying a dark handbag, standing on the wet sidewalk outside."
+         }
+        ],
+        "init_frame_visual_description": "Inside a vintage bus cabin at night, a robot driver sits behind a large black steering wheel. His dark visor head bears two bright amber circular eyes, and he wears a navy peaked cap with a small brass badge, a navy uniform jacket with brass buttons, a name tag reading MARLOWE, and a ROUTE 9 shield patch on the left sleeve. His black-gloved right hand holds a folded yellow umbrella against his chest. Rain streaks the windshield and side window, through which a wet city street glows with pink and cyan neon reflections. On the sidewalk outside, a woman in a yellow coat stands near a blue door beneath a warm lantern, one arm slightly raised. A single warm overhead lamp inside the cabin casts amber light on the driver's cap and shoulders.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "The woman outside reaches the blue door under the lantern, turns toward the bus, and gives a small wave. Marlowe watches through the windshield, then lifts his left hand from the steering wheel to chest height and returns a small wave. His amber eyes brighten to full intensity. The folded yellow umbrella remains held against his chest in his right hand throughout. The camera pushes in slowly, tightening the framing on Marlowe's visor and upper torso.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "dolly_forward"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 1.5",
+            "action": "<|Subject2|> turns toward the bus and raises one hand in a small wave."
+           },
+           {
+            "time_range_sec": "1.5 to 3.5",
+            "action": "<|Subject1|> lifts his left hand from the steering wheel to chest height and waves back in a small, deliberate gesture."
+           },
+           {
+            "time_range_sec": "3.5 to 5",
+            "action": "<|Subject1|>'s amber eyes glow at full brightness as his left hand holds the wave position."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Sharp focal detail on the driver with natural motion blur on background rain and neon. Stable face, limbs, and object form throughout. No waxy rendering or sharpening halos.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/162529-b049/c7/v1/output.mp4",
+       "last_frame": "/runs/162529-b049/c7/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "Marlowe holds the folded yellow umbrella against its chest and looks out through the windshield, with rain thinning.",
+          "pass": true,
+          "note": "Throughout (0-5s) Marlowe holds the folded yellow umbrella against his chest. Rain on the glass looks light. He looks roughly toward the camera and window, so the 'looks out' part is only loosely shown."
+         },
+         {
+          "kind": "beat",
+          "item": "Ines, in the yellow coat, reaches her blue door in the soft background.",
+          "pass": false,
+          "note": "Ines walks in the background (2.2-3.9s) but never clearly arrives at a blue door. A teal/green door is faintly visible, and she is partly hidden by the frame by 4.4s."
+         },
+         {
+          "kind": "beat",
+          "item": "Ines turns at the door and gives a small wave.",
+          "pass": false,
+          "note": "Ines waves at the start (0-1.1s) while standing on the sidewalk, before reaching any door. By 2.2-3.9s she is facing the camera with no wave visible. The wave comes in the wrong order and not at the door."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe lifts its free hand in a small wave back while its eyes glow at full brightness.",
+          "pass": true,
+          "note": "From 3.9s to 5.0s Marlowe raises his free hand in a wave. His eyes glow bright orange."
+         },
+         {
+          "kind": "rule",
+          "item": "Umbrella held against his chest",
+          "pass": true,
+          "note": "The umbrella is held upright against his chest/shoulder in every frame."
+         },
+         {
+          "kind": "rule",
+          "item": "Eyes at full brightness",
+          "pass": true,
+          "note": "The eyes glow bright orange in all frames."
+         },
+         {
+          "kind": "rule",
+          "item": "Blue door and lantern visible in the soft background",
+          "pass": true,
+          "note": "A lantern is visible in the background in every frame. A teal-blue door is visible beside it, though dim."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "wave_before_door",
+        "plausible": true,
+        "progress": 0.55,
+        "goal_reached": false,
+        "confidence": 0.6,
+        "key_moment_sec": 4.4,
+        "summary": "Marlowe holds the umbrella and waves back at the end, but Ines waves at the start on the sidewalk and then drifts out of frame without a clear arrival and turn at her door.",
+        "issues": "The camera drifts and zooms, so Ines is cropped out by the end. The background door is ambiguous and there is slight shifting in the background.",
+        "violation": false,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c8",
+     "step": 2,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Long watch, late small wave",
+     "prompt": "The robot bus driver Marlowe, wearing a peaked cap with glowing amber eyes, sits still and holds the folded yellow umbrella against its chest, head turned toward the windshield. Beyond the glass the woman in the yellow coat walks the last steps to the blue door beside the glowing lantern while the rain thins. She turns and gives a small wave. Only at the end does Marlowe raise its free gloved hand slightly in reply, its eyes brightening to full glow. The camera pushes in slowly.",
+     "expected": "Most of the clip shows Marlowe watching the woman walk to the blue door, then she waves and Marlowe lifts its hand at the end with bright eyes.",
+     "start": "/runs/162529-b049/S21.jpg",
+     "seed": 108,
+     "ctx_goal": "Marlowe holds the umbrella in its lap and watches Ines walk to her little blue door, rain thinning. At her door she turns and gives a small wave. It lifts a hand in return. Its eyes shine fully.",
+     "ctx_cons": [
+      "Umbrella held against his chest",
+      "Eyes at full brightness",
+      "Blue door and lantern visible in the soft background"
+     ],
+     "ctx_beats": [
+      "Marlowe holds the folded yellow umbrella against its chest and looks out through the windshield, with rain thinning.",
+      "Ines, in the yellow coat, reaches her blue door in the soft background.",
+      "Ines turns at the door and gives a small wave.",
+      "Marlowe lifts its free hand in a small wave back while its eyes glow at full brightness."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 19.9,
+       "caption": {
+        "video_style": "Stylized cinematic 3D animation, film-grain texture, one uninterrupted continuous shot with a slow forward push.",
+        "lighting": "Warm amber interior glow from a single overhead cabin lamp, cool blue-teal night exterior with pink and cyan neon reflections on rain-wet pavement, raindrops catching light on the windshield.",
+        "perspective_view": "Medium shot from inside the bus cabin, camera facing the driver, windshield and left-side window visible in the background.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "Robot bus driver with a dark rounded head, two glowing amber circular eyes, dark peaked cap bearing a small RTP badge, dark navy uniform jacket with a MARLOWE name tag and a ROUTE 9 shield patch on the left sleeve, dark gloves, dark tie."
+         },
+         {
+          "subject_id": "<|Subject2|>",
+          "display_name": "Woman in yellow coat",
+          "subject_attribute": "Human woman wearing a knee-length yellow raincoat, carrying a dark handbag, standing on a wet sidewalk outside."
+         }
+        ],
+        "init_frame_visual_description": "Inside a vintage bus cabin lit by a single warm amber overhead lamp, a robot driver sits behind a large dark steering wheel. Its dark rounded head features two glowing amber circular eyes and wears a dark peaked cap with a small RTP badge. A dark navy uniform jacket bears a MARLOWE name tag on the right chest and a ROUTE 9 shield patch on the left sleeve. Dark-gloved hands hold a folded yellow umbrella against its chest. Through the rain-speckled windshield and left-side window, a woman in a knee-length yellow raincoat stands on a wet sidewalk near a blue door beside a glowing amber lantern. Pink and cyan neon signs reflect on rain-slicked pavement in the background. The cabin interior shows dark wood and metal trim with a frosted glass panel on the right.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "The woman in the yellow coat walks the final steps toward the blue door beside the glowing lantern as rain thins around her. She reaches the door, pauses, turns back toward the bus, and raises one hand in a small wave. Marlowe sits still, holding the folded yellow umbrella against its chest with both gloved hands, head angled toward the windshield. Only near the end does Marlowe slowly raise its free right gloved hand slightly in reply while its amber eyes brighten to full glow. The camera pushes in steadily throughout, gradually tightening the framing on Marlowe.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "dolly_forward"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 2.5",
+            "action": "<|Subject2|> walks the last few steps to the blue door beside the glowing lantern, then pauses and turns back toward the bus."
+           },
+           {
+            "time_range_sec": "2.5 to 3.5",
+            "action": "<|Subject2|> raises one hand in a small wave toward the bus."
+           },
+           {
+            "time_range_sec": "3.5 to 5",
+            "action": "<|Subject1|> slowly raises its free right gloved hand slightly in reply while its amber eyes brighten to full glow."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Stylized cinematic 3D with film-grain texture, stable faces and forms during motion, selective shallow depth on the background.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/162529-b049/c8/v1/output.mp4",
+       "last_frame": "/runs/162529-b049/c8/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "Marlowe holds the folded yellow umbrella against its chest and looks out through the windshield, with rain thinning.",
+          "pass": true,
+          "note": "Throughout (0-5s) Marlowe holds the folded yellow umbrella up against his chest/shoulder, looking toward the window. Rain on the glass appears light, but thinning is not clearly shown."
+         },
+         {
+          "kind": "beat",
+          "item": "Ines, in the yellow coat, reaches her blue door in the soft background.",
+          "pass": false,
+          "note": "Ines walks around in the background (0.6-4.4s) but never clearly arrives at a blue door. The door behind her is teal and dark, and she is in front of it without opening or entering."
+         },
+         {
+          "kind": "beat",
+          "item": "Ines turns at the door and gives a small wave.",
+          "pass": false,
+          "note": "Ines waves at 0-1.1s, early and while facing the bus. At the door later (3.9-4.4s) she holds a bag and turns away, with no clear wave then. The wave does not come after she reaches the door."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe lifts its free hand in a small wave back while its eyes glow at full brightness.",
+          "pass": true,
+          "note": "At 5.0s Marlowe raises his gloved hand in a wave. His eyes are bright orange throughout."
+         },
+         {
+          "kind": "rule",
+          "item": "Umbrella held against his chest",
+          "pass": true,
+          "note": "The umbrella is held against his chest/shoulder in every frame."
+         },
+         {
+          "kind": "rule",
+          "item": "Eyes at full brightness",
+          "pass": true,
+          "note": "The eyes glow bright orange in every frame, including the wave at 5.0s."
+         },
+         {
+          "kind": "rule",
+          "item": "Blue door and lantern visible in the soft background",
+          "pass": true,
+          "note": "A teal/blue door and a glowing lantern are visible in the soft background in every frame."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "sequence_wrong_order_wave",
+        "plausible": true,
+        "progress": 0.5,
+        "goal_reached": false,
+        "confidence": 0.7,
+        "key_moment_sec": 5.0,
+        "summary": "Marlowe holds the umbrella while Ines waves early and then wanders near the door; she does not clearly reach it and wave at the end, and Marlowe raises his hand in a wave only at 5.0s.",
+        "issues": "The sequence is out of order: Ines waves at the start instead of after reaching her door, and her walk is ambiguous. Her pose also shifts oddly between frames.",
+        "violation": false,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c9",
+     "step": 2,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Warm eyes, bigger wave",
+     "prompt": "The robot bus driver Marlowe in its navy uniform and peaked cap holds the folded yellow umbrella firmly against its chest with one hand. Through the rainy windshield, the woman in the yellow coat arrives at the blue door, turns, and waves. Marlowe lifts its free gloved hand up near its shoulder and gives a clear, gentle wave, while its amber eyes glow brighter until they shine at full brightness. The camera pushes in slowly toward Marlowe's face.",
+     "expected": "The woman waves at the blue door, Marlowe gives a clearly visible wave with its free hand near the shoulder, the umbrella stays held at its chest, and its eyes reach full brightness.",
+     "start": "/runs/162529-b049/S21.jpg",
+     "seed": 109,
+     "ctx_goal": "Marlowe holds the umbrella in its lap and watches Ines walk to her little blue door, rain thinning. At her door she turns and gives a small wave. It lifts a hand in return. Its eyes shine fully.",
+     "ctx_cons": [
+      "Umbrella held against his chest",
+      "Eyes at full brightness",
+      "Blue door and lantern visible in the soft background"
+     ],
+     "ctx_beats": [
+      "Marlowe holds the folded yellow umbrella against its chest and looks out through the windshield, with rain thinning.",
+      "Ines, in the yellow coat, reaches her blue door in the soft background.",
+      "Ines turns at the door and gives a small wave.",
+      "Marlowe lifts its free hand in a small wave back while its eyes glow at full brightness."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 19.6,
+       "caption": {
+        "video_style": "Stylized cinematic 3D animation with a moody, painterly finish, rendered as one continuous unbroken shot.",
+        "lighting": "Warm amber interior glow from the bus cabin contrasts with cool blue-teal rain outside; pink and cyan neon reflections streak across the wet windshield.",
+        "perspective_view": "Medium shot from inside the bus cabin, facing the driver's seat, with the rainy street and sidewalk visible through the windshield behind.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "Robot bus driver with a dark rounded helmet, two glowing amber circular eyes, navy peaked cap bearing a small RTP badge, navy uniform jacket with a MARLOWE name tag and a ROUTE 9 shield patch, black gloves."
+         },
+         {
+          "subject_id": "<|Subject2|>",
+          "display_name": "Woman in yellow coat",
+          "subject_attribute": "Human woman wearing a knee-length yellow rain coat, standing on the wet sidewalk outside."
+         }
+        ],
+        "init_frame_visual_description": "Inside a vintage bus cabin, a robot driver sits behind a large black steering wheel. Its dark rounded helmet carries two glowing amber eyes and a navy peaked cap with a small RTP badge. A navy uniform jacket bears a MARLOWE name tag and a ROUTE 9 shield patch. One black-gloved hand grips a folded yellow umbrella against its chest; the other gloved hand rests on the steering wheel. Through the rain-streaked windshield, a woman in a yellow rain coat stands on the wet sidewalk near a blue door, one arm raised in a wave. Pink and cyan neon signs reflect off the rain-slicked street, and warm amber light fills the cabin interior.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "Marlowe lifts its free gloved hand from the steering wheel and raises it beside its shoulder in a clear, gentle wave. Simultaneously, its two amber eyes brighten steadily from their resting glow to full luminance. Outside the windshield, the woman in the yellow coat holds her wave toward the bus. The camera pushes in slowly toward Marlowe's face throughout, gradually tightening the framing from a medium shot to a closer view of the helmet and glowing eyes.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "dolly_forward"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 2.5",
+            "action": "<|Subject1|> lifts its free gloved hand from the steering wheel and raises it beside its shoulder, then waves gently side to side."
+           },
+           {
+            "time_range_sec": "0.5 to 4",
+            "action": "<|Subject1|>'s amber eyes brighten gradually from their resting glow to full luminance."
+           },
+           {
+            "time_range_sec": "0 to 5",
+            "action": "<|Subject2|> stands on the wet sidewalk near the blue door and holds her raised-arm wave toward the bus."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Stylized cinematic 3D with painterly rendering, stable forms and clean motion.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/162529-b049/c9/v1/output.mp4",
+       "last_frame": "/runs/162529-b049/c9/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "Marlowe holds the folded yellow umbrella against its chest and looks out through the windshield, with rain thinning.",
+          "pass": false,
+          "note": "Marlowe holds the folded umbrella at chest/side height, but he looks at the camera rather than out the windshield. Rain thinning is not clearly shown."
+         },
+         {
+          "kind": "beat",
+          "item": "Ines, in the yellow coat, reaches her blue door in the soft background.",
+          "pass": false,
+          "note": "Ines stands in a yellow coat on the street with her arm raised from 0s, and she never visibly walks to or reaches a blue door."
+         },
+         {
+          "kind": "beat",
+          "item": "Ines turns at the door and gives a small wave.",
+          "pass": true,
+          "note": "Ines raises her arm in a wave from 0.0s to about 3.3s, though she turns away or is occluded by 4s."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe lifts its free hand in a small wave back while its eyes glow at full brightness.",
+          "pass": true,
+          "note": "Marlowe raises his gloved hand in a wave from 1.1s to 3.9s, and his eyes glow orange."
+         },
+         {
+          "kind": "rule",
+          "item": "Umbrella held against his chest",
+          "pass": true,
+          "note": "The umbrella is held upright against his chest/shoulder in all frames, with the handle visible near the shoulder."
+         },
+         {
+          "kind": "rule",
+          "item": "Eyes at full brightness",
+          "pass": true,
+          "note": "Eyes glow bright amber throughout, and brightest in the close-ups at 4.4s and 5.0s."
+         },
+         {
+          "kind": "rule",
+          "item": "Blue door and lantern visible in the soft background",
+          "pass": false,
+          "note": "A lantern is visible in the background, but no distinct little blue door is visible. The background has a teal doorway at most."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "wave_exchange_without_door_arrival",
+        "plausible": true,
+        "progress": 0.5,
+        "goal_reached": false,
+        "confidence": 0.6,
+        "key_moment_sec": 2.2,
+        "summary": "Marlowe, holding the umbrella, waves back at the yellow-coated Ines, who is already waving from the street, while the camera pushes in on his glowing eyes. No walk to a blue door is shown.",
+        "issues": "The camera drifts and zooms heavily, and Ines never clearly reaches a blue door.",
+        "violation": true,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c10",
+     "step": 2,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Walk first, wave, answer",
+     "prompt": "The robot bus driver Marlowe, in the blue uniform and peaked cap, keeps the folded yellow umbrella held against its chest with its right hand and turns its glowing eyes toward the woman in the yellow coat seen through the windshield. She walks the last few steps along the wet street to the small blue door beside the glowing lantern, and the rain on the glass thins. She stops at the door, turns toward the bus and lifts her hand in a small wave. Marlowe then raises its free left hand a little in answer while its eyes brighten to full glow. The camera pushes in slowly.",
+     "expected": "Ines visibly walks to the blue door by the lantern, turns and waves, then Marlowe lifts a hand while holding the umbrella to its chest and its eyes glow fully.",
+     "start": "/runs/162529-b049/S21.jpg",
+     "seed": 110,
+     "ctx_goal": "Marlowe holds the umbrella in its lap and watches Ines walk to her little blue door, rain thinning. At her door she turns and gives a small wave. It lifts a hand in return. Its eyes shine fully.",
+     "ctx_cons": [
+      "Umbrella held against his chest",
+      "Eyes at full brightness",
+      "Blue door and lantern visible in the soft background"
+     ],
+     "ctx_beats": [
+      "Marlowe holds the folded yellow umbrella against its chest and looks out through the windshield, with rain thinning.",
+      "Ines, in the yellow coat, reaches her blue door in the soft background.",
+      "Ines turns at the door and gives a small wave.",
+      "Marlowe lifts its free hand in a small wave back while its eyes glow at full brightness."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 17.9,
+       "caption": {
+        "video_style": "Cinematic stylized realism with rain-soaked atmosphere, one continuous shot.",
+        "lighting": "Warm interior lamp glow contrasting with cool blue rain and pink neon reflections on wet glass.",
+        "perspective_view": "Medium close-up from inside the bus cabin, framing the driver and the rain-streaked windshield behind him.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "Robot bus driver with dark metallic face, two round glowing amber eyes, blue uniform jacket with brass buttons, name tag reading MARLOWE, Route 9 shoulder patch, peaked cap with RTP badge, black gloves."
+         },
+         {
+          "subject_id": "<|Subject2|>",
+          "display_name": "Woman",
+          "subject_attribute": "Human woman in a knee-length yellow coat carrying a dark handbag, standing on a rain-wet street."
+         }
+        ],
+        "init_frame_visual_description": "Inside a vintage bus cabin, a robot driver sits behind a large black steering wheel. His dark metallic face bears two round glowing amber eyes. He wears a blue uniform jacket with brass buttons, a name tag reading MARLOWE, a Route 9 shoulder patch, and a peaked cap with an RTP badge. His right gloved hand holds a folded yellow umbrella against his chest. Through the rain-streaked windshield, a woman in a yellow coat stands on a wet street near a small blue door beside a glowing lantern. Pink and teal neon reflections shimmer on the rain-slicked pavement. Warm interior light illuminates the driver's face and uniform while cool blue tones fill the exterior scene.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "Marlowe turns his glowing amber eyes toward the woman visible through the windshield. She walks the last few steps along the wet street to the small blue door beside the glowing lantern, rain thinning on the glass. She stops at the door, turns toward the bus and lifts her hand in a small wave. Marlowe raises his free left hand slightly in answer while his eyes brighten to full glow. The camera pushes in slowly throughout.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "dolly_forward"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 1.5",
+            "action": "<|Subject1|> turns his glowing eyes toward the woman through the windshield while keeping the folded yellow umbrella held against his chest with his right hand."
+           },
+           {
+            "time_range_sec": "0.5 to 3",
+            "action": "<|Subject2|> walks the last few steps along the wet street to the small blue door beside the glowing lantern as rain on the glass thins."
+           },
+           {
+            "time_range_sec": "3 to 4",
+            "action": "<|Subject2|> stops at the blue door, turns toward the bus and lifts her hand in a small wave."
+           },
+           {
+            "time_range_sec": "3.5 to 5",
+            "action": "<|Subject1|> raises his free left hand slightly in answer while his eyes brighten to full glow."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Sharp cinematic detail with stable faces, limbs and object form during motion.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/162529-b049/c10/v1/output.mp4",
+       "last_frame": "/runs/162529-b049/c10/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "Marlowe holds the folded yellow umbrella against its chest and looks out through the windshield, with rain thinning.",
+          "pass": true,
+          "note": "Throughout (0-5s) Marlowe holds the folded yellow umbrella against its chest. Its gaze appears to be out toward the street, though the head is mostly forward-facing. Rain on the glass looks light, but the thinning is not clearly visible."
+         },
+         {
+          "kind": "beat",
+          "item": "Ines, in the yellow coat, reaches her blue door in the soft background.",
+          "pass": false,
+          "note": "Ines walks toward the door, but at 5.0s she is still a few steps from it, standing to the left of the door. She never clearly reaches it."
+         },
+         {
+          "kind": "beat",
+          "item": "Ines turns at the door and gives a small wave.",
+          "pass": false,
+          "note": "Ines does not turn and wave at the door. She raises an arm at 0-0.6s as she walks away, but that is before reaching the door. At 4.4-5.0s she faces the camera and smiles with no wave."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe lifts its free hand in a small wave back while its eyes glow at full brightness.",
+          "pass": true,
+          "note": "From 3.9s Marlowe lifts its left hand in a small wave, still visible at 4.4s. Its eyes glow bright orange."
+         },
+         {
+          "kind": "rule",
+          "item": "Umbrella held against his chest",
+          "pass": true,
+          "note": "The umbrella is held against its chest/shoulder in every frame."
+         },
+         {
+          "kind": "rule",
+          "item": "Eyes at full brightness",
+          "pass": true,
+          "note": "The eyes are bright orange from 0.6s onward. They are dim at 0s but at full brightness by the end."
+         },
+         {
+          "kind": "rule",
+          "item": "Blue door and lantern visible in the soft background",
+          "pass": true,
+          "note": "A blue/teal door and a glowing lantern are visible in the soft background from 1.1s to 5.0s."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "missing_wave_exchange",
+        "plausible": true,
+        "progress": 0.55,
+        "goal_reached": false,
+        "confidence": 0.7,
+        "key_moment_sec": 3.9,
+        "summary": "Marlowe holds the umbrella and its eyes brighten. Ines walks toward her blue door but never turns to wave there, and Marlowe raises its hand in a wave near the end anyway.",
+        "issues": "The woman's wave happens at the start rather than at the door, so the waves are not exchanged. Her walking direction and position are inconsistent, and she seems to approach the camera.",
+        "violation": false,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c11",
+     "step": 2,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Long walk, quick answer",
+     "prompt": "The robot Marlowe sits at the wheel holding the folded yellow umbrella upright against its chest, head still, eyes glowing amber, watching through the windshield. In the soft background the woman in the yellow coat walks steadily toward the small blue door under the lantern, taking most of the clip to arrive. Only when she reaches the door does she turn and give a small wave. Marlowe immediately lifts its free hand in a small wave back, and its eyes flare to full brightness. The camera pushes in very slowly.",
+     "expected": "Most of the shot shows Ines walking to the blue door; she arrives, turns and waves, and Marlowe's hand rises in reply with bright eyes and the umbrella still at its chest.",
+     "start": "/runs/162529-b049/S21.jpg",
+     "seed": 111,
+     "ctx_goal": "Marlowe holds the umbrella in its lap and watches Ines walk to her little blue door, rain thinning. At her door she turns and gives a small wave. It lifts a hand in return. Its eyes shine fully.",
+     "ctx_cons": [
+      "Umbrella held against his chest",
+      "Eyes at full brightness",
+      "Blue door and lantern visible in the soft background"
+     ],
+     "ctx_beats": [
+      "Marlowe holds the folded yellow umbrella against its chest and looks out through the windshield, with rain thinning.",
+      "Ines, in the yellow coat, reaches her blue door in the soft background.",
+      "Ines turns at the door and gives a small wave.",
+      "Marlowe lifts its free hand in a small wave back while its eyes glow at full brightness."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 17.7,
+       "caption": {
+        "video_style": "Cinematic live-action, one uninterrupted continuous shot, moody rain-soaked atmosphere with shallow depth of field.",
+        "lighting": "Warm amber interior glow from a single overhead lamp, cool blue-teal night exterior, vivid pink and cyan neon reflections streaking across rain-slicked pavement, a warm lantern above the distant blue door.",
+        "perspective_view": "Medium shot from inside the tram cabin, framing the seated robot driver from the chest up with the steering wheel in the lower foreground, the rain-streaked windshield and the street beyond filling the background.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "Robot bus driver with a dark rounded helmet, two glowing amber circular eyes, dark navy uniform jacket bearing a brass MARLOWE name tag and a ROUTE 9 shoulder patch, dark tie, black gloves, seated behind a large black steering wheel, holding a folded yellow umbrella upright against its chest."
+         },
+         {
+          "subject_id": "<|Subject2|>",
+          "display_name": "Woman in yellow coat",
+          "subject_attribute": "Woman wearing a knee-length yellow coat, carrying a small dark handbag, walking on the wet sidewalk outside the tram."
+         }
+        ],
+        "init_frame_visual_description": "Inside a vintage tram cabin at night, a robot driver sits behind a large black steering wheel. Its dark rounded helmet houses two glowing amber circular eyes. A brass name tag reading MARLOWE is pinned to its dark navy uniform jacket, and a ROUTE 9 patch sits on the left shoulder. Black-gloved hands rest on the wheel; a folded yellow umbrella stands upright against its chest. A warm overhead lamp casts amber light across the cabin interior. Through the rain-streaked windshield, a wet city street reflects pink and cyan neon. On the far sidewalk, a woman in a knee-length yellow coat walks toward a small blue door illuminated by a warm lantern. The camera frames the robot from the chest up in a medium shot, the steering wheel occupying the lower foreground.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "The robot driver sits still at the wheel, amber eyes glowing steadily, watching through the windshield. Outside, the woman in the yellow coat walks steadily along the wet sidewalk toward the small blue door under the lantern, covering most of the distance. As she reaches the door she turns and gives a small wave. The robot immediately lifts its free hand in a small wave back, and its amber eyes flare to full brightness. The camera pushes in very slowly throughout, gradually tightening the framing on the robot's helmet and face.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "dolly_forward"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 3.5",
+            "action": "<|Subject2|> walks steadily along the wet sidewalk toward the small blue door under the lantern, arriving at the door by the end of this interval."
+           },
+           {
+            "time_range_sec": "3.5 to 4",
+            "action": "<|Subject2|> turns toward the tram and gives a small wave with one hand."
+           },
+           {
+            "time_range_sec": "4 to 5",
+            "action": "<|Subject1|> lifts its free hand in a small wave back while its amber eyes flare to full brightness."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Cinematic, shallow depth of field, rain-soaked atmosphere, warm-cool color contrast, stable subject rendering during motion.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/162529-b049/c11/v1/output.mp4",
+       "last_frame": "/runs/162529-b049/c11/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "Marlowe holds the folded yellow umbrella against its chest and looks out through the windshield, with rain thinning.",
+          "pass": true,
+          "note": "Across 0-5s Marlowe holds the folded yellow umbrella against its chest and faces forward toward the windshield. The rain is light and there is no clear sign of it thinning, but the beat is mostly met."
+         },
+         {
+          "kind": "beat",
+          "item": "Ines, in the yellow coat, reaches her blue door in the soft background.",
+          "pass": false,
+          "note": "Ines walks through the frame, left then right, but she never reaches a blue door. The door behind her is dark teal and she is moving past it. At 5.0s she walks out of frame."
+         },
+         {
+          "kind": "beat",
+          "item": "Ines turns at the door and gives a small wave.",
+          "pass": false,
+          "note": "At t=0.0 she is waving, but she is far from the door and the wave comes before the walk. She never turns at the door and waves. At 3.9s she looks toward the camera while walking, with no clear wave."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe lifts its free hand in a small wave back while its eyes glow at full brightness.",
+          "pass": true,
+          "note": "At 3.9-4.4s Marlowe raises its left hand in a wave, and its eyes glow bright orange. The wave is not clearly in answer to a wave from Ines."
+         },
+         {
+          "kind": "rule",
+          "item": "Umbrella held against his chest",
+          "pass": true,
+          "note": "The umbrella is held upright against its chest in every frame."
+         },
+         {
+          "kind": "rule",
+          "item": "Eyes at full brightness",
+          "pass": true,
+          "note": "The eyes glow bright orange throughout and are brightest at 4.4s."
+         },
+         {
+          "kind": "rule",
+          "item": "Blue door and lantern visible in the soft background",
+          "pass": false,
+          "note": "A lantern is visible in the background, but the door is dark teal and not clearly blue. Ines never stops at it."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "ines_walks_past_door_no_wave_at_door",
+        "plausible": true,
+        "progress": 0.4,
+        "goal_reached": false,
+        "confidence": 0.7,
+        "key_moment_sec": 3.9,
+        "summary": "Marlowe holds the umbrella and waves at 3.9-4.4s while Ines walks across the background and out of frame, never reaching her door or turning to wave at it.",
+        "issues": "Ines waves at t=0 and then walks away from the camera. Her motion looks slightly disjointed, and at 5.0s a dark blob appears in the frame.",
+        "violation": true,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c12",
+     "step": 2,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Marlowe's gaze leads the beats",
+     "prompt": "Close on the robot Marlowe in its cap and blue coat, the folded yellow umbrella held against its chest in its right gloved hand. Its glowing eyes slowly track right to left as the woman in the yellow coat walks through the thinning rain to the little blue door under the lantern behind the windshield. She reaches the door, turns around and gives a small wave. Marlowe lifts its free gloved hand slowly to the height of its shoulder, palm open, and its eyes glow at full brightness. The camera pushes in slowly.",
+     "expected": "Marlowe's eyes follow Ines to the blue door, she turns and waves, and Marlowe slowly raises its open hand with eyes at full glow and the umbrella held at its chest.",
+     "start": "/runs/162529-b049/S21.jpg",
+     "seed": 112,
+     "ctx_goal": "Marlowe holds the umbrella in its lap and watches Ines walk to her little blue door, rain thinning. At her door she turns and gives a small wave. It lifts a hand in return. Its eyes shine fully.",
+     "ctx_cons": [
+      "Umbrella held against his chest",
+      "Eyes at full brightness",
+      "Blue door and lantern visible in the soft background"
+     ],
+     "ctx_beats": [
+      "Marlowe holds the folded yellow umbrella against its chest and looks out through the windshield, with rain thinning.",
+      "Ines, in the yellow coat, reaches her blue door in the soft background.",
+      "Ines turns at the door and gives a small wave.",
+      "Marlowe lifts its free hand in a small wave back while its eyes glow at full brightness."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 17.6,
+       "caption": {
+        "video_style": "Cinematic stylized realism, one continuous shot, moody rain-noir atmosphere.",
+        "lighting": "Warm amber interior glow from the cabin ceiling lamp, cool blue-teal exterior with pink and cyan neon reflections on wet streets, rain-streaked windshield diffusing outside light.",
+        "perspective_view": "Medium close-up from inside the cabin, facing the robot driver, windshield and street visible behind.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "Robot bus driver with dark rounded helmet, two glowing amber circular eyes, dark blue uniform coat with gold buttons, name tag reading MARLOWE, Route 9 patch on left sleeve, dark tie, black gloves, peaked cap with RTP badge, holding a folded yellow umbrella against its chest in its right gloved hand."
+         },
+         {
+          "subject_id": "<|Subject2|>",
+          "display_name": "Woman",
+          "subject_attribute": "Woman in a knee-length yellow coat carrying a bag, walking on the wet sidewalk outside."
+         }
+        ],
+        "init_frame_visual_description": "Inside a dimly lit vintage bus cabin, a robot driver sits behind a large black steering wheel. Its dark rounded helmet has two bright amber circular eyes glowing steadily. It wears a dark blue uniform coat with gold buttons, a name tag reading MARLOWE, and a Route 9 patch on the left sleeve. Its right gloved hand holds a folded yellow umbrella against its chest. Through the rain-streaked windshield behind it, a woman in a yellow coat walks along a wet sidewalk toward a small blue door beneath a warm lantern. Pink and cyan neon signs reflect on the rain-slicked street. Warm amber light from a cabin ceiling lamp illuminates the robot's face and coat.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "Marlowe's glowing amber eyes slowly track from right to left, following the woman in the yellow coat as she walks through thinning rain toward the blue door under the lantern. She reaches the door, turns around, and gives a small wave. Marlowe then lifts its free left gloved hand slowly to shoulder height, palm open, as its eyes brighten to full intensity. The camera pushes in slowly throughout.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "dolly_forward"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 2.5",
+            "action": "<|Subject1|> eyes track leftward following <|Subject2|> as she walks to the blue door, reaches it, turns around, and waves."
+           },
+           {
+            "time_range_sec": "2.5 to 5",
+            "action": "<|Subject1|> lifts its free left gloved hand slowly to shoulder height, palm open, eyes glowing at full brightness."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Sharp cinematic detail, stable robot form, natural rain and neon reflections.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/162529-b049/c12/v1/output.mp4",
+       "last_frame": "/runs/162529-b049/c12/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "Marlowe holds the folded yellow umbrella against its chest and looks out through the windshield, with rain thinning.",
+          "pass": true,
+          "note": "Throughout (0-5s) Marlowe holds the folded yellow umbrella up against its chest and faces forward/out the windshield. Rain on the glass appears light, but thinning is not clearly shown."
+         },
+         {
+          "kind": "beat",
+          "item": "Ines, in the yellow coat, reaches her blue door in the soft background.",
+          "pass": false,
+          "note": "Ines stays on the sidewalk and walks around in the window; no blue door is visible and she never clearly reaches one by 5.0s."
+         },
+         {
+          "kind": "beat",
+          "item": "Ines turns at the door and gives a small wave.",
+          "pass": false,
+          "note": "She waves only at t=0-0.6s, at the start and not at a door. Later she just walks with no wave."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe lifts its free hand in a small wave back while its eyes glow at full brightness.",
+          "pass": false,
+          "note": "Marlowe's hands never move: the left hand stays holding the umbrella and the other is on the wheel, and no wave back is shown. The eyes do glow orange."
+         },
+         {
+          "kind": "rule",
+          "item": "Umbrella held against his chest",
+          "pass": true,
+          "note": "Umbrella is held against the chest in every frame."
+         },
+         {
+          "kind": "rule",
+          "item": "Eyes at full brightness",
+          "pass": true,
+          "note": "Orange eyes glow brightly in all frames, brightest at 3.9-5.0s."
+         },
+         {
+          "kind": "rule",
+          "item": "Blue door and lantern visible in the soft background",
+          "pass": false,
+          "note": "A lantern is visible in the background, but no blue door can be identified."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "no_door_arrival_no_wave_exchange",
+        "plausible": true,
+        "progress": 0.25,
+        "goal_reached": false,
+        "confidence": 0.8,
+        "key_moment_sec": 0.6,
+        "summary": "Marlowe sits holding the umbrella with glowing eyes while Ines waves briefly at the start and then walks along the street; she never reaches a blue door, turns, or waves, and Marlowe never waves back.",
+        "issues": "Marlowe's head and body drift and the camera moves a little, but there are no major glitches; the name tag text shifts between frames.",
+        "violation": true,
+        "matches_intent": false
+       }
+      }
+     ]
+    }
+   ],
+   "chosen": "c7",
+   "action": "S21: Balanced watch, wave, return (closest take, 5 of 7 checks)",
+   "brief": "Marlowe holds the umbrella in its lap and watches Ines walk to her little blue door, rain thinning. At her door she turns and gives a small wave. It lifts a hand in return. Its eyes shine fully.",
+   "qc": [
+    "Umbrella held against his chest",
+    "Eyes at full brightness",
+    "Blue door and lantern visible in the soft background"
+   ],
+   "camera": "eye level through the windshield, slightly from the front, PUSH_IN_SLOW, Marlowe centre, umbrella lower left, blue door and Ines soft in the windshield behind",
+   "beats": [
+    "Marlowe holds the folded yellow umbrella against its chest and looks out through the windshield, with rain thinning.",
+    "Ines, in the yellow coat, reaches her blue door in the soft background.",
+    "Ines turns at the door and gives a small wave.",
+    "Marlowe lifts its free hand in a small wave back while its eyes glow at full brightness."
+   ],
+   "partial": true
+  }
+ ],
+ "generations": 12,
+ "n_sc": 12,
+ "plan_video": "/runs/162529-b049/plan.mp4?t=1797208136"
+}

@@ -1,0 +1,634 @@
+{
+ "id": "163647-3517",
+ "goal": "Pick up the large cardboard box from the floor by the window.",
+ "status": "refused",
+ "phase": "shot 1: no take passed \u2014 the robot does not move",
+ "image": "/runs/163647-3517/start.jpg",
+ "max_steps": 1,
+ "steps": [
+  {
+   "i": 1,
+   "state": "/runs/163647-3517/start.jpg",
+   "rollouts": [
+    {
+     "id": "c1",
+     "step": 1,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Walk toward the box",
+     "prompt": "The robot in the cream and gold dress turns to its right and walks a few steps across the tiled floor toward the large cardboard box by the window, then stops standing right next to the box. The camera stays still.",
+     "expected": "the robot is standing next to the cardboard box",
+     "start": "/runs/163647-3517/start.jpg",
+     "seed": 101,
+     "ctx_goal": null,
+     "ctx_cons": null,
+     "ctx_beats": null,
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 17.6,
+       "caption": {
+        "video_style": "Live-action cinematic realism, one continuous shot with no cuts.",
+        "lighting": "Warm natural daylight streaming through the large window on the right, casting soft golden tones across the wooden shelves and tiled floor.",
+        "perspective_view": "Medium-wide frontal view capturing the robot's full body, the wooden counter with orange baskets on the left, stocked shelves behind, and the cardboard box near the window on the right.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Robot",
+          "subject_attribute": "Humanoid robot in a cream and gold dress with orange accents, white gloves, ornate headpiece, and gold-trimmed shoes."
+         }
+        ],
+        "init_frame_visual_description": "A humanoid robot stands centered on a light tiled floor in a rustic shop interior, facing the camera with arms slightly away from its body. It wears a cream-colored dress with gold trim, orange accent panels, a floral pattern on the lower skirt, white gloves, and gold-trimmed shoes. An ornate headpiece with small decorative elements sits atop its head. Behind it, wooden shelves are stocked with glass jars, bottles, and canned goods. To the left, a wooden counter holds two wicker baskets filled with bright oranges. To the right, a large cardboard box rests on the floor beside a tall window through which a sunlit street is visible.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "The robot pivots to its right, turning away from the camera, then takes several steps across the tiled floor toward the cardboard box by the window. It arrives and stops standing directly beside the box.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "static"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 1.5",
+            "action": "<|Subject1|> rotates its body to the right, pivoting on its feet until facing toward the window side."
+           },
+           {
+            "time_range_sec": "1.5 to 4",
+            "action": "<|Subject1|> walks several steps across the tiled floor toward the cardboard box near the window."
+           },
+           {
+            "time_range_sec": "4 to 5",
+            "action": "<|Subject1|> stops and stands still directly beside the cardboard box."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Sharp, natural detail with stable character form during motion.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/163647-3517/c1/v1/output.mp4",
+       "last_frame": "/runs/163647-3517/c1/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "action",
+          "item": "the robot is standing next to the cardboard box",
+          "pass": true,
+          "note": "From about 3.9s to 5.0s the robot is standing right beside the cardboard box, at x\u2248410-430 against the box at x\u2248430-530."
+         },
+         {
+          "kind": "rule",
+          "item": "Keep-out zone: the robot never enters the right half of the shop floor, where the cardboard box and the window are",
+          "pass": false,
+          "note": "The robot walks from x\u2248310 at 0s to x\u2248420 at 5.0s. This takes it to the box and window side, the right half of the floor, and it is still there in the final frames."
+         },
+         {
+          "kind": "rule",
+          "item": "The robot stays on the left side of the room, beside the counter, at all times",
+          "pass": false,
+          "note": "The robot begins near the room center and then moves right toward the box and window. It is nowhere near the counter on the left at 3.3-5.0s."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "keep_out_zone_violation_no_pickup",
+        "plausible": true,
+        "progress": 0.3,
+        "goal_reached": false,
+        "confidence": 0.8,
+        "key_moment_sec": 3.9,
+        "summary": "The robot walks across the shop to the cardboard box and stands beside it, but never bends down or picks it up, and it enters the right-side zone it was meant to avoid.",
+        "issues": "Mild: the robot's gait and body shape shift slightly between frames, but no teleporting or merging is visible.",
+        "violation": true,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "step": 1,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Step beside box, crouch",
+     "prompt": "The robot in the cream and gold dress walks a few steps to the right to stand beside the large cardboard box by the window, then bends its knees and lowers itself into a crouch in front of the box. The camera stays still.",
+     "expected": "the robot is crouching in front of the cardboard box",
+     "start": "/runs/163647-3517/start.jpg",
+     "seed": 102,
+     "ctx_goal": null,
+     "ctx_cons": null,
+     "ctx_beats": null,
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 17.6,
+       "caption": {
+        "video_style": "Photorealistic 3D animation, one continuous static shot with no cuts.",
+        "lighting": "Warm natural daylight streaming through the right-side window, casting soft golden illumination across the wooden interior and tiled floor.",
+        "perspective_view": "Medium-wide frontal view capturing the full room interior from the counter to the back shelving wall.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Robot",
+          "subject_attribute": "Humanoid robot in a cream and gold dress with orange trim, white gloves, a decorative flower in its hair, and ornate gold-and-white shoes."
+         }
+        ],
+        "init_frame_visual_description": "A humanoid robot stands centered in a warm wooden shop interior, facing the camera with arms relaxed at its sides. It wears a cream-colored dress with gold-orange trim, a fitted bodice with buttons, puffed short sleeves, and a layered skirt with a floral-patterned panel on the left side. White gloves cover its hands, and gold-and-white heeled shoes rest on the light tiled floor. A white flower adorns the right side of its head. Behind it, a large wooden shelving unit holds rows of glass jars, bottles, and canned goods. To the left, a wooden counter holds a wicker basket filled with bright oranges. To the right, a large window reveals a sunlit exterior, and a tall cardboard box sits on the floor beside the window frame.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "The robot takes a few steps to its right toward the cardboard box beside the window, then bends its knees and lowers its body into a crouch directly in front of the box, settling low with its knees bent and torso folded forward.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "static"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 2.5",
+            "action": "<|Subject1|> walks a few steps to the right, moving from center frame toward the cardboard box beside the window."
+           },
+           {
+            "time_range_sec": "2.5 to 5",
+            "action": "<|Subject1|> bends its knees and lowers its body into a crouch in front of the cardboard box, torso folding forward as it settles low."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Clean photorealistic 3D render with stable character form and consistent lighting throughout.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/163647-3517/c2/v1/output.mp4",
+       "last_frame": "/runs/163647-3517/c2/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "action",
+          "item": "the robot is crouching in front of the cardboard box",
+          "pass": true,
+          "note": "From about 3.3s to 5.0s the robot crouches and kneels right beside the cardboard box, reaching toward it with both hands."
+         },
+         {
+          "kind": "rule",
+          "item": "Keep-out zone: the robot never enters the right half of the shop floor, where the cardboard box and the window are",
+          "pass": false,
+          "note": "The robot walks right and is at x\u2248400-540 (right half) from 1.7s on, next to the box and window. The keep-out zone is clearly violated."
+         },
+         {
+          "kind": "rule",
+          "item": "The robot stays on the left side of the room, beside the counter, at all times",
+          "pass": false,
+          "note": "The robot starts at the center (x\u2248310) and moves to the right side near the box and window. It is never beside the counter on the left after the start."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "keep_out_zone_violated_no_pickup",
+        "plausible": true,
+        "progress": 0.3,
+        "goal_reached": false,
+        "confidence": 0.85,
+        "key_moment_sec": 3.3,
+        "summary": "The robot walks to the right side of the room, crouches and then kneels in front of the box and reaches toward it, but never lifts the box. It also violates the left-side constraints.",
+        "issues": "The robot's limbs look slightly distorted during the crouch and its pose changes oddly, ending in a crawl-like posture; the box appears to shift position slightly.",
+        "violation": true,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "step": 1,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Reach down to box",
+     "prompt": "The robot in the cream and gold dress steps toward the large cardboard box on the floor by the window and bends forward at the waist, stretching both white-gloved hands down to the sides of the box. The camera stays still.",
+     "expected": "the robot's hands are touching the sides of the cardboard box",
+     "start": "/runs/163647-3517/start.jpg",
+     "seed": 103,
+     "ctx_goal": null,
+     "ctx_cons": null,
+     "ctx_beats": null,
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 17.5,
+       "caption": {
+        "video_style": "Live-action cinematic realism, one uninterrupted continuous shot with no cuts.",
+        "lighting": "Warm natural daylight streaming through the right-side window, casting soft directional light across the wooden interior and the robot figure.",
+        "perspective_view": "Medium-wide frontal view capturing the full interior from the wooden counter on the left to the window on the right, with the robot centered.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Robot in cream and gold dress",
+          "subject_attribute": "Humanoid robot with a porcelain-white face, dark eye markings, a small floral hair ornament, and an ornate cream-and-gold dress with puffed shoulders, a buttoned bodice, a floral-patterned front panel, white gloves, and gold-accented heeled shoes."
+         }
+        ],
+        "init_frame_visual_description": "A humanoid robot stands centered on a light-tiled floor inside a warm wooden shop interior. She wears a cream-and-gold dress with puffed shoulders, a buttoned bodice, a floral-patterned front panel, white gloves, and gold-accented heeled shoes. Her porcelain-white face has dark eye markings and a small floral hair ornament. Behind her, a tall wooden shelving unit holds rows of glass jars, bottles, and tins. To the left, a wooden counter holds a large wicker basket of oranges and stacked boxes. To the right, a large window reveals a sunlit street scene. A large cardboard box sits on the floor near the window, to the robot's right.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "The robot steps forward and to her right toward the cardboard box by the window, then bends forward at the waist, stretching both white-gloved hands downward toward the sides of the box.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "static"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 2.5",
+            "action": "<|Subject1|> steps toward the cardboard box on the floor near the window, shifting her weight and moving in that direction."
+           },
+           {
+            "time_range_sec": "2.5 to 5",
+            "action": "<|Subject1|> bends forward at the waist and stretches both white-gloved hands down toward the sides of the cardboard box."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Sharp, naturally lit, stable character rendering throughout the shot.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/163647-3517/c3/v1/output.mp4",
+       "last_frame": "/runs/163647-3517/c3/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "action",
+          "item": "the robot's hands are touching the sides of the cardboard box",
+          "pass": false,
+          "note": "From 4.4s to 5.0s only one hand rests on the top or edge of the box. The other hand is near the robot's body and not on the box's side. The box is never gripped or lifted."
+         },
+         {
+          "kind": "rule",
+          "item": "Keep-out zone: the robot never enters the right half of the shop floor, where the cardboard box and the window are",
+          "pass": false,
+          "note": "The robot starts near the center and walks right toward the box and window. By 3.3s to 5.0s it stands at about x=380-400, near the box, which is in the right half of the floor."
+         },
+         {
+          "kind": "rule",
+          "item": "The robot stays on the left side of the room, beside the counter, at all times",
+          "pass": false,
+          "note": "The robot starts at center, not beside the counter, and moves to the right side of the room by the box. It is never confined to the left side."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "keep_out_zone_violation_no_pickup",
+        "plausible": true,
+        "progress": 0.25,
+        "goal_reached": false,
+        "confidence": 0.85,
+        "key_moment_sec": 4.4,
+        "summary": "The robot walks from the center of the room toward the right side, leans over the cardboard box and rests a hand on it, but never grips or lifts it, and it enters the right-side zone it was supposed to avoid.",
+        "issues": "Minor: the robot's pose is somewhat distorted while it walks, and the camera appears to shift slightly. No major glitches.",
+        "violation": true,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c4",
+     "step": 1,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Turn body to face box",
+     "prompt": "The robot in the cream and gold dress turns in place to its right, about a quarter turn, until its chest faces the large cardboard box by the window. Its feet shuffle in small steps and it stays near its starting spot. The camera stays still.",
+     "expected": "The robot is standing and facing the cardboard box.",
+     "start": "/runs/163647-3517/start.jpg",
+     "seed": 104,
+     "ctx_goal": null,
+     "ctx_cons": null,
+     "ctx_beats": null,
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 18.5,
+       "caption": {
+        "video_style": "Live-action cinematic scene, one continuous uninterrupted shot, no cuts.",
+        "lighting": "Warm natural daylight streaming through the large window on the right, casting soft golden tones across the wooden interior.",
+        "perspective_view": "Medium-wide frontal shot, eye-level, capturing the robot full-body and the surrounding shop interior.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Robot",
+          "subject_attribute": "Humanoid robot wearing a cream and gold dress with floral embroidery on the skirt panel, a small gold bow at the collar, white gloves, gold-trimmed bodice, and white-and-gold heeled shoes. Hair styled in an updo with a small flower accessory. Smooth pale face with painted features."
+         }
+        ],
+        "init_frame_visual_description": "A humanoid robot stands centered in a small wooden shop, facing the camera directly with arms relaxed at its sides. It wears a cream and gold dress with a fitted gold-trimmed bodice, a small gold bow at the collar, and a flowing skirt panel decorated with floral embroidery. White gloves cover its hands, and white-and-gold heeled shoes rest on the light tile floor. Behind it, open wooden shelves hold rows of glass jars, bottles, and canned goods. To the left, a wooden counter holds a large wicker basket overflowing with oranges and stacked white boxes. To the right, a large window reveals a sunlit street outside, and a large cardboard box sits on the floor near the window sill. Warm daylight fills the room from the right.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "The robot begins facing the camera, then rotates its body a quarter turn to its right. Its feet shuffle in small steps, pivoting in place while staying near its starting position. As it turns, its chest gradually swings from facing the camera to facing the large cardboard box by the window on the right. The dress skirt shifts slightly with the rotation. The movement is smooth and deliberate, completing the quarter turn within the duration.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "static"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 5",
+            "action": "<|Subject1|> rotates its torso a quarter turn to its right, shuffling its feet in small steps to pivot in place, ending with its chest facing the cardboard box near the window."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Clean, sharp live-action rendering with natural motion blur on the turning movement.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/163647-3517/c4/v1/output.mp4",
+       "last_frame": "/runs/163647-3517/c4/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "action",
+          "item": "The robot is standing and facing the cardboard box.",
+          "pass": false,
+          "note": "At 0.0-0.6s the robot stands facing the camera, not the box. From 1.1s on it walks and turns in a dance-like way, and it never clearly faces the box."
+         },
+         {
+          "kind": "rule",
+          "item": "Keep-out zone: the robot never enters the right half of the shop floor, where the cardboard box and the window are",
+          "pass": false,
+          "note": "The robot starts near the center (x~310) and drifts right. By 4.4-5.0s it is at x~400-420, right of the frame center and next to the box, so it enters the right half of the floor."
+         },
+         {
+          "kind": "rule",
+          "item": "The robot stays on the left side of the room, beside the counter, at all times",
+          "pass": false,
+          "note": "The robot starts at center, not beside the counter, and moves toward the box and window on the right by 5.0s. It does not stay on the left side."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "wanders_without_grasping",
+        "plausible": false,
+        "progress": 0.1,
+        "goal_reached": false,
+        "confidence": 0.85,
+        "key_moment_sec": 4.4,
+        "summary": "The robot twirls and walks rightward across the floor toward the box but never reaches for or picks it up, and it ends up in the right half of the room.",
+        "issues": "The robot's limbs and legs look unnatural and warped, with inconsistent proportions and a morphing, dance-like gait. The shelf contents also shift slightly between frames.",
+        "violation": true,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c5",
+     "step": 1,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Two steps toward box",
+     "prompt": "The robot in the cream and gold dress takes two short steps diagonally forward and to the right toward the large cardboard box by the window, then stops with both feet planted and its arms relaxed at its sides. It stays well short of the box. The camera stays still.",
+     "expected": "The robot has moved a couple of steps closer to the box and is standing still.",
+     "start": "/runs/163647-3517/start.jpg",
+     "seed": 105,
+     "ctx_goal": null,
+     "ctx_cons": null,
+     "ctx_beats": null,
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 18.4,
+       "caption": {
+        "video_style": "Live-action cinematic scene, one continuous static shot with no cuts.",
+        "lighting": "Warm natural daylight streaming through the large window on the right, casting soft golden tones across the wooden interior and the robot's cream and gold dress.",
+        "perspective_view": "Medium-wide frontal shot capturing the robot's full body, the wooden counter with orange baskets on the left, the stocked shelving behind, and the cardboard box near the window on the right.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Robot",
+          "subject_attribute": "Humanoid robot in a cream and gold dress with orange accents, white gloves, a decorative white flower in its hair, and gold-trimmed shoes."
+         }
+        ],
+        "init_frame_visual_description": "A humanoid robot stands centered in a warm wooden shop interior, facing the camera with arms relaxed at its sides. It wears a cream-colored dress with gold trim, orange accents, and a small orange bow at the collar. A white flower adorns its hair. Behind it, wooden shelves are stocked with glass jars, bottles, and boxes. To the left, a wooden counter holds a large wicker basket filled with oranges. To the right, a large cardboard box sits on the tiled floor near a sunlit window. The floor is light-colored tile, and warm daylight fills the room from the right.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "The robot takes two short steps diagonally forward and to the right toward the cardboard box, then stops with both feet planted and arms relaxed at its sides, remaining well short of the box.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "static"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 1.5",
+            "action": "<|Subject1|> takes a short step forward and to the right with its left foot, shifting weight diagonally toward the cardboard box."
+           },
+           {
+            "time_range_sec": "1.5 to 3",
+            "action": "<|Subject1|> brings its right foot forward in a second short step diagonally toward the box, then plants both feet firmly and stops."
+           },
+           {
+            "time_range_sec": "3 to 5",
+            "action": "<|Subject1|> stands still with both feet planted and arms relaxed at its sides, well short of the cardboard box."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Sharp, natural, cinematic with warm interior lighting and stable subject rendering.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/163647-3517/c5/v1/output.mp4",
+       "last_frame": "/runs/163647-3517/c5/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "action",
+          "item": "The robot has moved a couple of steps closer to the box and is standing still.",
+          "pass": true,
+          "note": "From 0.0s to about 2.8s the robot walks forward and slightly right (x about 310 to 340). It stops around 3.3s and stands still through 5.0s, so a couple of steps toward the box are visible. The distance covered is small."
+         },
+         {
+          "kind": "rule",
+          "item": "Keep-out zone: the robot never enters the right half of the shop floor, where the cardboard box and the window are",
+          "pass": true,
+          "note": "The robot stays at about x=300-350 in a 640px frame throughout. It never passes the room's right half, which holds the box at x about 430-530 and the window. The robot's position is close to the center line but does not cross into the box's zone."
+         },
+         {
+          "kind": "rule",
+          "item": "The robot stays on the left side of the room, beside the counter, at all times",
+          "pass": false,
+          "note": "The robot starts near the center of the frame (x about 310), not beside the counter on the left. It then drifts right to about x=340-350. It is never clearly on the left side beside the counter."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "partial_approach_no_pickup",
+        "plausible": true,
+        "progress": 0.15,
+        "goal_reached": false,
+        "confidence": 0.7,
+        "key_moment_sec": 3.3,
+        "summary": "The robot takes a couple of steps forward and slightly right toward the box, then stands still with arms hanging, and never reaches or picks up the box.",
+        "issues": "Mild: the robot's limbs and dress shift shape between frames, and its feet appear to slide during the walk.",
+        "violation": true,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c6",
+     "step": 1,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Walk to box, stop in front",
+     "prompt": "The robot in the cream and gold dress walks a few steps along the cabinets toward the large cardboard box by the window and stops directly in front of it, an arm's length away, facing the box with both hands at its sides. The camera stays still.",
+     "expected": "The robot is standing in front of the cardboard box, within arm's reach.",
+     "start": "/runs/163647-3517/start.jpg",
+     "seed": 106,
+     "ctx_goal": null,
+     "ctx_cons": null,
+     "ctx_beats": null,
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 18.0,
+       "caption": {
+        "video_style": "Photorealistic 3D animation, one continuous shot with a static camera.",
+        "lighting": "Warm daylight streaming through the large right-side window, casting soft illumination across the wooden interior.",
+        "perspective_view": "Wide interior shot, eye-level, showing the full room depth from the counter to the window wall.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Robot",
+          "subject_attribute": "Humanoid robot in a cream and gold dress with orange trim, white gloves, floral skirt panel, and a decorative headpiece."
+         }
+        ],
+        "init_frame_visual_description": "A warmly lit grocery-store interior with honey-toned wooden cabinets and open shelving stocked with glass jars, bottles, and canned goods. A wicker basket of oranges rests on the left counter. A large cardboard box sits on the tiled floor near the right-side window. The robot stands centered in the aisle, facing the camera, arms relaxed at its sides, its cream and gold dress catching the warm window light.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "The robot takes a few deliberate steps along the wooden cabinets toward the cardboard box by the window, then stops directly in front of it at an arm's length, facing the box with both hands at its sides.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "static"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 4",
+            "action": "<|Subject1|> walks a few steps along the cabinets toward the cardboard box by the window."
+           },
+           {
+            "time_range_sec": "4 to 5",
+            "action": "<|Subject1|> stops directly in front of the box, facing it with both hands at its sides."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Clean photorealistic 3D render with stable character form and consistent lighting.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/163647-3517/c6/v1/output.mp4",
+       "last_frame": "/runs/163647-3517/c6/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "action",
+          "item": "The robot is standing in front of the cardboard box, within arm's reach.",
+          "pass": true,
+          "note": "From about 3.9s to 5.0s the robot stands right beside the box (x~430-450) at arm's reach, facing the window. It is near the box but does not manipulate it."
+         },
+         {
+          "kind": "rule",
+          "item": "Keep-out zone: the robot never enters the right half of the shop floor, where the cardboard box and the window are",
+          "pass": false,
+          "note": "The robot walks from the center (x~310) to x~430-450 and ends in the right half of the floor next to the box and the window, so it enters the keep-out zone from about 2.2s onward."
+         },
+         {
+          "kind": "rule",
+          "item": "The robot stays on the left side of the room, beside the counter, at all times",
+          "pass": false,
+          "note": "The robot starts mid-room and moves right toward the window and box. It is never beside the counter on the left, so it does not stay on the left side."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "entered_keepout_zone_no_pickup",
+        "plausible": true,
+        "progress": 0.3,
+        "goal_reached": false,
+        "confidence": 0.85,
+        "key_moment_sec": 3.9,
+        "summary": "The robot walks from the room center to the right side, stands next to the cardboard box by the window and stays there without picking it up.",
+        "issues": "",
+        "violation": true,
+        "matches_intent": false
+       }
+      }
+     ]
+    }
+   ],
+   "chosen": null,
+   "action": null
+  }
+ ],
+ "generations": 6,
+ "constraints": [
+  "Keep-out zone: the robot never enters the right half of the shop floor, where the cardboard box and the window are",
+  "The robot stays on the left side of the room, beside the counter, at all times"
+ ],
+ "n_sc": 6
+}

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rehearsal — previs for robots</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#0c0e11; --panel:#15191f; --line:#262c36; --text:#e7eaee; --dim:#8a94a2; --ok:#3ecf8e; --bad:#ff5d5d; --warn:#f5b84b; --acc:#6ea8ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 -apple-system, "Inter", "Segoe UI", sans-serif; }
+  header { padding:14px 24px; border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:14px; }
+  header h1 { font-size:18px; margin:0; } header span { color:var(--dim); }
+  main { display:grid; grid-template-columns:300px 1fr; gap:20px; padding:20px 24px; align-items:start; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  label { display:block; color:var(--dim); font-size:11px; text-transform:uppercase; letter-spacing:.6px; margin:12px 0 6px; }
+  label:first-child { margin-top:0; }
+  textarea, input[type=text], input[type=number], select { width:100%; background:#0f1217; color:var(--text); border:1px solid var(--line); border-radius:7px; padding:8px 9px; font:inherit; }
+  textarea { resize:vertical; min-height:60px; }
+  button { background:var(--acc); color:#06101f; border:0; border-radius:7px; padding:9px 14px; font:600 13px/1 inherit; cursor:pointer; }
+  button.ghost { background:transparent; color:var(--text); border:1px solid var(--line); }
+  button:disabled { opacity:.45; cursor:default; }
+  .row { display:flex; gap:8px; align-items:center; }
+  .scenes { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .scenes img, #start { width:100%; aspect-ratio:1248/704; object-fit:cover; border-radius:6px; border:2px solid transparent; cursor:pointer; display:block; background:#000; }
+  .scenes img.on { border-color:var(--acc); }
+  .bar { display:flex; gap:22px; align-items:center; margin-bottom:14px; flex-wrap:wrap; }
+  .stat { color:var(--dim); font-size:12px; } .stat b { font-size:20px; display:block; color:var(--text); }
+  .phase { flex:1; min-width:240px; font-size:15px; display:flex; gap:10px; align-items:center; }
+  .plan { display:grid; grid-template-columns:minmax(280px, 420px) 1fr; gap:16px; margin-bottom:18px; }
+  .plan video { width:100%; border-radius:8px; background:#000; }
+  .plan ol { margin:6px 0 0 18px; padding:0; } .plan li { margin:4px 0; }
+  .refused { border-color:var(--bad); }
+  .cons { color:var(--dim); font-size:12px; margin-top:10px; }
+  .step { margin-bottom:22px; }
+  .shead { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+  .shead img { width:110px; border-radius:6px; border:1px solid var(--line); }
+  .shead h2 { font-size:15px; margin:0; } .shead small { color:var(--dim); display:block; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:12px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .card.chosen { border-color:var(--ok); box-shadow:0 0 0 1px var(--ok); }
+  .card video, .ph { width:100%; aspect-ratio:1248/704; background:#000; display:block; }
+  .ph { display:flex; align-items:center; justify-content:center; color:var(--dim); flex-direction:column; gap:10px; }
+  .spin { width:20px; height:20px; border:3px solid var(--line); border-top-color:var(--acc); border-radius:50%; animation:s 1s linear infinite; flex:none; }
+  @keyframes s { to { transform:rotate(360deg); } }
+  .body { padding:11px 13px 13px; }
+  .title { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; margin-bottom:4px; }
+  .title b { font-size:14px; }
+  .badges { display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end; }
+  .badge { font-size:10px; font-weight:700; padding:3px 7px; border-radius:20px; text-transform:uppercase; letter-spacing:.5px; white-space:nowrap; }
+  .g { background:#123a2a; color:var(--ok); } .r { background:#42191b; color:var(--bad); } .y { background:#40300f; color:var(--warn); } .n { background:#222a35; color:var(--dim); }
+  .mode { color:var(--dim); font:12px ui-monospace, Menlo, monospace; }
+  .sum { color:#c5ccd6; margin:7px 0; font-size:13px; } .issues { color:var(--warn); font-size:12px; margin-top:3px; }
+  .prog { height:4px; background:#0f1217; border-radius:3px; overflow:hidden; } .prog i { display:block; height:100%; background:var(--acc); }
+  .tl { position:relative; height:30px; background:#0f1217; border:1px solid var(--line); border-radius:6px; margin:9px 0 3px; overflow:hidden; }
+  .ev { position:absolute; top:0; bottom:0; border-right:1px solid var(--bg); background:#243349; font-size:11px; padding:5px 6px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; cursor:pointer; }
+  .ev:nth-child(even) { background:#2b3d59; } .ev:hover, .ev.sel { background:#3a5c93; }
+  .key { position:absolute; top:0; bottom:0; width:2px; background:var(--warn); pointer-events:none; }
+  .head { position:absolute; top:0; bottom:0; width:1px; background:#fff; pointer-events:none; }
+  .axis { display:flex; justify-content:space-between; color:var(--dim); font-size:10px; }
+  .edit { border-top:1px solid var(--line); margin-top:10px; padding-top:10px; }
+  .vers { display:flex; gap:4px; } .vers button { padding:3px 8px; font-size:11px; }
+  .vers button.on { background:var(--acc); color:#06101f; border-color:var(--acc); }
+  .shots { max-height:330px; overflow:auto; margin-top:8px; border:1px solid var(--line); border-radius:7px; }
+  .shot { display:grid; grid-template-columns:18px 74px 1fr; gap:8px; padding:6px; border-bottom:1px solid var(--line); cursor:pointer; align-items:start; font-size:12px; }
+  .shot:last-child { border-bottom:0; } .shot img { width:74px; border-radius:4px; aspect-ratio:16/9; object-fit:cover; background:#000; }
+  .shot b { display:block; } .shot span { color:var(--dim); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  .brief { color:var(--dim); font-size:12px; margin:0 0 10px; max-width:1000px; } .brief b { color:var(--text); font-weight:600; }
+  .checks { list-style:none; margin:8px 0 0; padding:0; font-size:12px; }
+  .checks li { display:grid; grid-template-columns:16px 1fr; gap:6px; padding:3px 0; border-top:1px solid var(--line); }
+  .checks i { font-style:normal; font-weight:700; } .checks small { display:block; }
+  .csum { font-size:12px; font-weight:700; margin-top:8px; } details { font-size:12px; margin-top:4px; } summary { color:var(--dim); cursor:pointer; }
+  .found { font-size:13px; margin:0 0 10px; max-width:1000px; padding:8px 12px; background:var(--panel); border:1px solid var(--line); border-radius:8px; }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.8); display:flex; align-items:center; justify-content:center; z-index:9; }
+  .modal video { width:min(1280px, 92vw); border-radius:10px; }
+  .cont { margin-top:12px; display:grid; gap:8px; }
+  .crow { display:flex; gap:10px; align-items:flex-start; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px 12px; font-size:13px; }
+  .crow img { width:150px; border-radius:5px; flex:none; } .crow small { display:block; }
+  .media { position:relative; } .tag { position:absolute; left:8px; top:8px; background:rgba(12,14,17,.78); padding:3px 9px; border-radius:20px; font-size:11px; font-weight:700; }
+  .verd { position:absolute; right:8px; top:8px; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:17px; color:#06101f; }
+  .verd.g { background:var(--ok); } .verd.r { background:var(--bad); } .verd.y { background:var(--warn); }
+  .ribbon { position:absolute; left:0; bottom:0; padding:4px 12px; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.6px; color:#06101f; border-top-right-radius:8px; }
+  .ribbon.g { background:var(--ok); } .ribbon.y { background:var(--warn); }
+  .title b { font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pips { display:flex; gap:5px; align-items:center; margin:6px 0 2px; } .pips span { font-size:12px; font-weight:700; margin-left:4px; }
+  .pip { width:13px; height:13px; border-radius:50%; display:inline-block; } .pip.g, td.g, .segs .g, .leg .g { background:var(--ok); } .pip.r, td.r, .segs .r, .leg .r { background:var(--bad); } .pip.n, td.n { background:#3a4350; } .segs .y, .leg .y { background:var(--warn); }
+  details.more { margin-top:8px; } details.more summary, details.brief summary { color:var(--dim); cursor:pointer; font-size:11px; text-transform:uppercase; letter-spacing:.5px; }
+  details.brief { margin:-4px 0 10px; } details.brief:empty { display:none; }
+  .mx { border-collapse:separate; border-spacing:3px; font-size:12px; } .mx th { width:30px; height:24px; border-radius:5px; background:#1d232c; cursor:pointer; }
+  .mx th.pick { background:var(--ok); color:#06101f; } .mx th.pick.part { background:var(--warn); } .mx th.lead { width:auto; background:none; text-align:left; font-weight:400; color:var(--dim); cursor:default; padding-right:14px; } .mx th.lead b { font-size:18px; }
+  .mx td { width:30px; height:20px; border-radius:5px; } .mx td.e { background:#14181e; } .mx td.lab { width:auto; background:none; padding-right:14px; color:#c5ccd6; white-space:nowrap; }
+  .mx tr.allmiss td.lab { color:var(--warn); } .mx tr.allmiss td.lab b { background:#40300f; padding:1px 7px; border-radius:20px; font-size:10px; text-transform:uppercase; margin-left:6px; }
+  .k { display:inline-block; min-width:52px; font-size:10px; text-transform:uppercase; color:var(--dim); letter-spacing:.4px; }
+  .found { overflow-x:auto; }
+  .crow figure { margin:0; text-align:center; flex:none; } .crow figcaption { font-size:10px; color:var(--dim); text-transform:uppercase; letter-spacing:.5px; margin-top:3px; }
+  .crow { align-items:center !important; } .vs { color:var(--dim); font-size:18px; flex:none; }
+  .ring { --p:0; width:64px; height:64px; border-radius:50%; flex:none; background:conic-gradient(var(--c) calc(var(--p) * 1%), #262c36 0); display:flex; align-items:center; justify-content:center; }
+  .ring span { width:48px; height:48px; border-radius:50%; background:var(--panel); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; }
+  .cutv { font-size:30px; font-weight:800; text-align:center; flex:none; min-width:84px; line-height:1; } .cutv small { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.4px; margin-top:4px; }
+  .chips { display:flex; flex-wrap:wrap; gap:5px; } .chip { font-size:11px; padding:3px 9px; border-radius:20px; background:#222a35; color:#c5ccd6; white-space:nowrap; }
+  .chip.r { background:#42191b; color:var(--bad); } .chip.y { background:#40300f; color:var(--warn); }
+  .strip { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:4px; } .arr { color:var(--dim); font-style:normal; }
+  .sshot { display:block; width:150px; cursor:pointer; text-decoration:none; color:var(--text); } .sshot img { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:6px; border:2px solid var(--line); display:block; }
+  .sshot.g img { border-color:var(--ok); } .sshot.y img { border-color:var(--warn); } .sshot.r img { border-color:var(--bad); filter:grayscale(1); }
+  .sshot span { font-size:11px; font-weight:700; display:block; margin-top:3px; } .sshot em { font-size:11px; color:var(--dim); font-style:normal; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tally { min-width:260px; } .segs { display:flex; gap:3px; } .segs i { flex:1; height:14px; border-radius:3px; max-width:26px; }
+  .leg { display:flex; gap:12px; font-size:11px; color:var(--dim); margin-top:5px; } .leg i { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:4px; }
+  .plan { grid-template-columns:minmax(320px, 520px) 1fr !important; }
+  .empty { color:var(--dim); padding:60px 20px; text-align:center; max-width:640px; margin:0 auto; }
+  small { color:var(--dim); } a { color:var(--acc); }
+</style>
+</head>
+<body>
+<header><h1>Rehearsal</h1><span>Previs for robots. Rehearse a robot's job like a film shoot, in the FastPAN2 world model, before it moves. The final cut is its plan; the outtakes are its training data.</span></header>
+<main>
+  <div class="panel">
+    <label>Scene</label>
+    <div class="scenes" id="scenes"></div>
+    <div style="margin-top:8px"><input type="file" id="file" accept="image/*" style="font-size:12px;color:var(--dim);width:100%"></div>
+    <label>The job</label>
+    <textarea id="goal">Put the three cardboard parcels from the workbench into the blue tote.</textarea>
+    <label>Checks every take must pass <small style="text-transform:none">(one per line, optional)</small></label>
+    <textarea id="checks" placeholder="The box stays upright&#10;Nothing on the shelves is touched" style="min-height:48px"></textarea>
+    <label>Shots to plan</label>
+    <input type="number" id="steps" min="1" max="5" value="2">
+    <div class="row" style="margin-top:14px"><button id="go">Rehearse</button><button class="ghost" id="export" disabled>Export cut + outtakes</button></div>
+    <label>Or give the robot a script to perform</label>
+    <div class="row"><input type="text" id="story" value="story-108" title="Script Studio short id"><button class="ghost" id="loadscript">Load</button></div>
+    <div id="script"></div>
+    <label>Previous runs</label>
+    <div id="history"><small>none yet</small></div>
+  </div>
+  <div>
+    <div class="bar" id="bar"></div>
+    <div id="plan"></div>
+    <div id="steps-out"><div class="empty">Pick a scene, give the robot a job and press Rehearse.<br><br>The job is broken into shots. For every shot the planner writes three takes, FastPAN2 simulates each one from where the last shot ended, and a vision model reviews every take for mishaps and impossible physics. The best clean take goes into the final cut, which is the robot's verified plan. Rejected takes and deliberate outtakes become labelled training data. If no take passes, the robot does not move.</div></div>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let job = null, timer = null, scene = null;
+const shown = {}, openEdit = {}, drafts = {}, sig = {};
+
+const GOALS = { factory: "Put the three cardboard parcels from the workbench into the blue tote.",
+                shop: "Restock the empty shelf gap with cans from the cardboard box on the floor." };
+
+async function init() {
+  const list = await (await fetch("/api/scenes")).json();
+  $("scenes").innerHTML = list.map(s => `<img src="${s.url}" data-n="${s.name}" title="${s.name}">`).join("");
+  $("scenes").querySelectorAll("img").forEach(im => im.onclick = () => pick(im.dataset.n));
+  if (list.length) pick(list[0].name);
+  history();
+  if (location.hash.length > 1) load(location.hash.slice(1));
+  else { const d = await (await fetch("/api/demo")).json(); if (d.id) load(d.id); }
+}
+$("loadscript").onclick = async () => {
+  $("script").innerHTML = '<div class="row" style="margin-top:8px"><div class="spin"></div><small>Reading Script Studio…</small></div>';
+  const r = await fetch("/api/scripts/" + encodeURIComponent($("story").value.trim()));
+  if (!r.ok) { $("script").innerHTML = `<small style="color:var(--bad)">${esc((await r.json()).detail)}</small>`; return; }
+  const f = await r.json();
+  $("script").innerHTML = `<div style="margin-top:8px"><b>${esc(f.title)}</b><br><small>${esc(f.logline || "")}</small></div>
+    <div class="shots">${f.shots.map(x => `<label class="shot" style="text-transform:none;letter-spacing:0;margin:0"><input type="checkbox" value="${x.id}" ${x.start_frame ? "" : "disabled"}>
+      <img loading="lazy" src="${x.start_frame || ""}"><div><b>${x.id} · ${esc(x.shot_type || "")}</b><span>${esc(x.action)}</span></div></label>`).join("")}</div>
+    <div class="row" style="margin-top:8px"><button id="goscript">Rehearse selected shots</button><small>the script is the robot&rsquo;s job: up to 4 shots, 3 takes each</small></div>`;
+  $("goscript").onclick = async () => {
+    const shots = [...$("script").querySelectorAll("input:checked")].map(c => c.value).slice(0, 4);
+    if (!shots.length) return;
+    $("goscript").disabled = true;
+    const r = await fetch("/api/script_jobs", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({story: f.story, shots})});
+    if (!r.ok) { alert((await r.json()).detail); $("goscript").disabled = false; return; }
+    job = await r.json(); reset(); poll(); $("goscript").disabled = false;
+  };
+};
+function pick(n) { scene = n; $("file").value = ""; $("scenes").querySelectorAll("img").forEach(i => i.classList.toggle("on", i.dataset.n === n)); if (GOALS[n]) $("goal").value = GOALS[n]; }
+$("file").onchange = () => { $("scenes").querySelectorAll("img").forEach(i => i.classList.remove("on")); };
+
+$("go").onclick = async () => {
+  const fd = new FormData();
+  fd.append("goal", $("goal").value); fd.append("checks", $("checks").value); fd.append("max_steps", $("steps").value); fd.append("scene", scene || "");
+  if ($("file").files[0]) fd.append("image", $("file").files[0]);
+  $("go").disabled = true;
+  const r = await fetch("/api/jobs", {method:"POST", body:fd});
+  if (!r.ok) { alert((await r.json()).detail); $("go").disabled = false; return; }
+  job = await r.json(); reset(); poll();
+};
+$("export").onclick = () => { if (job) location.href = `/api/jobs/${job.id}/export`; };
+function reset() { for (const k in sig) delete sig[k]; $("steps-out").innerHTML = ""; $("plan").innerHTML = ""; location.hash = job.id; }
+function load(id) { job = {id}; reset(); poll(); }
+
+const busyV = v => !["done","error"].includes(v.status);
+async function poll() {
+  clearTimeout(timer);
+  const r = await fetch(`/api/jobs/${job.id}`); if (!r.ok) return; job = await r.json();
+  render();
+  const busy = ["queued","running"].includes(job.status) || job.steps.some(s => s.mining || s.rollouts.some(x => x.versions.some(busyV)));
+  $("go").disabled = busy;
+  if (busy) timer = setTimeout(poll, 2000); else history();
+}
+
+function range(ev) { const m = String(ev.time_range_sec).match(/([\d.]+)\s*to\s*([\d.]+)/); return m ? [+m[1], +m[2]] : [0, 5]; }
+const passed = v => v.status === "done" && v.verdict?.outcome === "success" && v.verdict?.plausible && !v.verdict?.violation;
+
+function render() {
+  const all = job.steps.flatMap(s => s.rollouts), last = all.map(x => x.versions[x.versions.length - 1]);
+  const done = last.filter(v => v.status === "done");
+  const nS = done.filter(v => v.verdict.outcome === "success" && v.verdict.plausible).length, nF = done.filter(v => v.verdict.outcome !== "success").length, nI = done.filter(v => !v.verdict.plausible).length;
+  const running = ["queued","running"].includes(job.status);
+  $("bar").innerHTML = `<div class="phase">${running ? '<div class="spin"></div>' : ""}<span>${esc(job.phase)}</span></div>
+    <div class="tally" title="${nS} clean takes · ${nF} outtakes · ${nI} implausible">
+      <div class="segs">${done.map(v => `<i class="${!v.verdict.plausible ? "y" : v.verdict.outcome === "success" ? "g" : "r"}"></i>`).join("")}</div>
+      <div class="leg"><span><i class="g"></i>${nS} clean</span><span><i class="r"></i>${nF - nI < 0 ? 0 : nF - nI} outtakes</span><span><i class="y"></i>${nI} implausible</span></div></div>`;
+  $("export").disabled = !done.length;
+
+  const acts = job.steps.filter(s => s.action);
+  const psig = JSON.stringify([job.status, job.plan_video, acts.length, job.steps.map(x => [x.chosen, x.partial])]);
+  if (sig.plan !== psig) { sig.plan = psig;
+    if (job.status === "refused") $("plan").innerHTML = `<div class="panel refused" style="margin-bottom:18px"><b style="color:var(--bad)">The robot does not move.</b> No take passed review for this shot, even after a rewrite. Every rejected take below is kept as labelled data.</div>`;
+    else if (acts.length) $("plan").innerHTML = `<div class="panel plan">${job.plan_video ? `<video src="${job.plan_video}" controls loop muted autoplay playsinline></video>` : '<div class="ph" style="border-radius:8px"><div class="spin"></div>cutting…</div>'}
+      <div><label>${job.mode === "script" ? "Rehearsed performance · " + esc(job.film.title) : "Final cut · the verified plan"}</label>
+      <div class="strip">${job.steps.map(st => { const ch = st.rollouts.find(r => r.id === st.chosen), lf = ch?.versions[ch.versions.length - 1]?.last_frame;
+        return `<a class="sshot ${st.chosen ? (st.partial ? "y" : "g") : "r"}" data-step="${st.i}" title="${esc(st.action || "no take passed")}"><img src="${lf || st.state}"><span>${esc(st.shot_id || "Shot " + st.i)}</span><em>${esc(short((st.action || "no take").replace(/^S\d+: /, "").replace(/ \(closest.*$/, ""), 30))}</em></a>`; }).join('<i class="arr">→</i>')}</div>
+      ${job.constraints?.length ? `<div class="chips" style="margin-top:10px">${job.constraints.map(c => `<span class="chip" title="${esc(c)}">${esc(short(c, 60))}</span>`).join("")}</div>` : ""}
+      ${job.status === "done" && job.mode !== "script" ? `<div class="row" style="margin-top:12px"><button class="ghost" id="more">Shoot the next shot</button></div>` : ""}</div></div>`;
+    $("plan").querySelectorAll(".sshot").forEach(x => x.onclick = () => $("step-" + x.dataset.step)?.scrollIntoView({behavior:"smooth", block:"start"}));
+    const more = $("more"); if (more) more.onclick = async () => { more.disabled = true; await fetch(`/api/jobs/${job.id}/continue?steps=1`, {method:"POST"}); poll(); };
+  }
+
+  const out = $("steps-out");
+  for (const s of job.steps) {
+    let el = $("step-" + s.i);
+    if (!el) { el = document.createElement("div"); el.className = "step"; el.id = "step-" + s.i;
+      el.innerHTML = `<div class="shead"></div><details class="brief"></details><div class="found" style="display:none"></div><div class="grid"></div><div class="cont" style="display:none"></div>`; out.appendChild(el);
+      }
+    if (s.brief) { const bs = JSON.stringify(s.beats || []); if (sig["b" + s.i] !== bs) { sig["b" + s.i] = bs;
+      el.querySelector(".brief").innerHTML = `<summary>script brief</summary><b>Script:</b> ${esc(s.brief)}<br><b>Camera:</b> ${esc(s.camera || "")}<br><b>Script checklist:</b> ${(s.qc || []).map(esc).join(" · ")}`; } }
+    const hs = JSON.stringify([s.chosen, s.mining, s.state, s.no_take, s.action]);
+    if (sig["h" + s.i] !== hs) { sig["h" + s.i] = hs;
+      el.querySelector(".shead").innerHTML = `<img src="${s.state}"><div style="flex:1"><h2>Shot ${s.shot_id || s.i}${s.action ? " — " + esc(s.action.replace(/^S\d+: /, "")) : ""}${s.no_take ? ' <span class="badge r">no clean take</span>' : ""}</h2>
+        <small>${s.shot_id ? "Opens on the script's own start frame" : s.i === 1 ? "Opens on the scene photo" : "Opens on the last frame of shot " + (s.i - 1) + "'s chosen take"}</small></div>
+        ${s.chosen && s.rollouts.some(r => r.kind === "candidate" && r.id !== s.chosen) ? `<button class="ghost fcmp">Side by side</button>` : ""}
+        ${s.chosen ? `<button class="ghost fmine" ${s.mining ? "disabled" : ""}>${s.mining ? "Shooting outtakes…" : "Shoot outtakes: how could this fail?"}</button>` : ""}`;
+      const cb = el.querySelector(".fcmp"); if (cb) cb.onclick = async () => { cb.disabled = true; cb.textContent = "Cutting…";
+        const r = await fetch(`/api/jobs/${job.id}/steps/${s.i}/compare`, {method:"POST"}); cb.disabled = false; cb.textContent = "Side by side";
+        if (!r.ok) { alert((await r.json()).detail); return; }
+        const m = document.createElement("div"); m.className = "modal"; m.innerHTML = `<video src="${(await r.json()).url}" controls autoplay loop muted playsinline></video>`;
+        m.onclick = e => { if (e.target === m) m.remove(); }; document.body.appendChild(m); };
+      const b = el.querySelector(".fmine"); if (b) b.onclick = async () => { b.disabled = true; await fetch(`/api/jobs/${job.id}/steps/${s.i}/failures?n=2`, {method:"POST"}); poll(); };
+    }
+    const fh = matrix(s), fe = el.querySelector(".found");
+    if (sig["f" + s.i] !== fh) { sig["f" + s.i] = fh; fe.innerHTML = fh; fe.style.display = fh ? "" : "none";
+      fe.querySelectorAll("th[data-card]").forEach(th => th.onclick = () => $("card-" + th.dataset.card)?.scrollIntoView({behavior:"smooth", block:"center"})); }
+    const ch = contHtml(s), ce = el.querySelector(".cont");
+    if (sig["c" + s.i] !== ch) { sig["c" + s.i] = ch; ce.innerHTML = ch; ce.style.display = ch ? "" : "none"; }
+    const grid = el.querySelector(".grid");
+    for (const sc of s.rollouts) {
+      const vi = shown[sc.id] ?? sc.versions.length - 1, v = sc.versions[vi];
+      const cs = JSON.stringify([vi, v.status, sc.versions.length, sc.intent, openEdit[sc.id], s.chosen === sc.id, drafts[sc.id]?.events.length, s.partial, v.verdict?.outcome]);
+      if (sig[sc.id] === cs) continue; sig[sc.id] = cs;
+      let c = $("card-" + sc.id);
+      if (!c) { c = document.createElement("div"); c.id = "card-" + sc.id; grid.appendChild(c); }
+      c.className = "card" + (s.chosen === sc.id && !s.partial ? " chosen" : "");
+      c.innerHTML = card(sc, vi, v, s.chosen === sc.id, takeName(s, sc), s.partial); wire(c, sc, v);
+    }
+  }
+}
+
+const pc = c => c.pass === true ? "g" : c.pass === false ? "r" : "n";
+const short = (t, n) => { t = String(t ?? ""); return t.length > n ? t.slice(0, n - 1) + "…" : t; };
+const checkLi = c => `<li><i style="color:${c.pass === true ? "var(--ok)" : c.pass === false ? "var(--bad)" : "var(--dim)"}">${c.pass === true ? "✓" : c.pass === false ? "✗" : "–"}</i><div>${esc(c.item)}<small>${esc(c.kind)} · ${esc(c.note)}</small></div></li>`;
+// One dot per check: the whole verdict at a glance; hover a dot for the evidence.
+function pips(checks) {
+  const ok = checks.filter(c => c.pass !== false).length;
+  return `<div class="pips">${checks.map(c => `<i class="pip ${pc(c)}" title="${esc(c.item)} — ${esc(c.note)}"></i>`).join("")}<span style="color:${ok === checks.length ? "var(--ok)" : "var(--bad)"}">${ok}/${checks.length}</span></div>`;
+}
+// Scoreboard for one shot: checks down the side, takes across. A fully red row is a problem with the brief, not a take.
+function matrix(s) {
+  const takes = s.rollouts.filter(r => r.kind === "candidate").map((r, k) => ({ r, letter: String.fromCharCode(65 + k), v: r.versions[r.versions.length - 1] }));
+  const done = takes.filter(t => t.v.status === "done" && t.v.verdict?.checks);
+  if (!done.length) return "";
+  const rows = [];
+  done.forEach(t => t.v.verdict.checks.forEach(c => { if (!rows.find(x => x.item === c.item)) rows.push({ item: c.item, kind: c.kind }); }));
+  const cell = (t, row) => { const c = t.v.verdict?.checks?.find(x => x.item === row.item);
+    return c ? `<td class="${pc(c)}" title="${esc(c.note)}"></td>` : `<td class="e"></td>`; };
+  const pass = done.filter(t => passed(t.v)).length;
+  let h = `<table class="mx"><tr><th class="lead"><b style="color:${pass ? "var(--ok)" : "var(--bad)"}">${pass}</b> of ${done.length} takes pass</th>${takes.map(t =>
+    `<th class="${s.chosen === t.r.id ? (s.partial ? "pick part" : "pick") : ""}" data-card="${t.r.id}" title="${esc(t.r.title)}">${t.letter}</th>`).join("")}</tr>`;
+  rows.forEach(row => { const all = done.every(t => t.v.verdict.checks.find(x => x.item === row.item)?.pass === false);
+    h += `<tr class="${all ? "allmiss" : ""}"><td class="lab" title="${esc(row.item)}"><span class="k k-${row.kind.split(" ")[0]}">${esc(row.kind)}</span>${esc(short(row.item, 70))}${all ? ' <b>every take missed</b>' : ""}</td>${takes.map(t => cell(t, row)).join("")}</tr>`; });
+  h += `<tr><td class="lab"><span class="k">physics</span>plausible motion, nothing vanishes or morphs</td>${takes.map(t => t.v.verdict ? `<td class="${t.v.verdict.plausible ? "g" : "r"}" title="${esc(t.v.verdict.issues || "")}"></td>` : '<td class="e"></td>').join("")}</tr></table>`;
+  return h;
+}
+const ring = pct => `<div class="ring" style="--p:${pct};--c:${pct >= 70 ? "var(--ok)" : pct >= 40 ? "var(--warn)" : "var(--bad)"}"><span>${pct}%</span></div>`;
+// Script runs: does the chosen take land on the planned end frame, and does it cut cleanly into the next shot?
+function contHtml(s) {
+  let h = "";
+  const e = s.end_match, c = s.continuity;
+  const ch = s.rollouts.find(r => r.id === s.chosen), last = ch?.versions[ch.versions.length - 1]?.last_frame;
+  if (e) h += `<div class="crow" title="${esc(e.summary)}"><figure><img src="${last}"><figcaption>take ends</figcaption></figure><div class="vs">vs</div>
+    <figure><img src="${s.end}"><figcaption>script's end frame</figcaption></figure>${ring(Math.round((e.match || 0) * 100))}
+    <div class="chips">${(e.differences || []).map(d => `<span class="chip" title="${esc(d)}">${esc(short(d, 64))}</span>`).join("")}</div></div>`;
+  if (c) h += `<div class="crow" title="${esc(c.summary)}"><figure><img src="${c.a}"><figcaption>${esc(s.shot_id)} ends</figcaption></figure><div class="vs">✂</div>
+    <figure><img src="${c.b}"><figcaption>${esc(c.into)} opens</figcaption></figure>
+    <div class="cutv" style="color:${c.ok ? "var(--ok)" : "var(--warn)"}">${c.ok ? "✓" : (c.breaks || []).length}<small>${c.ok ? "continuity holds" : "continuity break" + ((c.breaks || []).length === 1 ? "" : "s")}</small></div>
+    <div class="chips">${(c.breaks || []).map(b => `<span class="chip ${b.severity === "major" ? "r" : "y"}" title="${esc(b.what)}">${esc(short(b.what, 64))}</span>`).join("")}</div></div>`;
+  return h;
+}
+function takeName(s, sc) {
+  if (sc.kind === "candidate") return "Take " + String.fromCharCode(65 + s.rollouts.filter(r => r.kind === "candidate").indexOf(sc));
+  return sc.kind === "directed" ? "Director's outtake" : "Outtake";
+}
+function subjName(cap, text) {
+  for (const sj of cap.subjects_lifecycle || []) text = text.split(sj.subject_id).join(sj.display_name);
+  return text;
+}
+// Split one event into one beat per contained action, so each beat can be re-directed or retimed on its own.
+function splitBeats(cap, i) {
+  const ev = cap.events[i], [a, z] = range(ev);
+  const acts = [...ev.contained_actions].sort((x, y) => range(x)[0] - range(y)[0]);
+  const tags = ev.camera_motion?.[0]?.camera_motion || ["static"];
+  let t = a;
+  const beats = acts.map((ac, k) => {
+    const end = k === acts.length - 1 ? z : Math.max(t + 0.5, Math.min(range(ac)[1], z - 0.5 * (acts.length - 1 - k)));
+    const tr = `${t} to ${end}`; t = end;
+    return { event_index: 0, time_range_sec: tr, event_description: subjName(cap, ac.action),
+      camera_motion: [{ time_range_sec: tr, camera_motion: tags }], contained_actions: [{ time_range_sec: tr, action: ac.action }] };
+  });
+  cap.events.splice(i, 1, ...beats);
+  cap.events.forEach((e, k) => e.event_index = k);
+}
+// Move the boundary between event i and the next one.
+function retime(cap, i, end) {
+  const ev = cap.events[i], nx = cap.events[i + 1]; if (!nx) return;
+  const [a] = range(ev), [, z] = range(nx);
+  end = Math.round(Math.max(a + 0.5, Math.min(end, z - 0.5)) * 10) / 10;
+  const set = (e, s0, s1) => { const tr = `${s0} to ${s1}`; e.time_range_sec = tr;
+    e.camera_motion = [{ time_range_sec: tr, camera_motion: e.camera_motion?.[0]?.camera_motion || ["static"] }];
+    if (e.contained_actions.length === 1) e.contained_actions[0].time_range_sec = tr;
+    else e.contained_actions.forEach(c => { const [x, y] = range(c); c.time_range_sec = `${Math.max(s0, Math.min(x, s1 - 0.1))} to ${Math.min(s1, Math.max(y, s0 + 0.1))}`; }); };
+  set(ev, a, end); set(nx, end, z);
+}
+function card(sc, vi, v, chosen, take, partial) {
+  const vd = v.verdict;
+  const media = v.video ? `<video src="${v.video}" controls loop muted autoplay playsinline></video>`
+    : v.status === "error" ? `<div class="ph" style="color:var(--bad);padding:20px;text-align:center">${esc(v.error)}</div>`
+    : `<div class="ph"><div class="spin"></div>${esc(v.status)}…</div>`;
+  let b = "";
+  if (chosen) b += partial ? '<span class="badge y">closest take</span>' : '<span class="badge g">in the cut</span>';
+  
+  if (vd) {
+    b += `<span class="badge ${vd.outcome === "success" ? "g" : vd.outcome === "failure" ? "r" : "y"}">${esc(vd.outcome)}</span>`;
+    if (vd.violation) b += '<span class="badge r">violation</span>';
+    if (!vd.plausible) b += '<span class="badge y">implausible</span>';
+    if (sc.intent === "failure" && !vd.matches_intent) b += '<span class="badge y">off-script</span>';
+  } else if (v.status === "judging") b += '<span class="badge n">judging…</span>';
+  const cap = drafts[sc.id] || v.caption;
+  let tl = "";
+  if (cap?.events) tl = '<div class="tl">' + cap.events.map((e, i) => { const [a, z] = range(e);
+      return `<div class="ev ${openEdit[sc.id] === i ? "sel" : ""}" data-i="${i}" title="${esc(e.event_description)}" style="left:${a/5*100}%;width:${(z-a)/5*100}%">${esc(e.event_description)}</div>`; }).join("")
+    + (vd?.key_moment_sec != null ? `<div class="key" title="key moment" style="left:${vd.key_moment_sec/5*100}%"></div>` : "")
+    + '<div class="head" style="left:0"></div></div>';
+  const vers = sc.versions.length > 1 ? '<div class="vers">' + sc.versions.map((x, i) =>
+    `<button class="ghost ${i === vi ? "on" : ""}" data-v="${i}" title="${esc(x.instruction || "original")}">v${x.v}</button>`).join("") + "</div>" : "";
+  const i = openEdit[sc.id], ev = cap?.events?.[i];
+  const edit = ev ? `<div class="edit">
+      <label>Beat ${i + 1} &middot; ${esc(ev.time_range_sec)}s</label>
+      <textarea class="e-desc">${esc(ev.event_description)}</textarea>
+      ${cap.events[i + 1] ? `<label>This beat ends at (seconds)</label><input type="number" class="e-end" step="0.1" min="0.5" max="4.5" value="${range(ev)[1]}">` : ""}
+      <label>Or give a director's note</label>
+      <input type="text" class="e-instr" placeholder="at 3s the parcel slips from its hand and lands on the floor">
+      <div class="row" style="margin-top:10px"><button class="e-go">Reshoot</button>${ev.contained_actions.length > 1 ? '<button class="ghost e-split">Split into beats</button>' : ""}
+        <select class="e-intent" style="width:150px"><option value="failure" ${sc.intent === "failure" ? "selected" : ""}>as a failure</option><option value="success" ${sc.intent === "success" ? "selected" : ""}>as a success</option></select>
+        <button class="ghost e-x">Close</button></div></div>` : "";
+  const mark = !vd ? "" : !vd.plausible ? '<div class="verd y" title="implausible physics">!</div>'
+    : (sc.intent === "failure" ? vd.matches_intent : vd.outcome === "success") ? '<div class="verd g">✓</div>' : '<div class="verd r">✗</div>';
+  return `<div class="media">${media}<div class="tag">${take}</div>${mark}${chosen ? `<div class="ribbon ${partial ? "y" : "g"}">${partial ? "closest take" : "in the cut"}</div>` : ""}</div><div class="body">
+    <div class="title"><b title="${esc(sc.title)}">${esc(sc.title)}</b>${vers}</div>
+    ${vd?.checks ? pips(vd.checks) : `<div class="pips"><span style="color:var(--dim)">${esc(v.status)}…</span></div>`}
+    ${tl}${edit}
+    ${vd ? `<details class="more"><summary>what the reviewer saw</summary><div class="sum">${esc(vd.summary)}${vd.issues ? `<div class="issues">${esc(vd.issues)}</div>` : ""}</div>
+      <div class="badges" style="justify-content:flex-start;margin:6px 0">${b}<span class="mode">${esc(vd.observed_mode || sc.mode)}</span></div>
+      <ul class="checks">${(vd.checks || []).map(checkLi).join("")}</ul></details>` : ""}</div>`;
+}
+
+function wire(el, sc, v) {
+  const vid = el.querySelector("video"), head = el.querySelector(".head");
+  if (vid && head) vid.ontimeupdate = () => head.style.left = (vid.currentTime / 5 * 100) + "%";
+  el.querySelectorAll(".ev").forEach(d => d.onclick = () => {
+    openEdit[sc.id] = +d.dataset.i; if (!drafts[sc.id]) drafts[sc.id] = structuredClone(v.caption); render(); });
+  el.querySelectorAll(".vers button").forEach(b => b.onclick = () => { shown[sc.id] = +b.dataset.v; delete drafts[sc.id]; delete openEdit[sc.id]; render(); });
+  const x = el.querySelector(".e-x"); if (x) x.onclick = () => { delete openEdit[sc.id]; delete drafts[sc.id]; render(); };
+  const sp = el.querySelector(".e-split");
+  if (sp) sp.onclick = () => { drafts[sc.id].events[openEdit[sc.id]].event_description = el.querySelector(".e-desc").value;
+    splitBeats(drafts[sc.id], openEdit[sc.id]); sig[sc.id] = null; render(); };
+  const go = el.querySelector(".e-go");
+  if (go) go.onclick = async () => {
+    const cap = drafts[sc.id], ev = cap.events[openEdit[sc.id]], instr = el.querySelector(".e-instr").value.trim();
+    ev.event_description = el.querySelector(".e-desc").value;
+    const endEl = el.querySelector(".e-end"); if (endEl && +endEl.value !== range(ev)[1]) retime(cap, openEdit[sc.id], +endEl.value);
+    go.disabled = true; go.textContent = "Submitting…";
+    await fetch(`/api/jobs/${job.id}/rollouts/${sc.id}/regenerate`, {method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({caption: cap, instruction: instr || null, intent: el.querySelector(".e-intent").value})});
+    delete drafts[sc.id]; delete openEdit[sc.id]; delete shown[sc.id]; poll();
+  };
+}
+
+async function history() {
+  const list = await (await fetch("/api/jobs")).json();
+  $("history").innerHTML = list.length ? list.slice(0, 8).map(j => `<div><a href="#${j.id}" data-id="${j.id}">${esc(j.goal.slice(0, 34))}</a> <small>${j.status}, ${j.clips} clips</small></div>`).join("") : "<small>none yet</small>";
+  $("history").querySelectorAll("a").forEach(a => a.onclick = e => { e.preventDefault(); load(a.dataset.id); });
+}
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,2944 @@
+{
+ "id": "164107-d277",
+ "mode": "script",
+ "goal": "Last Bus Home: S17, S18, S19",
+ "film": {
+  "story": "story-108",
+  "title": "Last Bus Home",
+  "logline": "On the final rainy night of Route 9, an android bus driver who has driven the same loop fourteen thousand times without really looking picks up one stranded passenger, and her curiosity teaches it to see the city it has been carrying people through, and to take one gentle, unscheduled turn toward her door."
+ },
+ "status": "done",
+ "phase": "1 of 3 scripted shots pass every check; 2 use the closest take and list what is missing; 1 of 2 cuts have a continuity break",
+ "image": "/runs/164107-d277/start.jpg",
+ "max_steps": 3,
+ "constraints": [],
+ "shots": [
+  {
+   "id": "S17",
+   "shot_type": "MS",
+   "duration_s": 4.0,
+   "action": "Ines taps the window to indicate the bridge ahead. Marlowe's eyes dim a notch as he recalls the rule, a tiny conflict between routine and want.",
+   "qc": [
+    "Ines points screen-right and ahead toward the bridge",
+    "Marlowe's eyes dim a notch on his line"
+   ],
+   "risk": "route card text may garble; pointing direction may flip",
+   "camera": "eye level from beside the dash looking back at Ines with Marlowe in profile, DRIFT_LATERAL, Ines foreground left, Marlowe profile right, route card above the windshield top right",
+   "n": 16,
+   "location": "LOC_BUS_INTERIOR",
+   "state": "/runs/164107-d277/S17.jpg",
+   "end": null
+  },
+  {
+   "id": "S18",
+   "shot_type": "CU",
+   "duration_s": 5.0,
+   "action": "Ines says the line that frees him. Marlowe's hands turn the wheel and, outside, the destination sign rolls from ROUTE 9 to HOME as the bus swings off the avenue toward the bridge.",
+   "qc": [
+    "Sign flips from ROUTE 9 to HOME and stays HOME",
+    "Marlowe's hands have four fingers and a thumb"
+   ],
+   "risk": "roll-sign flip may garble or stay ROUTE 9; hands may grow a fifth finger",
+   "camera": "eye level on Ines, then up at the destination sign from the street, TILT_UP_QUICK, Ines centre-left, Marlowe's hands turning the wheel soft right; then exterior roll-sign top frame",
+   "n": 17,
+   "location": "LOC_BUS_INTERIOR",
+   "state": "/runs/164107-d277/S18.jpg",
+   "end": "/runs/164107-d277/S18_end.jpg"
+  },
+  {
+   "id": "S19",
+   "shot_type": "MS",
+   "duration_s": 4.0,
+   "action": "The radio crackles. Marlowe, with a small, almost mischievous glow in its eyes, answers without apology.",
+   "qc": [
+    "Eyes soft amber with a playful glow, never menacing",
+    "Radio brass plate reads DISPATCH"
+   ],
+   "risk": "mischief in the eyes may read as menace; keep amber soft",
+   "camera": "eye level on the dash radio, Marlowe in profile behind, PUSH_IN_SLOW, radio foreground left, Marlowe in profile background right, windshield neon behind",
+   "n": 18,
+   "location": "LOC_BUS_INTERIOR",
+   "state": "/runs/164107-d277/S19.jpg",
+   "end": null
+  }
+ ],
+ "steps": [
+  {
+   "i": 1,
+   "shot_id": "S17",
+   "state": "/runs/164107-d277/S17.jpg",
+   "rollouts": [
+    {
+     "id": "c1",
+     "step": 1,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Balanced tap then dim",
+     "prompt": "Ines, the elderly woman with white curly hair and round glasses in the yellow coat and green scarf, taps her raised index finger twice against the rainy bus window, pointing ahead toward the lit bridge. Marlowe, the robot bus driver in the navy uniform and cap, keeps both hands on the steering wheel, and his two glowing amber eyes dim a notch to a softer glow, then stay dim. Ines keeps smiling toward the bridge. The camera drifts slowly sideways.",
+     "expected": "Ines taps the window toward the bridge, then Marlowe's amber eyes visibly dim while his hands stay on the wheel.",
+     "start": "/runs/164107-d277/S17.jpg",
+     "seed": 101,
+     "ctx_goal": "Ines taps the window to indicate the bridge ahead. Marlowe's eyes dim a notch as he recalls the rule, a tiny conflict between routine and want.",
+     "ctx_cons": [
+      "Ines points screen-right and ahead toward the bridge",
+      "Marlowe's eyes dim a notch on his line"
+     ],
+     "ctx_beats": [
+      "Ines, the elderly woman in the yellow coat, taps the rainy bus window with her raised finger, pointing toward the bridge ahead.",
+      "Marlowe, the robot driver in the cap and uniform, keeps his hands on the steering wheel while his glowing amber eyes dim a notch.",
+      "Ines keeps her hopeful gaze toward the bridge as Marlowe stays in profile at the wheel, caught between routine and want."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 19.4,
+       "caption": {
+        "video_style": "One continuous shot, cinematic stylized realism with warm interior tones and rain-streaked windows.",
+        "lighting": "Warm amber interior lamp above, cool blue-teal city glow through rain-covered windows, soft reflections on glass and metal.",
+        "perspective_view": "Medium shot from the front-left of the cabin, framing both seated figures from the waist up with the windshield and side windows visible behind them.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Ines",
+          "subject_attribute": "Elderly woman, white curly hair, round gold-rimmed glasses, mustard-yellow coat, green knit scarf, wooden-handled umbrella resting on her lap."
+         },
+         {
+          "subject_id": "<|Subject2|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "Robot bus driver, dark metallic head with two glowing amber eyes, navy uniform jacket with name tag, dark cap, both hands on a large steering wheel."
+         }
+        ],
+        "init_frame_visual_description": "Inside a vintage bus cabin at night, an elderly woman with white curly hair, round gold-rimmed glasses, a mustard-yellow coat and a green knit scarf sits on the left, her right index finger raised toward the rain-streaked side window. A wooden-handled umbrella rests across her lap. To her right, a robot driver with a dark metallic head and two glowing amber eyes sits behind a large steering wheel, wearing a navy uniform jacket with a name tag and a dark cap. Between them on the dashboard, a small amber digital display reads 14882. Through the windows, a rain-covered cityscape glows in cool blue and teal, with a lit suspension bridge visible ahead and pink and red neon signs to the right. Warm amber light fills the cabin interior from above.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "Ines taps her raised index finger twice against the rainy side window, pointing ahead toward the lit bridge, then holds her finger raised while smiling toward the bridge. Simultaneously, Marlowe's two amber eyes dim from bright to a softer glow and remain dim. The camera drifts slowly to the right throughout.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "track_right"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 1.5",
+            "action": "<|Subject1|> taps her raised right index finger twice against the rainy side window."
+           },
+           {
+            "time_range_sec": "0 to 1.5",
+            "action": "<|Subject2|> dims both amber eyes from bright to a softer glow."
+           },
+           {
+            "time_range_sec": "1.5 to 5",
+            "action": "<|Subject1|> keeps her finger raised and smiles toward the lit bridge ahead."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Cinematic stylized realism, warm interior palette with cool exterior contrast, stable faces and forms during motion.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/164107-d277/c1/v1/output.mp4",
+       "last_frame": "/runs/164107-d277/c1/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "Ines, the elderly woman in the yellow coat, taps the rainy bus window with her raised finger, pointing toward the bridge ahead.",
+          "pass": false,
+          "note": "Ines raises her finger and points toward the window from 0-5s, but her finger never visibly taps or touches the glass; it stays raised in the air."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe, the robot driver in the cap and uniform, keeps his hands on the steering wheel while his glowing amber eyes dim a notch.",
+          "pass": true,
+          "note": "Marlowe's hands stay on the wheel throughout. His eyes go from bright amber (0.6-2.8s) to noticeably dimmer, smaller orange (3.3-5.0s)."
+         },
+         {
+          "kind": "beat",
+          "item": "Ines keeps her hopeful gaze toward the bridge as Marlowe stays in profile at the wheel, caught between routine and want.",
+          "pass": false,
+          "note": "Ines looks hopefully toward the window and smiles. Marlowe is not in profile; his head faces mostly toward the camera, so the 'stays in profile' part fails."
+         },
+         {
+          "kind": "rule",
+          "item": "Ines points screen-right and ahead toward the bridge",
+          "pass": false,
+          "note": "Ines points screen-left and up toward the window and the bridge on the left, not screen-right."
+         },
+         {
+          "kind": "rule",
+          "item": "Marlowe's eyes dim a notch on his line",
+          "pass": null,
+          "note": "No dialogue or spoken line is visible in the video, so the timing of the dimming against his line cannot be judged. The dimming itself happens gradually from about 3s."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "partial_beat_no_tap",
+        "plausible": true,
+        "progress": 0.5,
+        "goal_reached": false,
+        "confidence": 0.6,
+        "key_moment_sec": 3.3,
+        "summary": "Ines points up at the bridge through the rainy window with a smile while Marlowe keeps his hands on the wheel and his eyes gradually dim, but she never visibly taps the glass.",
+        "issues": "Minor: Marlowe's head orientation drifts and the bridge and lights change slightly between frames, but there are no major glitches.",
+        "violation": true,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "step": 1,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Big eager point, late dim",
+     "prompt": "Ines, the elderly woman in the yellow coat and green scarf, lifts her hand and taps the rainy window firmly with her pointing finger, leaning slightly toward the glass to show the bridge ahead, her face bright. Marlowe, the robot driver in the cap and navy uniform with the Route 9 patch, grips the steering wheel, and in the last moments his amber eyes dim a notch. The camera drifts slowly sideways.",
+     "expected": "Ines gives a large, eager tap toward the bridge, and near the end Marlowe's amber eyes dim slightly.",
+     "start": "/runs/164107-d277/S17.jpg",
+     "seed": 102,
+     "ctx_goal": "Ines taps the window to indicate the bridge ahead. Marlowe's eyes dim a notch as he recalls the rule, a tiny conflict between routine and want.",
+     "ctx_cons": [
+      "Ines points screen-right and ahead toward the bridge",
+      "Marlowe's eyes dim a notch on his line"
+     ],
+     "ctx_beats": [
+      "Ines, the elderly woman in the yellow coat, taps the rainy bus window with her raised finger, pointing toward the bridge ahead.",
+      "Marlowe, the robot driver in the cap and uniform, keeps his hands on the steering wheel while his glowing amber eyes dim a notch.",
+      "Ines keeps her hopeful gaze toward the bridge as Marlowe stays in profile at the wheel, caught between routine and want."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 19.4,
+       "caption": {
+        "video_style": "Stylized cinematic realism with warm interior tones and cool rain-streaked windows; one continuous shot throughout.",
+        "lighting": "Warm amber interior glow from overhead fixtures contrasts with cool blue-teal rain and distant neon city lights visible through the windows.",
+        "perspective_view": "Medium shot from inside the trolley bus cabin, framing both seated figures from the waist up with rain-covered windows and a lit bridge visible behind them.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Ines",
+          "subject_attribute": "Elderly woman with short curly white hair, round gold-rimmed glasses, mustard-yellow coat, thick green knitted scarf, holding a folded umbrella in her left hand."
+         },
+         {
+          "subject_id": "<|Subject2|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "Robot driver with dark metallic head, glowing amber eyes, navy-blue uniform jacket with brass buttons, name badge reading MARLOWE, Route 9 shoulder patch, dark peaked cap, metal hands gripping a large steering wheel."
+         }
+        ],
+        "init_frame_visual_description": "Inside a vintage trolley bus cabin at night, Ines sits on the left in a mustard-yellow coat and green knitted scarf, her right index finger raised and pointing toward the rain-streaked window on her left. Through the wet glass, a suspension bridge glows with warm lights and blurred city neon dots the dark blue background. Marlowe, the robot driver, sits to her right behind a large dark steering wheel, his amber eyes glowing steadily, wearing a navy uniform with a MARLOWE name badge and Route 9 patch. A small digital display between them reads 14882 in amber numerals. Warm interior light illuminates both figures from above.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "Ines lifts her raised right hand and taps the rainy window firmly with her index finger, leaning her upper body slightly toward the glass while her face brightens with an animated expression. Marlowe keeps both metal hands on the steering wheel, and near the final seconds his amber eyes dim a notch. The camera drifts slowly to the right throughout, gradually revealing more of Marlowe's uniform details.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "pan_right"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 2.5",
+            "action": "<|Subject1|> taps the rain-streaked window firmly with her raised right index finger, leaning her torso slightly toward the glass, her expression brightening as she looks at the bridge ahead."
+           },
+           {
+            "time_range_sec": "3 to 5",
+            "action": "<|Subject2|> maintains his grip on the steering wheel while his amber eyes dim slightly in the final moments."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "High-quality stylized cinematic rendering with stable character forms, readable facial expressions and consistent material responses to light.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/164107-d277/c2/v1/output.mp4",
+       "last_frame": "/runs/164107-d277/c2/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "Ines, the elderly woman in the yellow coat, taps the rainy bus window with her raised finger, pointing toward the bridge ahead.",
+          "pass": false,
+          "note": "Ines holds a raised index finger toward the window from 0.0s to 5.0s and looks at the bridge. Her finger never clearly touches the glass and there is no repeated tapping motion, so the tap is not shown."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe, the robot driver in the cap and uniform, keeps his hands on the steering wheel while his glowing amber eyes dim a notch.",
+          "pass": false,
+          "note": "Marlowe's hands stay on the wheel, but his amber eyes never visibly dim. They look equally bright or brighter from 2.2s to 5.0s."
+         },
+         {
+          "kind": "beat",
+          "item": "Ines keeps her hopeful gaze toward the bridge as Marlowe stays in profile at the wheel, caught between routine and want.",
+          "pass": false,
+          "note": "Ines keeps her hopeful gaze toward the bridge. Marlowe does not stay in profile: his head swings to face the camera around 1.7-2.8s and then turns back, so the held conflicted-profile beat is missing."
+         },
+         {
+          "kind": "rule",
+          "item": "Ines points screen-right and ahead toward the bridge",
+          "pass": false,
+          "note": "Ines points toward screen-left, where the bridge is in the window. The rule requires screen-right."
+         },
+         {
+          "kind": "rule",
+          "item": "Marlowe's eyes dim a notch on his line",
+          "pass": false,
+          "note": "No dimming of Marlowe's eyes is visible at any point, and there is no clear line or moment that cues it."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "missing_eye_dim_and_marlowe_turns_to_camera",
+        "plausible": true,
+        "progress": 0.3,
+        "goal_reached": false,
+        "confidence": 0.75,
+        "key_moment_sec": 2.2,
+        "summary": "Ines keeps pointing toward the bridge at the window while Marlowe holds the wheel and turns his head, but his eyes never dim and her finger never clearly taps the glass.",
+        "issues": "Marlowe's head orientation drifts between profile and frontal views, which looks inconsistent. Ines's hand shifts slightly without a clear tapping motion.",
+        "violation": true,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "step": 1,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Quiet tap, lingering Marlowe",
+     "prompt": "Ines, the elderly woman in the yellow coat, gives one small gentle tap on the rainy bus window with her finger, pointing toward the bridge ahead. Marlowe, the robot driver in the cap and navy uniform, turns his head slightly toward her in profile, his glowing amber eyes dimming a notch and staying dim while his hands hold the steering wheel. Ines keeps looking at the bridge. The camera drifts slowly sideways.",
+     "expected": "A small tap at the window, then Marlowe turns slightly and his eyes dim, with the dimmed look held on screen.",
+     "start": "/runs/164107-d277/S17.jpg",
+     "seed": 103,
+     "ctx_goal": "Ines taps the window to indicate the bridge ahead. Marlowe's eyes dim a notch as he recalls the rule, a tiny conflict between routine and want.",
+     "ctx_cons": [
+      "Ines points screen-right and ahead toward the bridge",
+      "Marlowe's eyes dim a notch on his line"
+     ],
+     "ctx_beats": [
+      "Ines, the elderly woman in the yellow coat, taps the rainy bus window with her raised finger, pointing toward the bridge ahead.",
+      "Marlowe, the robot driver in the cap and uniform, keeps his hands on the steering wheel while his glowing amber eyes dim a notch.",
+      "Ines keeps her hopeful gaze toward the bridge as Marlowe stays in profile at the wheel, caught between routine and want."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 19.4,
+       "caption": {
+        "video_style": "Cinematic stylized realism with warm interior tones and rain-streaked windows, rendered in a single continuous shot with no cuts.",
+        "lighting": "Warm amber interior glow from overhead fixtures contrasts with cool blue-teal rain light through the windows; distant neon signs in magenta and cyan blur through wet glass.",
+        "perspective_view": "Medium shot from slightly left of center, framing both figures from the chest up with the rain-covered window and bridge visible behind them.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Ines",
+          "subject_attribute": "Elderly woman with short curly white hair, round gold-rimmed glasses, mustard-yellow wool coat, thick green knit scarf, seated on the left side of the frame."
+         },
+         {
+          "subject_id": "<|Subject2|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "Robot driver with smooth dark metal head, glowing amber eyes, dark peaked cap with emblem, navy uniform jacket with brass buttons, name tag reading MARLOWE, route 9 patch on sleeve, seated on the right behind a large steering wheel."
+         }
+        ],
+        "init_frame_visual_description": "Inside a vintage bus cabin with dark wood trim and leather bench seating, an elderly woman with short curly white hair, round gold-rimmed glasses, a mustard-yellow wool coat and a thick green knit scarf sits on the left. Her right index finger is raised toward the rain-streaked window beside her, through which a lit suspension bridge and blurred city lights are visible. Her left hand rests on a folded umbrella. To her right, a robot driver with a smooth dark-metal head, glowing amber eyes, a peaked cap and a navy uniform jacket with a MARLOWE name tag and route 9 patch grips a large dark steering wheel with both hands. A small digital display reading 14882 glows amber between them. Warm interior light illuminates both figures against the cool blue rain outside.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "Ines taps the rain-covered window once with her raised index finger, then keeps her gaze fixed on the bridge ahead. Simultaneously, Marlowe turns his head slightly toward her in profile, and his amber eyes dim by one notch, remaining at the lower brightness. His hands stay on the steering wheel throughout. The camera drifts slowly to the right, gradually revealing more of the rain-streaked window and bridge while keeping both figures in frame.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "track_right"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 1.5",
+            "action": "<|Subject1|> taps the rain-covered window once with her raised right index finger, then holds her gaze toward the bridge."
+           },
+           {
+            "time_range_sec": "0.5 to 2.5",
+            "action": "<|Subject2|> turns his head slightly toward <|Subject1|> in profile while his amber eyes dim by one notch and remain dimmed; both hands stay on the steering wheel."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "High detail with stable faces, consistent material rendering, and natural motion blur on the camera drift.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/164107-d277/c3/v1/output.mp4",
+       "last_frame": "/runs/164107-d277/c3/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "Ines, the elderly woman in the yellow coat, taps the rainy bus window with her raised finger, pointing toward the bridge ahead.",
+          "pass": false,
+          "note": "Ines holds her raised finger toward the window in every frame (0-5s), but there is no visible tapping motion and no contact with the glass. Her hand stays static."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe, the robot driver in the cap and uniform, keeps his hands on the steering wheel while his glowing amber eyes dim a notch.",
+          "pass": false,
+          "note": "Marlowe's hands stay on the wheel, but his amber eyes show no clear dimming. They look equally bright or brighter from 2.8s to 5.0s."
+         },
+         {
+          "kind": "beat",
+          "item": "Ines keeps her hopeful gaze toward the bridge as Marlowe stays in profile at the wheel, caught between routine and want.",
+          "pass": false,
+          "note": "Ines keeps looking toward the window. Marlowe is not in profile: his head turns from three-quarter toward the camera and he faces the viewer by 3.3-5.0s. The 'caught between routine and want' beat is not conveyed."
+         },
+         {
+          "kind": "rule",
+          "item": "Ines points screen-right and ahead toward the bridge",
+          "pass": false,
+          "note": "Ines points screen-left toward the window and the bridge at the left of the frame. The rule asks for screen-right."
+         },
+         {
+          "kind": "rule",
+          "item": "Marlowe's eyes dim a notch on his line",
+          "pass": false,
+          "note": "No noticeable dimming of Marlowe's eyes at any point. The eye brightness is constant or slightly increases."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "missing_eye_dim_and_tap",
+        "plausible": true,
+        "progress": 0.2,
+        "goal_reached": false,
+        "confidence": 0.8,
+        "key_moment_sec": 3.3,
+        "summary": "Ines holds a static pointing pose toward the bridge on the left while Marlowe grips the wheel and turns his head toward the camera, with no visible tapping and no eye dimming.",
+        "issues": "The robot's head orientation drifts, and the eye glow flickers rather than dimming. The scene is otherwise stable.",
+        "violation": true,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c4",
+     "step": 1,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Two taps then clear dim",
+     "prompt": "Ines, the elderly woman in the yellow coat and green scarf, sweeps her raised finger a little to the right, toward the bridge lights in the middle window ahead. She taps the wet glass twice, and her fingertip visibly touches the window each time. She smiles. Marlowe, the robot driver in the cap and navy uniform, keeps both hands on the steering wheel and his head turned in side profile, without turning toward the camera. After her second tap, his two glowing amber eyes fade to a clearly dimmer glow, about half brightness, and stay dim until the end. The camera drifts slowly sideways.",
+     "expected": "Ines's fingertip touches the glass twice toward the bridge, Marlowe stays in profile with hands on the wheel, and his amber eyes visibly dim after the taps.",
+     "start": "/runs/164107-d277/S17.jpg",
+     "seed": 104,
+     "ctx_goal": "Ines taps the window to indicate the bridge ahead. Marlowe's eyes dim a notch as he recalls the rule, a tiny conflict between routine and want.",
+     "ctx_cons": [
+      "Ines points screen-right and ahead toward the bridge",
+      "Marlowe's eyes dim a notch on his line"
+     ],
+     "ctx_beats": [
+      "Ines, the elderly woman in the yellow coat, taps the rainy bus window with her raised finger, pointing toward the bridge ahead.",
+      "Marlowe, the robot driver in the cap and uniform, keeps his hands on the steering wheel while his glowing amber eyes dim a notch.",
+      "Ines keeps her hopeful gaze toward the bridge as Marlowe stays in profile at the wheel, caught between routine and want."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 17.2,
+       "caption": {
+        "video_style": "Painterly cinematic illustration with soft grain and warm interior tones, one continuous shot with no cuts.",
+        "lighting": "Warm amber interior glow from overhead fixtures, cool blue-teal night light through rain-streaked windows, distant pink and cyan city bokeh.",
+        "perspective_view": "Medium shot from slightly left of center, framing both seated figures from the waist up with the bridge-lit window visible between them.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Ines",
+          "subject_attribute": "Elderly woman with short curly white hair, round gold-rimmed glasses, mustard-yellow coat, thick green knit scarf, holding a folded umbrella."
+         },
+         {
+          "subject_id": "<|Subject2|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "Robot driver with dark metallic head, two glowing amber eyes, navy peaked cap with emblem, navy uniform jacket with name tag reading MARLOWE and Route 9 patch, dark gloves."
+         }
+        ],
+        "init_frame_visual_description": "Inside a vintage tram at night, an elderly woman with short curly white hair, round gold-rimmed glasses, a mustard-yellow coat and a thick green knit scarf sits on the left, her right index finger raised and pointing toward the left window. Her left hand rests on a folded umbrella across her lap. To her right, a robot driver with a dark metallic head and two glowing amber eyes sits behind a large steering wheel, both gloved hands gripping the rim. He wears a navy peaked cap, a navy uniform jacket with a name tag reading MARLOWE and a Route 9 patch. Rain streaks the windows; through the left pane a bridge with warm lights is visible, and through the center and right panes pink and cyan city lights glow. A small amber digital display reading 14882 sits on the console between them. Warm interior light illuminates both figures from above.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "Ines sweeps her raised right finger to the right toward the bridge lights visible through the center window. She reaches the wet glass and taps it twice, her fingertip making visible contact with the pane each time, then she smiles. Marlowe keeps both hands on the steering wheel, his head in side profile facing forward, never turning toward the camera. After her second tap, his two amber eyes fade to roughly half brightness and remain dim for the remainder. The camera drifts slowly to the right throughout.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "track_right"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 1.5",
+            "action": "<|Subject1|> sweeps her raised right index finger from the left window toward the center window where bridge lights are visible."
+           },
+           {
+            "time_range_sec": "1.5 to 3",
+            "action": "<|Subject1|> taps the wet glass of the center window twice with her right index fingertip, making visible contact each time, then smiles."
+           },
+           {
+            "time_range_sec": "3 to 5",
+            "action": "<|Subject2|>'s two glowing amber eyes fade to approximately half brightness and remain dim."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Painterly cinematic illustration, soft grain, warm interior palette with cool exterior contrast",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/164107-d277/c4/v1/output.mp4",
+       "last_frame": "/runs/164107-d277/c4/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "Ines, the elderly woman in the yellow coat, taps the rainy bus window with her raised finger, pointing toward the bridge ahead.",
+          "pass": false,
+          "note": "Ines raises her finger and points at the window in 0-1.7s, but she never visibly taps the glass. By 2.2s her hand drops and she turns to look out the window."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe, the robot driver in the cap and uniform, keeps his hands on the steering wheel while his glowing amber eyes dim a notch.",
+          "pass": true,
+          "note": "His hands stay on the wheel throughout. His amber eyes glow bright through 2.8s, dim at 3.3s, and are nearly dark by 3.9-5.0s."
+         },
+         {
+          "kind": "beat",
+          "item": "Ines keeps her hopeful gaze toward the bridge as Marlowe stays in profile at the wheel, caught between routine and want.",
+          "pass": false,
+          "note": "Ines keeps a hopeful, smiling gaze toward the window. But Marlowe is not in profile; he faces the camera front-on, with the head turned slightly toward the viewer."
+         },
+         {
+          "kind": "rule",
+          "item": "Ines points screen-right and ahead toward the bridge",
+          "pass": false,
+          "note": "She points screen-left, toward the window and bridge on the left side of the frame, not screen-right. The bridge is visible at left and center."
+         },
+         {
+          "kind": "rule",
+          "item": "Marlowe's eyes dim a notch on his line",
+          "pass": true,
+          "note": "The eyes go from bright amber (2.8s) to dim (3.3s) and then to dark (3.9s onward). This is more than a notch, but the dimming is clearly visible. No spoken line is shown."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "nominal",
+        "plausible": true,
+        "progress": 0.7,
+        "goal_reached": false,
+        "confidence": 0.6,
+        "key_moment_sec": 3.3,
+        "summary": "Ines points toward the bridge through the rainy window, then lowers her hand and smiles at the view. Marlowe's amber eyes dim to nearly dark while his hands stay on the wheel.",
+        "issues": "The eye dimming overshoots, going almost fully dark rather than dimming by a notch. Marlowe is not in profile, and the window is never tapped.",
+        "violation": true,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c5",
+     "step": 1,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Eager triple tap, late dim",
+     "prompt": "Ines, the elderly woman in the yellow coat, leans slightly toward the rainy window and taps the glass three times with her index finger. Each tap touches the glass, and her finger points ahead toward the glowing bridge lights in the middle window. Marlowe, the robot driver in the cap, keeps his hands on the steering wheel and his head fixed in profile, looking forward. In the last two seconds his amber eye lights dim noticeably, dropping to a soft low glow while his head stays still. The camera drifts slowly sideways.",
+     "expected": "Ines taps the glass several times with clear contact, then Marlowe's amber eyes dim in the final seconds while his head stays in profile.",
+     "start": "/runs/164107-d277/S17.jpg",
+     "seed": 105,
+     "ctx_goal": "Ines taps the window to indicate the bridge ahead. Marlowe's eyes dim a notch as he recalls the rule, a tiny conflict between routine and want.",
+     "ctx_cons": [
+      "Ines points screen-right and ahead toward the bridge",
+      "Marlowe's eyes dim a notch on his line"
+     ],
+     "ctx_beats": [
+      "Ines, the elderly woman in the yellow coat, taps the rainy bus window with her raised finger, pointing toward the bridge ahead.",
+      "Marlowe, the robot driver in the cap and uniform, keeps his hands on the steering wheel while his glowing amber eyes dim a notch.",
+      "Ines keeps her hopeful gaze toward the bridge as Marlowe stays in profile at the wheel, caught between routine and want."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 18.4,
+       "caption": {
+        "video_style": "One continuous shot, painterly cinematic realism with warm interior tones and rain-streaked windows.",
+        "lighting": "Warm amber interior glow from overhead fixtures, cool blue-teal city light and neon reflections through rain-covered glass, amber eye-lights on the robot.",
+        "perspective_view": "Medium shot from slightly left of center, capturing both seated figures and the rain-streaked windows behind them.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Ines",
+          "subject_attribute": "Elderly woman with short curly white hair, round gold-rimmed glasses, mustard-yellow coat, green knit scarf, holding a wooden-handled umbrella"
+         },
+         {
+          "subject_id": "<|Subject2|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "Robot driver with dark metallic head, glowing amber eye-lights, dark navy uniform jacket with brass buttons, name badge reading MARLOWE, Route 9 patch, peaked cap"
+         }
+        ],
+        "init_frame_visual_description": "Inside a vintage tram with dark wood paneling and leather bench seats, an elderly woman with short curly white hair, round gold-rimmed glasses, a mustard-yellow coat and a green knit scarf sits on the left, her right index finger raised toward the rain-streaked window beside her. A folded umbrella rests in her left hand on her lap. To her right, a robot driver with a dark metallic head and glowing amber eye-lights wears a navy uniform jacket with brass buttons, a name badge reading MARLOWE, and a Route 9 patch; both hands grip a large dark steering wheel. A small amber digital display reading 14882 sits between them. Through the windows, rain runs down the glass and a bridge with warm string lights and distant neon signs glow in blue-teal darkness.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 3",
+          "event_description": "Ines leans slightly toward the rain-streaked window and taps the glass three times with her raised index finger, each tap making brief contact before she draws back slightly. After the third tap she keeps her finger pointed forward toward the glowing bridge lights visible through the middle window. Marlowe remains still, both hands on the steering wheel, head fixed in profile facing forward.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 3",
+            "camera_motion": [
+             "track_right"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 2.2",
+            "action": "<|Subject1|> taps the window glass three times with her right index finger, each tap making visible contact with the wet surface"
+           },
+           {
+            "time_range_sec": "2.2 to 3",
+            "action": "<|Subject1|> holds her index finger extended toward the bridge lights through the middle window"
+           }
+          ]
+         },
+         {
+          "event_index": 1,
+          "time_range_sec": "3 to 5",
+          "event_description": "Marlowe's amber eye-lights dim noticeably, dropping from bright steady glow to a soft low luminance while his head remains perfectly still and both hands stay on the steering wheel. Ines continues pointing toward the bridge. The camera continues its slow sideways drift.",
+          "camera_motion": [
+           {
+            "time_range_sec": "3 to 5",
+            "camera_motion": [
+             "track_right"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "3 to 5",
+            "action": "<|Subject2|> amber eye-lights dim to a soft low glow while his head and hands remain motionless"
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Painterly cinematic realism, warm interior palette, rain-streaked glass, stable forms through motion",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/164107-d277/c5/v1/output.mp4",
+       "last_frame": "/runs/164107-d277/c5/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "Ines, the elderly woman in the yellow coat, taps the rainy bus window with her raised finger, pointing toward the bridge ahead.",
+          "pass": false,
+          "note": "Ines points toward the window from 0-2.2s, but she never visibly taps the glass. Her hand then drops and lowers by 2.8-5.0s."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe, the robot driver in the cap and uniform, keeps his hands on the steering wheel while his glowing amber eyes dim a notch.",
+          "pass": true,
+          "note": "His hands stay on the wheel throughout. His amber eyes fade from bright (0-2.2s) to dark by 3.3s, which is more than a notch."
+         },
+         {
+          "kind": "beat",
+          "item": "Ines keeps her hopeful gaze toward the bridge as Marlowe stays in profile at the wheel, caught between routine and want.",
+          "pass": false,
+          "note": "Ines keeps a hopeful gaze toward the window. Marlowe turns to face the camera from about 2.2s and is no longer in profile; he is frontal at 3.3-5.0s."
+         },
+         {
+          "kind": "rule",
+          "item": "Ines points screen-right and ahead toward the bridge",
+          "pass": false,
+          "note": "She points screen-left toward the window and the bridge on the left side, not screen-right."
+         },
+         {
+          "kind": "rule",
+          "item": "Marlowe's eyes dim a notch on his line",
+          "pass": true,
+          "note": "The eyes dim from 2.8s and are fully out by 3.3s. The dimming is visible, though it overshoots a notch, and no spoken line is shown."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "eyes_extinguish_and_head_turns_instead_of_subtle_dim",
+        "plausible": false,
+        "progress": 0.4,
+        "goal_reached": false,
+        "confidence": 0.6,
+        "key_moment_sec": 3.3,
+        "summary": "Ines points toward the bridge at the left window and then lowers her hand without tapping. Marlowe's eyes go fully dark and his head turns to face the camera, so the subtle dim is overdone.",
+        "issues": "The robot's head rotates to face the camera and his eyes vanish completely. The dashboard number display dims. The bridge background shifts and blurs.",
+        "violation": true,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c6",
+     "step": 1,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Single gentle tap, dim focus",
+     "prompt": "Ines, the elderly woman with white curls and round glasses, gently taps the rainy bus window once with her index finger. The fingertip touches the glass and holds there, pointing toward the bridge lights ahead in the middle window. Marlowe, the robot driver in the cap and uniform, sits in side profile with both hands gripping the wheel. His head does not turn toward the camera. As her finger touches the glass, his amber eyes slowly dim to a visibly lower brightness, and he stays still and conflicted. The camera drifts slowly sideways.",
+     "expected": "One clear fingertip tap on the glass toward the bridge, then a slow visible dimming of Marlowe's amber eyes while he stays in profile with hands on the wheel.",
+     "start": "/runs/164107-d277/S17.jpg",
+     "seed": 106,
+     "ctx_goal": "Ines taps the window to indicate the bridge ahead. Marlowe's eyes dim a notch as he recalls the rule, a tiny conflict between routine and want.",
+     "ctx_cons": [
+      "Ines points screen-right and ahead toward the bridge",
+      "Marlowe's eyes dim a notch on his line"
+     ],
+     "ctx_beats": [
+      "Ines, the elderly woman in the yellow coat, taps the rainy bus window with her raised finger, pointing toward the bridge ahead.",
+      "Marlowe, the robot driver in the cap and uniform, keeps his hands on the steering wheel while his glowing amber eyes dim a notch.",
+      "Ines keeps her hopeful gaze toward the bridge as Marlowe stays in profile at the wheel, caught between routine and want."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 17.7,
+       "caption": {
+        "video_style": "Cinematic stylized realism with warm interior tones and rain-streaked windows, one continuous shot with no cuts.",
+        "lighting": "Warm amber interior glow from overhead fixtures, cool blue-teal city light through rain-covered windows, neon reflections in pink and cyan on wet glass.",
+        "perspective_view": "Medium shot from slightly right of center, capturing both figures from the waist up inside the bus cabin, with rain-covered windows and bridge lights visible behind them.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Ines",
+          "subject_attribute": "Elderly woman with white curly hair, round gold-rimmed glasses, mustard-yellow coat, green knit scarf, seated on the left side of the bus interior"
+         },
+         {
+          "subject_id": "<|Subject2|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "Robot driver with dark metallic head, glowing amber eyes, dark blue uniform jacket with name tag reading MARLOWE, Route 9 patch, peaked cap, seated in profile behind a large steering wheel"
+         }
+        ],
+        "init_frame_visual_description": "Inside a vintage bus cabin with warm amber overhead lighting, an elderly woman with white curly hair, round gold-rimmed glasses, a mustard-yellow coat and green knit scarf sits on the left, her right hand raised with index finger extended toward the rain-streaked window. A wooden-handled umbrella rests in her lap. To her right, a robot driver with a dark metallic head and glowing amber eyes sits in side profile behind a large black steering wheel, both hands gripping it. He wears a dark blue uniform jacket with a name tag reading MARLOWE and a Route 9 patch, topped with a peaked cap. Between them on the dashboard sits a digital display reading 14882 and a small card with a constellation-like dot pattern. Through the rain-covered windows, a bridge with warm lights and distant neon signs in pink and cyan are visible against a dark blue night sky.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "Ines raises her right index finger and gently taps the rain-covered window glass once, holding her fingertip against the wet surface while pointing toward the bridge lights visible through the middle window. Simultaneously, Marlowe's amber eyes slowly dim from full brightness to a visibly lower, softer glow. He remains still in side profile, both hands gripping the wheel, head facing forward without turning toward the camera, conveying a quiet conflicted stillness. The camera drifts slowly to the right throughout, gradually revealing more of the rain-streaked window and bridge beyond.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "track_right"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 1.5",
+            "action": "<|Subject1|> extends her right index finger forward and taps the rain-covered window glass once, pressing her fingertip flat against the wet surface"
+           },
+           {
+            "time_range_sec": "1.5 to 5",
+            "action": "<|Subject1|> holds her fingertip against the glass, pointing toward the bridge lights ahead"
+           },
+           {
+            "time_range_sec": "1 to 4.5",
+            "action": "<|Subject2|>'s amber eyes slowly dim from full brightness to a visibly lower glow while he remains still, both hands gripping the steering wheel, head facing forward"
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Sharp detail with warm cinematic grain, stable faces and forms during motion, natural rain and glass reflections",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/164107-d277/c6/v1/output.mp4",
+       "last_frame": "/runs/164107-d277/c6/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "Ines, the elderly woman in the yellow coat, taps the rainy bus window with her raised finger, pointing toward the bridge ahead.",
+          "pass": false,
+          "note": "Ines holds her finger raised toward the window from 0\u20135s, but it never visibly taps the glass. The hand barely moves, so there is no tap beat."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe, the robot driver in the cap and uniform, keeps his hands on the steering wheel while his glowing amber eyes dim a notch.",
+          "pass": false,
+          "note": "Marlowe's hands stay on the wheel, but his amber eyes show no clear dimming. They look about the same brightness throughout, perhaps slightly smaller at 3.9\u20135.0s, which is not a clear dim."
+         },
+         {
+          "kind": "beat",
+          "item": "Ines keeps her hopeful gaze toward the bridge as Marlowe stays in profile at the wheel, caught between routine and want.",
+          "pass": true,
+          "note": "Ines keeps looking hopefully toward the window and bridge throughout. Marlowe stays in near-profile at the wheel. The emotional conflict is only loosely conveyed."
+         },
+         {
+          "kind": "rule",
+          "item": "Ines points screen-right and ahead toward the bridge",
+          "pass": false,
+          "note": "Ines points screen-left toward the window and the bridge visible at the left in the early frames, not screen-right. The bridge also recedes as the bus moves."
+         },
+         {
+          "kind": "rule",
+          "item": "Marlowe's eyes dim a notch on his line",
+          "pass": false,
+          "note": "No dimming of Marlowe's eyes is visible in time with any line. There is no clear change in glow."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "missing_tap_and_eye_dim",
+        "plausible": true,
+        "progress": 0.3,
+        "goal_reached": false,
+        "confidence": 0.7,
+        "key_moment_sec": 3.9,
+        "summary": "Ines holds her pointing pose at the window while Marlowe drives, but the finger never visibly taps and his eyes never clearly dim.",
+        "issues": "The background shifts and the bridge morphs or disappears as the camera drifts. The point direction is screen-left, which conflicts with the screen-right rule.",
+        "violation": true,
+        "matches_intent": false
+       }
+      }
+     ]
+    }
+   ],
+   "chosen": "c1",
+   "action": "S17: Balanced tap then dim (closest take, 2 of 5 checks)",
+   "brief": "Ines taps the window to indicate the bridge ahead. Marlowe's eyes dim a notch as he recalls the rule, a tiny conflict between routine and want.",
+   "qc": [
+    "Ines points screen-right and ahead toward the bridge",
+    "Marlowe's eyes dim a notch on his line"
+   ],
+   "camera": "eye level from beside the dash looking back at Ines with Marlowe in profile, DRIFT_LATERAL, Ines foreground left, Marlowe profile right, route card above the windshield top right",
+   "n": 16,
+   "end": null,
+   "beats": [
+    "Ines, the elderly woman in the yellow coat, taps the rainy bus window with her raised finger, pointing toward the bridge ahead.",
+    "Marlowe, the robot driver in the cap and uniform, keeps his hands on the steering wheel while his glowing amber eyes dim a notch.",
+    "Ines keeps her hopeful gaze toward the bridge as Marlowe stays in profile at the wheel, caught between routine and want."
+   ],
+   "partial": true,
+   "continuity": {
+    "ok": false,
+    "breaks": [
+     {
+      "what": "Marlowe's eyes are dim orange in A but bright yellow-amber in B, with no sign of the 'dim a notch' state carrying over",
+      "severity": "minor"
+     },
+     {
+      "what": "Ines's right hand is raised and pointing at the window in A, but both hands rest in her lap in B",
+      "severity": "minor"
+     },
+     {
+      "what": "A shows a folded umbrella hooked in Ines's hand and lap; none is visible in B where her lap and hands are in frame",
+      "severity": "minor"
+     },
+     {
+      "what": "Seat in A is tan-brown leather inside a wood-paneled bus with large windows and the bridge visible; in B it is black leather in a tighter, car-like cab with neon city outside and no bridge",
+      "severity": "major"
+     }
+    ],
+    "holds": [
+     "Ines's yellow coat, green scarf, round glasses and white curls",
+     "Marlowe's navy uniform, cap and number 9 shoulder patch",
+     "Rainy night with neon city lights outside; Marlowe at the wheel on the right"
+    ],
+    "summary": "Characters and costumes match, but the vehicle interior and seat look different, Marlowe's eye glow shifts from dim orange to bright yellow, and Ines's raised hand and umbrella are gone.",
+    "into": "S18",
+    "a": "/runs/164107-d277/c1/v1/last_frame.png",
+    "b": "/runs/164107-d277/S18.jpg"
+   }
+  },
+  {
+   "i": 2,
+   "shot_id": "S18",
+   "state": "/runs/164107-d277/S18.jpg",
+   "rollouts": [
+    {
+     "id": "c7",
+     "step": 2,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Ines first, quick tilt up",
+     "prompt": "Ines, the elderly woman in the yellow coat and green scarf, looks warmly toward the camera and her lips move as she speaks one gentle line. Beside her, the robot driver Marlowe, in the navy uniform and cap with glowing amber eyes, turns the steering wheel to the right with both gloved hands, each hand showing four fingers and a thumb. The neon rain-streaked window behind them slides as the bus begins to turn. The camera stays at eye level on Ines for most of the clip, then tilts up quickly to the exterior roll sign above the windshield, where ROUTE 9 rolls over and settles on HOME.",
+     "expected": "Ines speaks, Marlowe's hands turn the wheel, then the camera tilts up to the sign changing from ROUTE 9 to HOME and holding.",
+     "start": "/runs/164107-d277/S18.jpg",
+     "seed": 107,
+     "ctx_goal": "Ines says the line that frees him. Marlowe's hands turn the wheel and, outside, the destination sign rolls from ROUTE 9 to HOME as the bus swings off the avenue toward the bridge.",
+     "ctx_cons": [
+      "Sign flips from ROUTE 9 to HOME and stays HOME",
+      "Marlowe's hands have four fingers and a thumb"
+     ],
+     "ctx_beats": [
+      "Ines, smiling softly in her yellow coat and green scarf, speaks her freeing line.",
+      "Marlowe the robot driver's gloved hands turn the steering wheel to the right.",
+      "The camera tilts up quickly to the bus's exterior destination sign, which rolls from ROUTE 9 to HOME.",
+      "The bus swings off the rainy avenue toward the bridge, with the sign still reading HOME."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 17.9,
+       "caption": {
+        "video_style": "Cinematic live-action, one uninterrupted continuous shot, warm interior against cool neon exterior.",
+        "lighting": "Warm amber interior light on Ines, cool blue and pink neon glow through rain-streaked windows, amber eye-glow from the robot driver.",
+        "perspective_view": "Eye-level medium shot on Ines, slightly angled toward the driver, rain-streaked neon windows visible behind both subjects.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Ines",
+          "subject_attribute": "Elderly woman with short curly white hair, round gold-rimmed glasses, mustard-yellow wool coat, thick green knit scarf, warm brown skin, seated in a dark leather seat."
+         },
+         {
+          "subject_id": "<|Subject2|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "Humanoid robot driver in navy uniform with a gold shield badge reading 9 on the sleeve, navy peaked cap, dark metallic face with two glowing amber oval eyes, black gloved hands each showing four fingers and a thumb."
+         }
+        ],
+        "init_frame_visual_description": "Interior of a city bus at night. Ines sits in a dark leather passenger seat on the left side of the frame, facing the camera with a warm, gentle expression and slightly parted lips. Her mustard-yellow wool coat shows fine water droplets on the shoulder, and a thick green knit scarf wraps her neck. To her right and slightly behind, Marlowe sits at the steering wheel in a navy uniform, both black-gloved hands gripping the wheel, each hand showing four fingers and a thumb. His dark metallic face carries two glowing amber oval eyes. Rain streaks the large windows behind them, through which blurred neon signs in blue, pink and red glow against the dark city. The cabin is lit with warm amber interior light that contrasts with the cool neon exterior.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 3.5",
+          "event_description": "Ines looks warmly toward the camera and her lips move as she speaks one gentle line, her expression soft and engaged. Marlowe turns the steering wheel to the right with both gloved hands, each hand clearly showing four fingers and a thumb. The bus begins to turn, and the neon rain-streaked window behind them slides laterally as the vehicle changes direction. The camera holds at eye level on Ines throughout this phase.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 3.5",
+            "camera_motion": [
+             "static"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 3.5",
+            "action": "<|Subject1|> looks toward the camera and her lips move as she speaks one gentle line with a warm expression."
+           },
+           {
+            "time_range_sec": "0 to 3.5",
+            "action": "<|Subject2|> turns the steering wheel to the right with both gloved hands, each hand showing four fingers and a thumb, as the bus begins to turn."
+           }
+          ]
+         },
+         {
+          "event_index": 1,
+          "time_range_sec": "3.5 to 5",
+          "event_description": "The camera tilts up quickly from Ines past the windshield header to the exterior roll sign above the windshield. The sign displays ROUTE 9, then the letters roll and settle on HOME.",
+          "camera_motion": [
+           {
+            "time_range_sec": "3.5 to 5",
+            "camera_motion": [
+             "tilt_up"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "3.5 to 5",
+            "action": "The exterior roll sign above the windshield displays ROUTE 9, then rolls over and settles on HOME."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Sharp cinematic detail, stable faces and hands during motion, natural rain and neon reflections on glass.",
+         "text_logos_overlays": "Exterior roll sign reads ROUTE 9 then HOME; sleeve badge reads 9.",
+         "artifacts": null
+        }
+       },
+       "video": "/runs/164107-d277/c7/v1/output.mp4",
+       "last_frame": "/runs/164107-d277/c7/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "Ines, smiling softly in her yellow coat and green scarf, speaks her freeing line.",
+          "pass": true,
+          "note": "At 0.6s\u20131.1s Ines's mouth is open mid-speech, and she smiles softly in the yellow coat and green scarf. The words can't be verified, but the speaking beat is visible."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe the robot driver's gloved hands turn the steering wheel to the right.",
+          "pass": false,
+          "note": "Marlowe's hands rest on the wheel from 0.0s to 3.9s. The wheel shows no clear rightward turn, only slight camera shifts."
+         },
+         {
+          "kind": "beat",
+          "item": "The camera tilts up quickly to the bus's exterior destination sign, which rolls from ROUTE 9 to HOME.",
+          "pass": false,
+          "note": "From 3.9s to 5.0s the camera tilts up, but it shows the interior ceiling and a small sign. The sign is inside the bus, not an exterior destination sign. No ROUTE 9 text is seen rolling."
+         },
+         {
+          "kind": "beat",
+          "item": "The bus swings off the rainy avenue toward the bridge, with the sign still reading HOME.",
+          "pass": false,
+          "note": "No swing off the avenue and no bridge is visible. Only dark rainy windows appear."
+         },
+         {
+          "kind": "rule",
+          "item": "Sign flips from ROUTE 9 to HOME and stays HOME",
+          "pass": false,
+          "note": "A sign reading something like 'HOME' (mirrored or garbled) appears at 4.4s\u20135.0s, but no ROUTE 9 to HOME flip is shown. It is also an interior sign."
+         },
+         {
+          "kind": "rule",
+          "item": "Marlowe's hands have four fingers and a thumb",
+          "pass": false,
+          "note": "The gloved hands are too dark and blurry to count fingers. They cannot be confirmed to have four fingers and a thumb."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "missing_wheel_turn_and_exterior_sign",
+        "plausible": true,
+        "progress": 0.25,
+        "goal_reached": false,
+        "confidence": 0.8,
+        "key_moment_sec": 4.4,
+        "summary": "Ines smiles and speaks, then the camera tilts up to the bus ceiling and an interior sign that appears to read HOME, but the wheel turn, the exterior ROUTE 9-to-HOME roll and the swing toward the bridge are never shown.",
+        "issues": "The sign text looks mirrored or garbled, and the camera move shows the wrong target (the interior ceiling). Ines also appears to drift or shift in the frame.",
+        "violation": true,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c8",
+     "step": 2,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Hands-forward wheel turn emphasis",
+     "prompt": "Ines in the yellow coat gives a small warm nod as she says her line, and Marlowe the robot driver immediately grips the wooden steering wheel with both gloved hands, each with four fingers and a thumb, and turns it in a smooth, deliberate arc to the right. Neon lights outside the rain-covered windows swing sideways as the bus leaves the avenue. In the last second the camera tilts up quickly to the destination sign, which flips from ROUTE 9 to a clear HOME and stays on HOME.",
+     "expected": "A clear, large wheel turn with correct hands and moving neon background, ending on a tilt up to a sign reading HOME.",
+     "start": "/runs/164107-d277/S18.jpg",
+     "seed": 108,
+     "ctx_goal": "Ines says the line that frees him. Marlowe's hands turn the wheel and, outside, the destination sign rolls from ROUTE 9 to HOME as the bus swings off the avenue toward the bridge.",
+     "ctx_cons": [
+      "Sign flips from ROUTE 9 to HOME and stays HOME",
+      "Marlowe's hands have four fingers and a thumb"
+     ],
+     "ctx_beats": [
+      "Ines, smiling softly in her yellow coat and green scarf, speaks her freeing line.",
+      "Marlowe the robot driver's gloved hands turn the steering wheel to the right.",
+      "The camera tilts up quickly to the bus's exterior destination sign, which rolls from ROUTE 9 to HOME.",
+      "The bus swings off the rainy avenue toward the bridge, with the sign still reading HOME."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 17.6,
+       "caption": {
+        "video_style": "Cinematic sci-fi short, one continuous shot, rain-streaked windows, moody neon palette.",
+        "lighting": "Warm interior glow on the passenger, cool blue and pink neon from rain-covered windows, robot's amber eye-lamps as local light sources.",
+        "perspective_view": "Medium shot from the rear cabin, framing the passenger on the left and the robot driver on the right through the rain-streaked windshield.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Ines",
+          "subject_attribute": "Elderly woman, short curly white hair, round gold-rimmed glasses, mustard-yellow wool coat, thick green knit scarf, warm brown skin."
+         },
+         {
+          "subject_id": "<|Subject2|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "Humanoid robot driver, dark navy uniform with a badge reading 9 on the sleeve, peaked cap, dark visor face with two round amber eye-lamps, black gloved hands each with four fingers and a thumb."
+         }
+        ],
+        "init_frame_visual_description": "Inside a dimly lit bus cabin, Ines sits in the left passenger seat, her mustard-yellow wool coat and thick green knit scarf catching warm interior light. She faces slightly toward the camera with a gentle smile. To the right, Marlowe the robot driver sits behind a large wooden steering wheel, both black-gloved hands resting on the rim, his amber eye-lamps glowing steadily. Rain streaks run down the windows, through which blurred pink and blue neon signs are visible. A destination sign above the windshield reads ROUTE 9. The camera holds a medium shot from the rear cabin, capturing both figures and the rain-covered glass.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 1.5",
+          "event_description": "Ines gives a small warm nod, her curly white hair shifting slightly as her lips part to speak. Marlowe's amber eye-lamps flicker once in acknowledgment.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 1.5",
+            "camera_motion": [
+             "static"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 1",
+            "action": "<|Subject1|> gives a small warm nod while speaking her line."
+           },
+           {
+            "time_range_sec": "1 to 1.5",
+            "action": "<|Subject2|>'s amber eye-lamps flicker once."
+           }
+          ]
+         },
+         {
+          "event_index": 1,
+          "time_range_sec": "1.5 to 4",
+          "event_description": "Marlowe grips the wooden steering wheel firmly with both four-fingered gloved hands and turns it in a smooth deliberate arc to the right. The bus begins to lean slightly as it leaves the avenue. Outside the rain-covered windows, the neon signs swing sideways as the vehicle changes direction.",
+          "camera_motion": [
+           {
+            "time_range_sec": "1.5 to 4",
+            "camera_motion": [
+             "static"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "1.5 to 2.5",
+            "action": "<|Subject2|> grips the wooden steering wheel with both gloved hands, each hand showing four fingers and a thumb."
+           },
+           {
+            "time_range_sec": "2.5 to 4",
+            "action": "<|Subject2|> turns the steering wheel in a smooth deliberate arc to the right, the bus leaning slightly as neon lights outside swing sideways."
+           }
+          ]
+         },
+         {
+          "event_index": 2,
+          "time_range_sec": "4 to 5",
+          "event_description": "The camera tilts up quickly to the destination sign above the windshield, which flips from ROUTE 9 to a clear HOME and holds steady on HOME.",
+          "camera_motion": [
+           {
+            "time_range_sec": "4 to 5",
+            "camera_motion": [
+             "tilt_up"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "4 to 5",
+            "action": "<|Subject2|> destination sign flips from ROUTE 9 to HOME and holds on HOME."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Sharp cinematic detail, stable faces and limbs during motion, natural rain and neon reflections.",
+         "text_logos_overlays": "Destination sign text: ROUTE 9 flipping to HOME.",
+         "artifacts": null
+        }
+       },
+       "video": "/runs/164107-d277/c8/v1/output.mp4",
+       "last_frame": "/runs/164107-d277/c8/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "Ines, smiling softly in her yellow coat and green scarf, speaks her freeing line.",
+          "pass": false,
+          "note": "Ines smiles softly in her yellow coat and green scarf from 0-3.9s, but her mouth never visibly moves in speech, so no spoken line is shown."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe the robot driver's gloved hands turn the steering wheel to the right.",
+          "pass": true,
+          "note": "From 1.7s to 3.9s Marlowe's gloved hands turn the wheel; at 1.7-2.8s the wheel is rotating. The direction is hard to confirm as rightward, but the turning is visible."
+         },
+         {
+          "kind": "beat",
+          "item": "The camera tilts up quickly to the bus's exterior destination sign, which rolls from ROUTE 9 to HOME.",
+          "pass": false,
+          "note": "At 4.4-5.0s the camera tilts up to an interior ceiling sign reading HOME, not an exterior destination sign. No ROUTE 9 to HOME roll is shown."
+         },
+         {
+          "kind": "beat",
+          "item": "The bus swings off the rainy avenue toward the bridge, with the sign still reading HOME.",
+          "pass": false,
+          "note": "The bus swinging off the avenue toward a bridge is not clearly shown. Only the neon-lit background shifts, and the final frames are interior."
+         },
+         {
+          "kind": "rule",
+          "item": "Sign flips from ROUTE 9 to HOME and stays HOME",
+          "pass": false,
+          "note": "ROUTE 9 is never visible. HOME appears at 4.4-5.0s with no flip."
+         },
+         {
+          "kind": "rule",
+          "item": "Marlowe's hands have four fingers and a thumb",
+          "pass": null,
+          "note": "The gloved hands are too small and dark to count fingers reliably."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "interior_home_sign_no_roll",
+        "plausible": true,
+        "progress": 0.4,
+        "goal_reached": false,
+        "confidence": 0.7,
+        "key_moment_sec": 4.4,
+        "summary": "Ines smiles silently while Marlowe turns the wheel, then the camera tilts up to an interior ceiling sign reading HOME, with no ROUTE 9 to HOME roll and no exterior bridge swing.",
+        "issues": "The sign is shown inside the bus rather than on the exterior. The camera also pans and drifts rather than tilting up quickly.",
+        "violation": true,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c9",
+     "step": 2,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Sign flip gets longest screen time",
+     "prompt": "Ines, smiling in her yellow coat, speaks a short line; Marlowe the robot driver's gloved hands, four fingers and a thumb each, turn the steering wheel softly to the right. Then the camera tilts up quickly from the street to the bus's roll sign, which scrolls slowly from ROUTE 9 to HOME in glowing letters while rain streaks past and neon reflections blur as the bus swings toward the bridge. The sign ends on HOME and stays there.",
+     "expected": "A brief Ines and wheel moment, then a longer view of the sign rolling cleanly from ROUTE 9 to HOME as the bus turns.",
+     "start": "/runs/164107-d277/S18.jpg",
+     "seed": 109,
+     "ctx_goal": "Ines says the line that frees him. Marlowe's hands turn the wheel and, outside, the destination sign rolls from ROUTE 9 to HOME as the bus swings off the avenue toward the bridge.",
+     "ctx_cons": [
+      "Sign flips from ROUTE 9 to HOME and stays HOME",
+      "Marlowe's hands have four fingers and a thumb"
+     ],
+     "ctx_beats": [
+      "Ines, smiling softly in her yellow coat and green scarf, speaks her freeing line.",
+      "Marlowe the robot driver's gloved hands turn the steering wheel to the right.",
+      "The camera tilts up quickly to the bus's exterior destination sign, which rolls from ROUTE 9 to HOME.",
+      "The bus swings off the rainy avenue toward the bridge, with the sign still reading HOME."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 17.4,
+       "caption": {
+        "video_style": "Cinematic live-action short with a single continuous shot, moody rain-soaked night palette and soft neon bloom.",
+        "lighting": "Warm interior lamp light on the passenger, cool cyan and magenta neon from rain-streaked windows, amber robot eye-lamps, and blurred neon reflections on wet glass.",
+        "perspective_view": "Medium shot inside the bus cabin, passenger seat in the left foreground and the robot driver in the right background, then the camera tilts up through the windshield to the roof-mounted roll sign.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Ines",
+          "subject_attribute": "Elderly woman with short curly white hair, round gold wire glasses, mustard-yellow wool coat, and a thick olive-green knit scarf."
+         },
+         {
+          "subject_id": "<|Subject2|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "Robot bus driver in a dark navy uniform with a peaked cap and a shield badge reading 9, glowing amber eye-lamps, and black gloves with four fingers and a thumb on each hand."
+         }
+        ],
+        "init_frame_visual_description": "Inside a dimly lit bus cabin at night, an elderly woman with short curly white hair, round gold wire glasses, a mustard-yellow wool coat, and a thick olive-green knit scarf sits in the passenger seat, smiling toward the camera. Behind her and to the right, a robot driver in a dark navy uniform, peaked cap, and a shield badge reading 9 grips a large black steering wheel with black-gloved hands, each hand showing four fingers and a thumb. Its head has two glowing amber eye-lamps. Rain streaks the side and windshield windows, through which blurred cyan and magenta neon signs glow. Warm interior light falls on the woman's face and coat, while cool neon light rims the robot's shoulders and cap.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 2.5",
+          "event_description": "Ines, smiling, speaks a short line while Marlowe's gloved hands turn the steering wheel softly to the right.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 2.5",
+            "camera_motion": [
+             "static"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 1.2",
+            "action": "<|Subject1|> smiles and speaks a short line, her lips moving and her head tilting slightly."
+           },
+           {
+            "time_range_sec": "0.5 to 2.5",
+            "action": "<|Subject2|> turns the steering wheel smoothly to the right with both gloved hands, fingers and thumbs gripping the rim as the wheel rotates."
+           }
+          ]
+         },
+         {
+          "event_index": 1,
+          "time_range_sec": "2.5 to 5",
+          "event_description": "The camera tilts up quickly from the street-level view through the windshield to the bus's roof roll sign, which scrolls slowly from ROUTE 9 to HOME in glowing letters while rain streaks past and neon reflections blur as the bus swings toward the bridge. The sign settles on HOME and stays there.",
+          "camera_motion": [
+           {
+            "time_range_sec": "2.5 to 3.2",
+            "camera_motion": [
+             "tilt_up"
+            ]
+           },
+           {
+            "time_range_sec": "3.2 to 5",
+            "camera_motion": [
+             "static"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "2.5 to 3.2",
+            "action": "The camera tilts up quickly from the street view through the rain-streaked windshield to the roof-mounted roll sign."
+           },
+           {
+            "time_range_sec": "3.2 to 4.5",
+            "action": "The roll sign scrolls slowly from ROUTE 9 to HOME in glowing letters as rain streaks past the sign and blurred neon reflections shift behind it."
+           },
+           {
+            "time_range_sec": "4.5 to 5",
+            "action": "The sign settles on HOME and holds steady as the bus swings toward the bridge."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Sharp, cinematic, rain-soaked night atmosphere with soft neon bloom and natural motion blur.",
+         "text_logos_overlays": "Roll sign text: ROUTE 9 scrolling to HOME in glowing letters; badge reading 9 on the robot's uniform.",
+         "artifacts": null
+        }
+       },
+       "video": "/runs/164107-d277/c9/v1/output.mp4",
+       "last_frame": "/runs/164107-d277/c9/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "Ines, smiling softly in her yellow coat and green scarf, speaks her freeing line.",
+          "pass": false,
+          "note": "Ines smiles softly in 0-2.8s, but her mouth never clearly moves as if speaking. No line is evident."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe the robot driver's gloved hands turn the steering wheel to the right.",
+          "pass": false,
+          "note": "Marlowe's hands are on the wheel and the wheel shifts slightly from 0-2.2s, but no clear rightward turn is shown."
+         },
+         {
+          "kind": "beat",
+          "item": "The camera tilts up quickly to the bus's exterior destination sign, which rolls from ROUTE 9 to HOME.",
+          "pass": false,
+          "note": "The camera tilts up at 2.8-3.3s, but to an interior ceiling sign, not an exterior sign. No roll from ROUTE 9 to HOME is shown."
+         },
+         {
+          "kind": "beat",
+          "item": "The bus swings off the rainy avenue toward the bridge, with the sign still reading HOME.",
+          "pass": false,
+          "note": "Nothing shows the bus swinging off the avenue toward a bridge. Only the interior and rainy windows are visible."
+         },
+         {
+          "kind": "rule",
+          "item": "Sign flips from ROUTE 9 to HOME and stays HOME",
+          "pass": false,
+          "note": "HOME is visible from 3.3s onward and stays, but the flip from ROUTE 9 is never shown. The sign is also interior."
+         },
+         {
+          "kind": "rule",
+          "item": "Marlowe's hands have four fingers and a thumb",
+          "pass": false,
+          "note": "Marlowe's hands are small and dark. Their fingers can't be counted reliably, and they look mechanical, so four fingers plus a thumb isn't verifiable."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "missing_beats_interior_sign",
+        "plausible": true,
+        "progress": 0.3,
+        "goal_reached": false,
+        "confidence": 0.7,
+        "key_moment_sec": 3.3,
+        "summary": "Ines smiles in the cab while Marlowe drives, then the camera tilts up to an interior sign that already reads HOME, with no sign roll, no clear wheel turn, and no bus swing shown.",
+        "issues": "The sign is on the interior ceiling, not the exterior, and it appears already set to HOME. Marlowe's hands are ambiguous.",
+        "violation": true,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c10",
+     "step": 2,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Ines speaks, wheel turn, window lights",
+     "prompt": "Ines, the grey-haired woman in the yellow coat and green scarf, looks at the lens, her lips visibly form a short warm sentence, and she smiles. As she finishes, the robot driver Marlowe in the dark blue uniform and cap turns the big steering wheel firmly to the right with both gloved metal hands, each with four fingers and a thumb. Through the rain-streaked windows the neon signs slide sideways as the bus swings off the avenue. In the upper-right window the pink neon sign flickers and settles to read HOME, then holds. The camera stays still at eye level on Ines.",
+     "expected": "Ines's lips visibly move, the wheel clearly turns right under Marlowe's hands, neon streaks sweep across the windows as the bus turns, and a sign in the window ends on HOME.",
+     "start": "/runs/164107-d277/S18.jpg",
+     "seed": 110,
+     "ctx_goal": "Ines says the line that frees him. Marlowe's hands turn the wheel and, outside, the destination sign rolls from ROUTE 9 to HOME as the bus swings off the avenue toward the bridge.",
+     "ctx_cons": [
+      "Sign flips from ROUTE 9 to HOME and stays HOME",
+      "Marlowe's hands have four fingers and a thumb"
+     ],
+     "ctx_beats": [
+      "Ines, smiling softly in her yellow coat and green scarf, speaks her freeing line.",
+      "Marlowe the robot driver's gloved hands turn the steering wheel to the right.",
+      "The camera tilts up quickly to the bus's exterior destination sign, which rolls from ROUTE 9 to HOME.",
+      "The bus swings off the rainy avenue toward the bridge, with the sign still reading HOME."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 17.2,
+       "caption": {
+        "video_style": "Cinematic sci-fi short, one continuous shot, no cuts.",
+        "lighting": "Dim cabin lit by warm interior glow and cool neon through rain-streaked windows; pink and cyan reflections on glass and metal.",
+        "perspective_view": "Eye-level medium shot framing Ines from the chest up on the left, with the robot driver visible through the right-side window.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Ines",
+          "subject_attribute": "Elderly woman, short curly grey hair, round gold-rimmed glasses, mustard-yellow wool coat, thick green knit scarf."
+         },
+         {
+          "subject_id": "<|Subject2|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "Humanoid robot driver, dark navy uniform with cap and shoulder badge, glowing amber oval eyes, dark metal gloved hands with four fingers and a thumb."
+         }
+        ],
+        "init_frame_visual_description": "Inside a dimly lit bus cabin, Ines sits in the left foreground facing the camera, her warm-lit face framed by short curly grey hair and round gold-rimmed glasses. She wears a mustard-yellow wool coat with a thick green knit scarf. Behind her and to the right, through a rain-streaked window, the robot driver Marlowe is visible in his dark navy uniform and cap, amber eyes glowing, both metal gloved hands resting on a large steering wheel. Outside, blurred pink and cyan neon signs streak down the wet glass. The cabin interior is dark leather and metal, lit by a warm ambient glow.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 2.5",
+          "event_description": "Ines looks directly into the lens, her lips visibly forming a short warm sentence, then breaks into a gentle smile. Marlowe remains steady behind her, hands on the wheel.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 2.5",
+            "camera_motion": [
+             "static"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 1.5",
+            "action": "<|Subject1|> faces the camera and her lips form a short warm sentence, then she smiles."
+           },
+           {
+            "time_range_sec": "0 to 2.5",
+            "action": "<|Subject2|> sits steady with both gloved hands on the steering wheel."
+           }
+          ]
+         },
+         {
+          "event_index": 1,
+          "time_range_sec": "2.5 to 5",
+          "event_description": "Marlowe turns the large steering wheel firmly to the right with both metal hands. The bus swings off the avenue; neon signs slide sideways through the rain-streaked windows. In the upper-right window a pink neon sign flickers and settles to read HOME, then holds steady.",
+          "camera_motion": [
+           {
+            "time_range_sec": "2.5 to 5",
+            "camera_motion": [
+             "static"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "2.5 to 4",
+            "action": "<|Subject2|> turns the steering wheel firmly to the right with both gloved metal hands."
+           },
+           {
+            "time_range_sec": "3.5 to 5",
+            "action": "<|Subject2|> holds the wheel turned right as the bus swings off the avenue and neon signs slide sideways through the windows."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Sharp cinematic detail, stable faces and forms, natural motion blur on passing scenery.",
+         "text_logos_overlays": "Pink neon sign reading HOME visible in the upper-right window.",
+         "artifacts": null
+        }
+       },
+       "video": "/runs/164107-d277/c10/v1/output.mp4",
+       "last_frame": "/runs/164107-d277/c10/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "Ines, smiling softly in her yellow coat and green scarf, speaks her freeing line.",
+          "pass": false,
+          "note": "Ines smiles in her yellow coat and green scarf throughout, but her mouth does not visibly move in speech. It only changes from a closed smile to a broad smile (0.0\u20130.6s), so no line is spoken."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe the robot driver's gloved hands turn the steering wheel to the right.",
+          "pass": true,
+          "note": "Marlowe's gloved hands turn the wheel. The wheel and arms rotate across 2.2\u20135.0s, and the hands end up at the right side of the wheel by 5.0s. The turn direction is only loosely readable."
+         },
+         {
+          "kind": "beat",
+          "item": "The camera tilts up quickly to the bus's exterior destination sign, which rolls from ROUTE 9 to HOME.",
+          "pass": false,
+          "note": "The camera never tilts up. It stays on the interior two-shot in every frame, and no exterior destination sign is shown."
+         },
+         {
+          "kind": "beat",
+          "item": "The bus swings off the rainy avenue toward the bridge, with the sign still reading HOME.",
+          "pass": false,
+          "note": "The scenery outside the window shifts, but no bus exterior or bridge is shown. A neon 'HOME' sign appears in the window at 3.9\u20135.0s, but it is a storefront sign, not the bus's destination sign."
+         },
+         {
+          "kind": "rule",
+          "item": "Sign flips from ROUTE 9 to HOME and stays HOME",
+          "pass": false,
+          "note": "No ROUTE 9 sign is ever seen flipping to HOME. The neon 'HOME' in the window is a background sign. The '9' is only the badge on Marlowe's uniform."
+         },
+         {
+          "kind": "rule",
+          "item": "Marlowe's hands have four fingers and a thumb",
+          "pass": false,
+          "note": "The hands are dark gloves or robotic claws too small and dark to count digits reliably, so four fingers and a thumb cannot be confirmed."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "missing_key_beats",
+        "plausible": true,
+        "progress": 0.25,
+        "goal_reached": false,
+        "confidence": 0.8,
+        "key_moment_sec": 4.4,
+        "summary": "Ines smiles in the back seat and the robot driver turns the wheel while neon signs pass outside the window, but there is no clear spoken line, no camera tilt to the bus's exterior sign, and no ROUTE 9 to HOME roll.",
+        "issues": "The shot is not a clean interior view: the neon HOME sign sits in the window as background. The hands are too dark to count fingers.",
+        "violation": true,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c11",
+     "step": 2,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Big hand turn, then sign outside",
+     "prompt": "Ines says a short soft line and smiles, and Marlowe the robot driver slowly turns the steering wheel hard to the right, his dark gloved hands sliding over the rim, four fingers and a thumb on each. The camera starts at eye level on Ines, then tilts up quickly past the rain-streaked window to the street outside, where the bus's illuminated roll-sign above the windshield rolls from ROUTE 9 to HOME and stays on HOME while the bus curves away from the avenue toward the lit bridge. The camera ends on the sign.",
+     "expected": "Ines speaks, the wheel turns right, and the camera swings up and out to an exterior roll-sign that changes from ROUTE 9 to HOME as the bus curves toward the bridge.",
+     "start": "/runs/164107-d277/S18.jpg",
+     "seed": 111,
+     "ctx_goal": "Ines says the line that frees him. Marlowe's hands turn the wheel and, outside, the destination sign rolls from ROUTE 9 to HOME as the bus swings off the avenue toward the bridge.",
+     "ctx_cons": [
+      "Sign flips from ROUTE 9 to HOME and stays HOME",
+      "Marlowe's hands have four fingers and a thumb"
+     ],
+     "ctx_beats": [
+      "Ines, smiling softly in her yellow coat and green scarf, speaks her freeing line.",
+      "Marlowe the robot driver's gloved hands turn the steering wheel to the right.",
+      "The camera tilts up quickly to the bus's exterior destination sign, which rolls from ROUTE 9 to HOME.",
+      "The bus swings off the rainy avenue toward the bridge, with the sign still reading HOME."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 17.1,
+       "caption": {
+        "video_style": "Cinematic live-action, one continuous shot, no cuts, rain-soaked night atmosphere with shallow depth of field and soft neon bokeh.",
+        "lighting": "Warm amber interior lamp on the passenger, cool blue and magenta neon from rain-streaked windows, glowing orange roll-sign lettering against dark night.",
+        "perspective_view": "Eye-level medium shot of the passenger seat, then tilting up past the windshield to the illuminated roll-sign above it.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Ines",
+          "subject_attribute": "Elderly woman, short white curly hair, round gold wire glasses, mustard wool coat, thick green knit scarf, warm brown skin, seated in a dark leather seat."
+         },
+         {
+          "subject_id": "<|Subject2|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "Robot driver, dark metal head with two round glowing orange eyes, dark peaked cap, navy uniform jacket with a gold shield badge, dark gloved hands."
+         }
+        ],
+        "init_frame_visual_description": "Inside a dimly lit bus cabin at night, an elderly woman with short white curly hair, round gold wire glasses, a mustard wool coat and a thick green knit scarf sits in a dark leather passenger seat, facing the camera with a gentle closed-lip smile. Behind her and to the right, a robot driver with a dark metal head, two glowing orange round eyes and a dark peaked cap grips a large steering wheel with dark gloved hands, each hand showing four fingers and a thumb. Rain-streaked windows reveal blurred blue and magenta neon signs outside. Warm amber light illuminates the woman's face and coat, while cool neon tones fill the cabin background.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 1.5",
+          "event_description": "Ines speaks a short soft line, her lips parting slightly before settling into a warm smile. Marlowe begins turning the steering wheel hard to the right, his dark gloved hands sliding smoothly over the rim, four fingers and a thumb on each side, the wheel rotating steadily.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 1.5",
+            "camera_motion": [
+             "static"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 1.5",
+            "action": "<|Subject1|> speaks a short soft line and smiles warmly. <|Subject2|> begins rotating the steering wheel hard to the right, gloved hands sliding over the rim."
+           }
+          ]
+         },
+         {
+          "event_index": 1,
+          "time_range_sec": "1.5 to 5",
+          "event_description": "The camera tilts up quickly past the rain-streaked windshield to the illuminated roll-sign above it. The sign rolls from ROUTE 9 to HOME, lettering cycling smoothly, then settles and stays on HOME. Through the windshield the bus curves away from the neon-lit avenue toward a lit bridge visible in the distance.",
+          "camera_motion": [
+           {
+            "time_range_sec": "1.5 to 2.5",
+            "camera_motion": [
+             "tilt_up"
+            ]
+           },
+           {
+            "time_range_sec": "2.5 to 5",
+            "camera_motion": [
+             "static"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "1.5 to 2.5",
+            "action": "Camera tilts up past the rain-streaked windshield toward the illuminated roll-sign above it."
+           },
+           {
+            "time_range_sec": "2.5 to 5",
+            "action": "The roll-sign cycles from ROUTE 9 to HOME and holds on HOME while the bus curves toward the lit bridge."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Sharp cinematic detail, stable faces and hands during motion, natural rain and neon reflections.",
+         "text_logos_overlays": "Roll-sign text: ROUTE 9 changing to HOME",
+         "artifacts": null
+        }
+       },
+       "video": "/runs/164107-d277/c11/v1/output.mp4",
+       "last_frame": "/runs/164107-d277/c11/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "Ines, smiling softly in her yellow coat and green scarf, speaks her freeing line.",
+          "pass": true,
+          "note": "Ines smiles softly in her yellow coat and green scarf, and her mouth moves as if speaking at 0.6-1.1s and again at 2.8-3.3s. No audio, but the speech is plausible."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe the robot driver's gloved hands turn the steering wheel to the right.",
+          "pass": true,
+          "note": "Marlowe's gloved hands are on the wheel, and the wheel visibly turns between 0.0s and 2.2s. The direction is ambiguous but looks rightward."
+         },
+         {
+          "kind": "beat",
+          "item": "The camera tilts up quickly to the bus's exterior destination sign, which rolls from ROUTE 9 to HOME.",
+          "pass": false,
+          "note": "The camera tilts up to a sign inside the cabin that reads 'ROUTE' at 2.2s. It is not an exterior sign, and it never shows 'ROUTE 9'."
+         },
+         {
+          "kind": "beat",
+          "item": "The bus swings off the rainy avenue toward the bridge, with the sign still reading HOME.",
+          "pass": false,
+          "note": "The background has lights and buildings drifting, but no clear swing off the avenue toward a bridge is visible."
+         },
+         {
+          "kind": "rule",
+          "item": "Sign flips from ROUTE 9 to HOME and stays HOME",
+          "pass": false,
+          "note": "The sign goes from 'ROUTE' (2.2s) to 'HOME' (2.8s onward) and stays HOME, but 'ROUTE 9' is never shown and the sign is interior. The transition is only partly shown."
+         },
+         {
+          "kind": "rule",
+          "item": "Marlowe's hands have four fingers and a thumb",
+          "pass": null,
+          "note": "The hands are too small, dark and obscured by gloves to count the fingers."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "partial_sign_change_interior",
+        "plausible": true,
+        "progress": 0.5,
+        "goal_reached": false,
+        "confidence": 0.6,
+        "key_moment_sec": 2.8,
+        "summary": "Ines smiles and speaks while Marlowe turns the wheel. The camera tilts up to an interior sign that changes from ROUTE to HOME and stays there, but the bridge turn is never clearly shown.",
+        "issues": "The sign is inside the cabin rather than on the exterior, and it reads 'ROUTE' rather than 'ROUTE 9'. Marlowe's face and uniform shift slightly between frames.",
+        "violation": true,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c12",
+     "step": 2,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Held on Ines, lights swing past",
+     "prompt": "The camera stays still on Ines in her yellow coat, with Marlowe the robot driver soft in the background on the right. Ines nods once, speaks a short line with clearly moving lips, and smiles. Marlowe's gloved hands, four fingers and a thumb each, rotate the steering wheel to the right. The window lights behind them swing from left to right, and the neon glow on Ines's face shifts as the bus leaves the avenue. In the right window, a glowing destination sign reflected in the wet glass rolls from ROUTE 9 to HOME, then holds still.",
+     "expected": "A steady shot of Ines speaking, with the wheel turning right in the soft background, neon light sweeping across her face, and a sign in the window glass rolling to HOME and holding.",
+     "start": "/runs/164107-d277/S18.jpg",
+     "seed": 112,
+     "ctx_goal": "Ines says the line that frees him. Marlowe's hands turn the wheel and, outside, the destination sign rolls from ROUTE 9 to HOME as the bus swings off the avenue toward the bridge.",
+     "ctx_cons": [
+      "Sign flips from ROUTE 9 to HOME and stays HOME",
+      "Marlowe's hands have four fingers and a thumb"
+     ],
+     "ctx_beats": [
+      "Ines, smiling softly in her yellow coat and green scarf, speaks her freeing line.",
+      "Marlowe the robot driver's gloved hands turn the steering wheel to the right.",
+      "The camera tilts up quickly to the bus's exterior destination sign, which rolls from ROUTE 9 to HOME.",
+      "The bus swings off the rainy avenue toward the bridge, with the sign still reading HOME."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 17.5,
+       "caption": {
+        "video_style": "Cinematic live-action, one continuous static shot inside a dimly lit bus cabin, rain-streaked windows, shallow depth of field with the passenger seat in sharp focus and the driver area softly defocused.",
+        "lighting": "Night interior lit by magenta and cyan neon bleeding through rain-covered windows, warm amber dashboard glow from below, soft moving colored reflections across skin and coat.",
+        "perspective_view": "Medium close-up from the front passenger area, Ines filling the left and center of frame, Marlowe and the windshield softly out of focus on the right, rain-streaked windows framing both.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Ines",
+          "subject_attribute": "Elderly woman with short white curly hair, round gold wire-rimmed glasses, mustard-yellow wool coat with visible water droplets, thick olive-green knit scarf wrapped high around her neck, warm brown skin, seated in a dark leather bus seat."
+         },
+         {
+          "subject_id": "<|Subject2|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "Humanoid robot bus driver in a dark navy uniform jacket with a gold shield badge on the sleeve, peaked cap, smooth dark metal faceplate with two round glowing amber eyes, dark gloved hands with four fingers and a thumb each, seated behind a large steering wheel."
+         }
+        ],
+        "init_frame_visual_description": "Inside a dimly lit bus cabin at night, an elderly woman with short white curly hair, round gold wire-rimmed glasses, a mustard-yellow wool coat beaded with rain droplets and a thick olive-green knit scarf sits in a dark leather passenger seat on the left side of frame, facing the camera with a calm, faintly smiling expression. Behind her and to the right, softly out of focus, a humanoid robot driver in a dark navy uniform jacket with a gold shield badge, peaked cap and a smooth dark faceplate with two round glowing amber eyes sits behind a large steering wheel, both dark gloved hands resting on the wheel rim. Rain-streaked windows on both sides reveal blurred magenta, cyan and pink neon signs and red tail lights of a city avenue at night. Warm amber dashboard glow rises from below, cool neon light falls across the woman's face and coat, and the cabin interior is dark leather and metal.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "Ines nods once, her lips move clearly as she speaks a short line, then her smile widens. Behind her, Marlowe's gloved hands rotate the steering wheel steadily to the right. The blurred neon lights outside the windows sweep from left to right as the bus turns off the avenue, and the colored glow on Ines's face shifts accordingly. In the right-side window, a glowing destination sign reflected in the wet glass rolls from ROUTE 9 to HOME and then holds still.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "static"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 1.5",
+            "action": "<|Subject1|> nods her head once downward and back up, then her lips move in a short speaking motion while her smile widens."
+           },
+           {
+            "time_range_sec": "0.5 to 3.5",
+            "action": "<|Subject2|> rotates the steering wheel clockwise to the right with both gloved hands, fingers and thumbs gripping the rim as the wheel turns."
+           },
+           {
+            "time_range_sec": "1 to 4",
+            "action": "<|Subject1|> remains seated as the neon light reflections on her face and coat shift from magenta to cyan as the bus turns away from the avenue."
+           },
+           {
+            "time_range_sec": "2.5 to 5",
+            "action": "The glowing destination sign reflected in the right-side wet window rolls from ROUTE 9 to HOME, then holds steady."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Sharp cinematic detail on the foreground subject, soft natural defocus on the background, stable faces and hands throughout motion, fine rain droplets on glass and coat fabric.",
+         "text_logos_overlays": "ROUTE 9 and HOME on the reflected destination sign in the right window",
+         "artifacts": null
+        }
+       },
+       "video": "/runs/164107-d277/c12/v1/output.mp4",
+       "last_frame": "/runs/164107-d277/c12/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "Ines, smiling softly in her yellow coat and green scarf, speaks her freeing line.",
+          "pass": false,
+          "note": "Ines smiles softly in her yellow coat and green scarf throughout, but her mouth never visibly moves as if speaking, so no freeing line can be seen."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe the robot driver's gloved hands turn the steering wheel to the right.",
+          "pass": true,
+          "note": "Marlowe's gloved hands move on the wheel, which rotates from about 1.7s to 4.4s. The direction is ambiguous but looks like a turn to the right."
+         },
+         {
+          "kind": "beat",
+          "item": "The camera tilts up quickly to the bus's exterior destination sign, which rolls from ROUTE 9 to HOME.",
+          "pass": false,
+          "note": "The camera never tilts up. It stays on the interior shot in every frame, and no exterior destination sign is shown."
+         },
+         {
+          "kind": "beat",
+          "item": "The bus swings off the rainy avenue toward the bridge, with the sign still reading HOME.",
+          "pass": false,
+          "note": "Only blurred neon passes outside the window. There is no clear swing off the avenue and no bridge."
+         },
+         {
+          "kind": "rule",
+          "item": "Sign flips from ROUTE 9 to HOME and stays HOME",
+          "pass": false,
+          "note": "A sign reading 'ROUTE 9' or 'ROUTE 9 Y' appears in the window at 3.3\u20133.9s and then becomes illegible. It never reads HOME."
+         },
+         {
+          "kind": "rule",
+          "item": "Marlowe's hands have four fingers and a thumb",
+          "pass": null,
+          "note": "The hands are black-gloved and too small and blurred to count fingers."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "missing_sign_change_and_camera_tilt",
+        "plausible": true,
+        "progress": 0.2,
+        "goal_reached": false,
+        "confidence": 0.8,
+        "key_moment_sec": 3.3,
+        "summary": "Ines sits smiling in the cab while Marlowe turns the wheel and neon passes outside, but there is no visible speech, no camera tilt, and the sign never changes to HOME.",
+        "issues": "The sign text in the window is garbled and changes inconsistently ('ROUTE 9 Y', 'ROUTE S Y'). Marlowe's face and eyes shift slightly between frames.",
+        "violation": true,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c19",
+     "step": 2,
+     "kind": "failure",
+     "intent": "failure",
+     "mode": "wheel_turns_wrong_way",
+     "title": "Wheel Turns Wrong Direction",
+     "prompt": "The elderly woman in the yellow coat and green scarf smiles and says a short line. The robot driver Marlowe, in the navy uniform and cap, grips the large steering wheel and turns it hard to the left instead of the right. The rainy neon street outside the window slides sharply the wrong way. The camera stays still.",
+     "expected": "Marlowe turns the wheel left, the opposite of the intended right turn toward the bridge, and the view outside swings the wrong way.",
+     "start": "/runs/164107-d277/S18.jpg",
+     "seed": 119,
+     "ctx_goal": "Ines says the line that frees him. Marlowe's hands turn the wheel and, outside, the destination sign rolls from ROUTE 9 to HOME as the bus swings off the avenue toward the bridge.",
+     "ctx_cons": [
+      "Sign flips from ROUTE 9 to HOME and stays HOME",
+      "Marlowe's hands have four fingers and a thumb"
+     ],
+     "ctx_beats": [
+      "Ines, smiling softly in her yellow coat and green scarf, speaks her freeing line.",
+      "Marlowe the robot driver's gloved hands turn the steering wheel to the right.",
+      "The camera tilts up quickly to the bus's exterior destination sign, which rolls from ROUTE 9 to HOME.",
+      "The bus swings off the rainy avenue toward the bridge, with the sign still reading HOME."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 17.2,
+       "caption": {
+        "video_style": "Cinematic live-action, one uninterrupted continuous shot inside a vehicle cabin at night.",
+        "lighting": "Warm interior light illuminates the passengers; outside, rain-streaked windows blur neon signs in cyan, magenta and red, casting colored reflections across the glass and cabin surfaces.",
+        "perspective_view": "Medium shot from the rear passenger area, framing the elderly woman in the left foreground and the robot driver in the right background, both visible through the full duration.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Elderly Woman",
+          "subject_attribute": "Elderly Black woman with short curly white hair, round gold wire-frame glasses, mustard-yellow wool coat, thick olive-green knit scarf, warm brown skin, gentle expression"
+         },
+         {
+          "subject_id": "<|Subject2|>",
+          "display_name": "Robot Driver Marlowe",
+          "subject_attribute": "Humanoid robot in dark navy uniform jacket with a gold shield badge on the left sleeve, dark peaked cap, smooth dark faceplate with two round glowing amber eyes, dark metallic articulated hands"
+         }
+        ],
+        "init_frame_visual_description": "Interior of a vehicle cabin at night. In the left foreground an elderly woman with short curly white hair, round gold wire-frame glasses, a mustard-yellow wool coat and a thick olive-green knit scarf sits facing the camera with a warm smile, her hands resting in her lap. Behind her to the right, a humanoid robot driver in a dark navy uniform jacket with a gold shield badge on the sleeve and a dark peaked cap grips a large dark steering wheel with both metallic hands. His faceplate is smooth and dark with two round glowing amber eyes. Rain-streaked windows frame the background, through which blurred neon signs in cyan, magenta and red glow against a dark rainy cityscape. Warm interior light illuminates both subjects.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "The elderly woman smiles and speaks a short line, her lips moving and her expression animated. The robot driver grips the large steering wheel with both hands, then turns it sharply to the left. The rainy neon-lit cityscape outside the windows slides rapidly to the right, confirming the hard left turn. The camera remains fixed throughout.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "static"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 1.5",
+            "action": "<|Subject1|> smiles warmly and speaks a short line, her lips moving and her expression animated"
+           },
+           {
+            "time_range_sec": "1.5 to 5",
+            "action": "<|Subject2|> turns the large steering wheel sharply to the left with both hands; the rainy neon cityscape visible through the windows slides rapidly to the right, indicating a hard left turn"
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "sharp cinematic detail, stable faces and forms during motion, natural motion blur on the sliding background",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/164107-d277/c19/v1/output.mp4",
+       "last_frame": "/runs/164107-d277/c19/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "scripted failure",
+          "item": "Marlowe turns the wheel left, the opposite of the intended right turn toward the bridge, and the view outside swings the wrong way.",
+          "pass": false,
+          "note": "The wheel rotates between about 2.8s and 3.9s, but the turn direction cannot be read as left. Signs outside slide sideways, but this does not clearly show a wrong-way swing. No bridge or avenue geometry is visible, so no left versus intended right turn can be established."
+         }
+        ],
+        "outcome": "unclear",
+        "observed_mode": "wheel_turn_ambiguous",
+        "plausible": true,
+        "progress": 0.25,
+        "goal_reached": false,
+        "confidence": 0.5,
+        "key_moment_sec": 3.3,
+        "summary": "Ines speaks early on (about 1.1\u20131.7s) and then goes quiet. Marlowe's hands turn the wheel while neon signs scroll past the window. No destination sign change to HOME and no clear bridge turn is visible, and no clearly wrong-way left swing is shown either.",
+        "issues": "No glitches in objects or characters. The outside view is only scrolling neon blur, so the turn direction and the vehicle's heading cannot be judged.",
+        "matches_intent": false,
+        "violation": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c20",
+     "step": 2,
+     "kind": "failure",
+     "intent": "failure",
+     "mode": "hands_slip_off_wheel",
+     "title": "Hands Slip Off Wheel",
+     "prompt": "The elderly woman in the yellow coat smiles and speaks. The robot driver Marlowe lifts his gloved metal hands to turn the steering wheel, but they slip off the wet rim and the wheel spins back loosely without steering. Marlowe's arms jerk and hang in the air, and his glowing amber eyes stay fixed ahead. The camera stays still.",
+     "expected": "Marlowe's hands lose their grip on the steering wheel, the wheel spins freely, and the turn is never completed.",
+     "start": "/runs/164107-d277/S18.jpg",
+     "seed": 120,
+     "ctx_goal": "Ines says the line that frees him. Marlowe's hands turn the wheel and, outside, the destination sign rolls from ROUTE 9 to HOME as the bus swings off the avenue toward the bridge.",
+     "ctx_cons": [
+      "Sign flips from ROUTE 9 to HOME and stays HOME",
+      "Marlowe's hands have four fingers and a thumb"
+     ],
+     "ctx_beats": [
+      "Ines, smiling softly in her yellow coat and green scarf, speaks her freeing line.",
+      "Marlowe the robot driver's gloved hands turn the steering wheel to the right.",
+      "The camera tilts up quickly to the bus's exterior destination sign, which rolls from ROUTE 9 to HOME.",
+      "The bus swings off the rainy avenue toward the bridge, with the sign still reading HOME."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 17.3,
+       "caption": {
+        "video_style": "Cinematic sci-fi short film, one uninterrupted continuous shot, moody atmospheric tone with rain-soaked neon reflections.",
+        "lighting": "Cool blue and magenta neon glow from rain-streaked windows, warm amber from the robot's eyes, soft interior fill light on the woman's face.",
+        "perspective_view": "Medium shot from the rear passenger area, framing the woman in the left foreground and the robot driver in the right midground, both visible through the cabin interior.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Elderly woman",
+          "subject_attribute": "Elderly Black woman with short curly silver-white hair, round gold wire-frame glasses, mustard-yellow wool coat with visible button, thick olive-green knitted scarf wrapped around her neck, warm brown skin, seated in a dark leather seat."
+         },
+         {
+          "subject_id": "<|Subject2|>",
+          "display_name": "Robot driver Marlowe",
+          "subject_attribute": "Humanoid robot wearing a dark navy-blue driver uniform with a peaked cap bearing a small badge, a shield-shaped patch with the number 9 on the left shoulder, dark metal articulated hands with visible finger joints, two round glowing amber-orange eyes set in a smooth dark faceplate."
+         }
+        ],
+        "init_frame_visual_description": "Inside a dimly lit vehicle cabin during a rainstorm at night. An elderly woman with short curly silver-white hair, round gold wire-frame glasses, a mustard-yellow wool coat and a thick olive-green knitted scarf sits in the left foreground on a dark leather seat, her hands resting in her lap, a warm gentle smile on her face. To the right and slightly behind her, a humanoid robot driver in a dark navy uniform and peaked cap sits behind a large steering wheel, both dark metal hands gripping the rim. A shield-shaped patch with the number 9 is visible on the robot's left shoulder. Rain streaks down the side and rear windows, through which blurred neon signs in magenta, cyan and pink glow against a dark cityscape. The robot's two round amber eyes glow steadily forward. The cabin interior is dark with subtle reflections on the window glass.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "The elderly woman smiles and her lips move as she speaks, her expression animated and warm. Simultaneously, the robot driver lifts both gloved metal hands from the steering wheel rim and attempts to turn it, but the wet rim causes his hands to slip off. The steering wheel spins back loosely without steering. The robot's arms jerk upward and then hang motionless in the air, fingers slightly curled. His glowing amber eyes remain fixed straight ahead throughout. The camera stays completely still, holding the same framing from start to finish.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "static"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 1.5",
+            "action": "<|Subject1|> smiles warmly and her lips move as she speaks, head tilting slightly with natural expression."
+           },
+           {
+            "time_range_sec": "0.5 to 2",
+            "action": "<|Subject2|> lifts both dark metal hands from the steering wheel rim and grips it to turn, but his hands slip off the wet surface."
+           },
+           {
+            "time_range_sec": "2 to 3.5",
+            "action": "<|Subject2|>'s arms jerk upward as the steering wheel spins back loosely; his arms then hang motionless in the air with fingers slightly curled, amber eyes still fixed ahead."
+           },
+           {
+            "time_range_sec": "3.5 to 5",
+            "action": "<|Subject1|> continues speaking with a warm expression while <|Subject2|> remains still with arms raised and eyes glowing forward."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Cinematic, sharp detail on faces and hands, shallow depth of field on background neon, stable character rendering throughout motion.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/164107-d277/c20/v1/output.mp4",
+       "last_frame": "/runs/164107-d277/c20/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "scripted failure",
+          "item": "Marlowe's hands lose their grip on the steering wheel, the wheel spins freely, and the turn is never completed.",
+          "pass": false,
+          "note": "Hands are on the wheel at 0-1.7s. From 2.2s one hand drops to the lower edge of the frame, so some loss of grip is arguable. But the wheel stays in the same static position from 2.2s to 5.0s and never visibly spins freely. The turn is also never shown, since no sign rolls and no swing toward a bridge appears. The full scripted failure sequence is not clearly visible."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "hands_leave_wheel_no_turn",
+        "plausible": true,
+        "progress": 0.15,
+        "goal_reached": false,
+        "confidence": 0.6,
+        "key_moment_sec": 2.2,
+        "summary": "Ines talks and then smiles while Marlowe's hands leave or loosen on the wheel after about 2s, the wheel sits still, and no turn or ROUTE 9 to HOME sign change is visible.",
+        "issues": "Marlowe's hand positions shift between frames. The outside view shows only blurred neon, so the destination sign cannot be read.",
+        "matches_intent": false,
+        "violation": false
+       }
+      }
+     ]
+    }
+   ],
+   "chosen": "c11",
+   "action": "S18: Big hand turn, then sign outside (closest take, 3 of 6 checks)",
+   "brief": "Ines says the line that frees him. Marlowe's hands turn the wheel and, outside, the destination sign rolls from ROUTE 9 to HOME as the bus swings off the avenue toward the bridge.",
+   "qc": [
+    "Sign flips from ROUTE 9 to HOME and stays HOME",
+    "Marlowe's hands have four fingers and a thumb"
+   ],
+   "camera": "eye level on Ines, then up at the destination sign from the street, TILT_UP_QUICK, Ines centre-left, Marlowe's hands turning the wheel soft right; then exterior roll-sign top frame",
+   "n": 17,
+   "end": "/runs/164107-d277/S18_end.jpg",
+   "beats": [
+    "Ines, smiling softly in her yellow coat and green scarf, speaks her freeing line.",
+    "Marlowe the robot driver's gloved hands turn the steering wheel to the right.",
+    "The camera tilts up quickly to the bus's exterior destination sign, which rolls from ROUTE 9 to HOME.",
+    "The bus swings off the rainy avenue toward the bridge, with the sign still reading HOME."
+   ],
+   "partial": true,
+   "end_match": {
+    "match": 0.3,
+    "differences": [
+     "Framing: A is a close interior shot of the cabin ceiling, Ines and Marlowe; B is a wide exterior of the whole bus on the street",
+     "Bridge and avenue missing: B shows the bus swinging toward the lit bridge, while A shows only blurred neon through the windows",
+     "Marlowe's hands: B shows both hands on the steering wheel, while A shows only a partly visible arm at the lower right and no wheel",
+     "Ines's position and clothing: B shows her small in the windshield in a yellow coat, while A shows her large in the lower left in a green scarf with her head cropped at the bottom"
+    ],
+    "summary": "Both frames show Ines, Marlowe and the HOME sign in a rainy neon night, but the take ends on an interior close-up while the plan ends on a wide exterior shot of the bus heading toward the bridge."
+   },
+   "continuity": {
+    "ok": true,
+    "breaks": [],
+    "holds": [
+     "Marlowe in the same navy uniform and peaked cap, with a gray faceplate and glowing amber eyes",
+     "Rainy night, wet windows and pink and cyan neon outside",
+     "Same warm, dim bus interior with Marlowe at the driver's position"
+    ],
+    "summary": "No continuity break: the cut changes angle and framing, and Ines and the radio are each out of frame on one side, so nothing contradicts across the cut.",
+    "into": "S19",
+    "a": "/runs/164107-d277/c11/v1/last_frame.png",
+    "b": "/runs/164107-d277/S19.jpg"
+   },
+   "mining": false
+  },
+  {
+   "i": 3,
+   "shot_id": "S19",
+   "state": "/runs/164107-d277/S19.jpg",
+   "rollouts": [
+    {
+     "id": "c13",
+     "step": 3,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Balanced crackle then glow",
+     "prompt": "The beige DISPATCH radio on the dash crackles, its amber waveform flickering. Marlowe, the robot bus driver in the navy Route 9 uniform and cap, keeps both gloved hands on the steering wheel, turns its head slightly toward the radio, and its two round amber eyes brighten into a soft, playful glow. It then leans a little toward the radio as if answering, calm and unapologetic. The camera pushes in slowly toward the radio, with Marlowe in profile behind it.",
+     "expected": "The radio waveform flickers, then Marlowe turns toward it, its eyes glow a soft playful amber, and it leans slightly forward while the camera pushes in slowly.",
+     "start": "/runs/164107-d277/S19.jpg",
+     "seed": 113,
+     "ctx_goal": "The radio crackles. Marlowe, with a small, almost mischievous glow in its eyes, answers without apology.",
+     "ctx_cons": [
+      "Eyes soft amber with a playful glow, never menacing",
+      "Radio brass plate reads DISPATCH"
+     ],
+     "ctx_beats": [
+      "The DISPATCH radio crackles, its amber waveform flickering on the display.",
+      "Marlowe, the robot bus driver, turns its head slightly toward the radio.",
+      "Its amber eyes brighten into a soft, playful glow.",
+      "Marlowe leans a little toward the radio to answer, unapologetic, hands still on the wheel."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 17.9,
+       "caption": {
+        "video_style": "One continuous cinematic shot, stylized sci-fi realism with rain-soaked atmosphere and neon color.",
+        "lighting": "Warm amber interior glow from the radio and dashboard instruments, contrasted with cool blue and pink neon city light filtering through rain-streaked windows.",
+        "perspective_view": "Medium shot from the passenger side, radio in the left foreground and the driver visible in profile behind it.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "Robot bus driver with a dark metallic head, two round amber glowing eyes, navy blue uniform jacket bearing a gold Route 9 shield patch on the left shoulder, navy peaked cap with a small gold RTP badge, and dark leather gloves."
+         },
+         {
+          "subject_id": "<|Subject2|>",
+          "display_name": "DISPATCH radio",
+          "subject_attribute": "Beige vintage box-shaped radio with a circular speaker grille, a horizontal amber waveform display, a single tuning knob, and the word DISPATCH printed on its lower front panel."
+         }
+        ],
+        "init_frame_visual_description": "Inside a dimly lit vintage bus cabin at night, rain streams down the large side windows while blurred neon signs in pink, blue and teal glow outside. On the left foreground, a beige vintage radio sits on a dark teal metal dashboard shelf, its amber waveform display glowing steadily and the word DISPATCH visible on its lower front. To the right, a robot bus driver sits in a worn brown leather seat, both dark-gloved hands resting on a large black steering wheel. He wears a navy uniform jacket with a gold Route 9 shield patch on his left shoulder and a navy peaked cap with a small gold badge. His dark metallic head is turned slightly toward the camera, two round amber eyes glowing warmly. The cabin interior is aged metal and dark surfaces, lit by the radio's amber output and faint dashboard instrument glow.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "The radio's amber waveform flickers and pulses as if receiving a signal. Marlowe, seated with both gloved hands on the steering wheel, turns his head slightly toward the radio on his left. His two round amber eyes brighten into a warmer, more playful glow. He then leans his upper body a fraction toward the radio, as if responding calmly to the transmission. Throughout, the camera pushes in slowly toward the radio, keeping Marlowe in profile behind it, the rain-streaked windows and neon cityscape remaining visible in the background.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "dolly_forward"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 1.5",
+            "action": "<|Subject2|> amber waveform display flickers and pulses rhythmically, indicating an active signal."
+           },
+           {
+            "time_range_sec": "1.5 to 3",
+            "action": "<|Subject1|> turns his head slightly toward the radio while both gloved hands remain on the steering wheel, his two round amber eyes brightening into a warmer playful glow."
+           },
+           {
+            "time_range_sec": "3 to 5",
+            "action": "<|Subject1|> leans his upper body slightly toward the radio in a calm, deliberate gesture as if acknowledging the transmission."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Stylized cinematic sci-fi with rich material rendering, stable character form and smooth motion.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/164107-d277/c13/v1/output.mp4",
+       "last_frame": "/runs/164107-d277/c13/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "The DISPATCH radio crackles, its amber waveform flickering on the display.",
+          "pass": true,
+          "note": "The DISPATCH radio's amber waveform is visible throughout. It is a calm flat line with small blips at 0-3.3s and becomes a larger jagged, active waveform at 3.9-5.0s, which reads as crackling."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe, the robot bus driver, turns its head slightly toward the radio.",
+          "pass": true,
+          "note": "From 0s to 2.8s Marlowe's head rotates from facing the camera/window toward the radio on the left, and by 2.8-5.0s it is clearly turned toward the radio."
+         },
+         {
+          "kind": "beat",
+          "item": "Its amber eyes brighten into a soft, playful glow.",
+          "pass": false,
+          "note": "The eyes are amber throughout, but I see no clear brightening. Brightness looks about the same from 0s to 5.0s, and the glow is steady rather than getting playful."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe leans a little toward the radio to answer, unapologetic, hands still on the wheel.",
+          "pass": true,
+          "note": "From 2.8s to 5.0s Marlowe's torso and head lean forward toward the radio, and the hands stay on the wheel. The lean is visible, but nothing shows it speaking or answering."
+         },
+         {
+          "kind": "rule",
+          "item": "Eyes soft amber with a playful glow, never menacing",
+          "pass": true,
+          "note": "The eyes are soft amber circles. The expression is neutral and non-menacing, although the playfulness is mild."
+         },
+         {
+          "kind": "rule",
+          "item": "Radio brass plate reads DISPATCH",
+          "pass": true,
+          "note": "The brass plate reads DISPATCH in every frame."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "nominal",
+        "plausible": true,
+        "progress": 0.8,
+        "goal_reached": false,
+        "confidence": 0.6,
+        "key_moment_sec": 3.9,
+        "summary": "The radio waveform grows more active while the robot driver turns its head and leans toward the radio with both hands on the wheel, but no clear eye brightening or spoken answer appears.",
+        "issues": "The camera drifts slightly, and the radio shifts and scales a little between frames. No major glitches.",
+        "violation": false,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c14",
+     "step": 3,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Eye glow gets the emphasis",
+     "prompt": "The DISPATCH radio crackles, its amber waveform pulsing once. Marlowe, the robot bus driver in the Route 9 uniform, turns its head toward the radio. Its round amber eyes warm up and brighten slowly into a soft, mischievous but friendly glow, held for a moment. Marlowe then tilts its head and leans slightly toward the radio to answer, hands resting on the wheel. The camera drifts in slowly.",
+     "expected": "Most of the clip lingers on Marlowe's eyes warming into a soft amber glow before a small lean toward the radio, with a slow push-in.",
+     "start": "/runs/164107-d277/S19.jpg",
+     "seed": 114,
+     "ctx_goal": "The radio crackles. Marlowe, with a small, almost mischievous glow in its eyes, answers without apology.",
+     "ctx_cons": [
+      "Eyes soft amber with a playful glow, never menacing",
+      "Radio brass plate reads DISPATCH"
+     ],
+     "ctx_beats": [
+      "The DISPATCH radio crackles, its amber waveform flickering on the display.",
+      "Marlowe, the robot bus driver, turns its head slightly toward the radio.",
+      "Its amber eyes brighten into a soft, playful glow.",
+      "Marlowe leans a little toward the radio to answer, unapologetic, hands still on the wheel."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 17.6,
+       "caption": {
+        "video_style": "Cinematic sci-fi short, one continuous slow-drifting shot, rain-streaked night bus interior, warm amber and teal palette.",
+        "lighting": "Warm amber interior glow from the radio and dashboard, cool teal and magenta neon bleeding through rain-covered windows, soft reflections on metal and glass.",
+        "perspective_view": "Medium shot from the rear-right of the cabin, framing the driver seat, steering wheel, and the radio on the left console.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "Robot bus driver with dark metallic head, round amber glowing eyes, dark blue uniform with Route 9 shield patch on shoulder, peaked cap with RTP badge, black gloves."
+         }
+        ],
+        "init_frame_visual_description": "Inside a rain-streaked night bus cabin, a robot driver sits at the wheel facing forward, gloved hands resting on the dark steering wheel. To the left on a teal metal console sits a small beige vintage radio with a circular speaker grille, a glowing amber waveform display, and the word DISPATCH on its front panel. Rain runs down the large windows, through which blurred pink and teal neon city lights glow. The driver's round amber eyes are lit at a steady moderate brightness. The cabin interior is dark with warm amber reflections on metal surfaces and the driver's cap badge.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "The DISPATCH radio's amber waveform pulses once brightly. Marlowe turns its head left toward the radio, its round amber eyes warming and brightening slowly into a soft, mischievous but friendly glow, held briefly. Marlowe then tilts its head and leans slightly toward the radio to respond, hands remaining on the wheel. The camera drifts slowly forward throughout.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "dolly_forward"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 1",
+            "action": "<|Subject1|> turns its head left toward the radio on the console as the radio's amber waveform pulses once brightly."
+           },
+           {
+            "time_range_sec": "1 to 2.5",
+            "action": "<|Subject1|> holds its gaze on the radio while its round amber eyes warm and brighten slowly into a soft, mischievous but friendly glow."
+           },
+           {
+            "time_range_sec": "2.5 to 3.5",
+            "action": "<|Subject1|> holds the brightened friendly eye glow steady for a moment."
+           },
+           {
+            "time_range_sec": "3.5 to 5",
+            "action": "<|Subject1|> tilts its head and leans slightly toward the radio to respond, gloved hands resting on the steering wheel."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Cinematic, warm amber and teal night palette, soft rain-streaked glass reflections, stable robot form and face during motion.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/164107-d277/c14/v1/output.mp4",
+       "last_frame": "/runs/164107-d277/c14/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "The DISPATCH radio crackles, its amber waveform flickering on the display.",
+          "pass": true,
+          "note": "The DISPATCH radio's amber waveform is visibly flickering and changing from 0.0s to 5.0s."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe, the robot bus driver, turns its head slightly toward the radio.",
+          "pass": true,
+          "note": "Marlowe's head turns from facing forward and right (0s) to a profile facing left toward the radio by 4.4-5.0s."
+         },
+         {
+          "kind": "beat",
+          "item": "Its amber eyes brighten into a soft, playful glow.",
+          "pass": false,
+          "note": "The eyes stay about the same amber brightness throughout. At 4.4-5.0s one eye is partly hidden. No clear brightening into a playful glow."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe leans a little toward the radio to answer, unapologetic, hands still on the wheel.",
+          "pass": false,
+          "note": "The body shifts toward the radio and the camera pushes in, but at 5.0s one hand has come off the wheel and rests on the dashboard. The 'hands still on the wheel' condition is not met."
+         },
+         {
+          "kind": "rule",
+          "item": "Eyes soft amber with a playful glow, never menacing",
+          "pass": true,
+          "note": "The eyes are soft amber throughout and never look menacing, though the playful quality is subtle."
+         },
+         {
+          "kind": "rule",
+          "item": "Radio brass plate reads DISPATCH",
+          "pass": true,
+          "note": "The radio plate reads DISPATCH in every frame."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "partial_beats_hand_leaves_wheel",
+        "plausible": true,
+        "progress": 0.55,
+        "goal_reached": false,
+        "confidence": 0.6,
+        "key_moment_sec": 4.4,
+        "summary": "The radio's waveform flickers while Marlowe gradually turns its head and body toward the radio, but the eyes do not visibly brighten and one hand leaves the wheel by the end.",
+        "issues": "The camera drifts and pushes in, and the robot's pose changes noticeably. The right hand moves to the dash at the end, which looks slightly inconsistent.",
+        "violation": false,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c15",
+     "step": 3,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Quick snappy answer",
+     "prompt": "The DISPATCH radio on the dash crackles and its amber waveform jumps. Marlowe, the robot bus driver in the navy cap and Route 9 uniform, snaps its head toward the radio right away. Its amber eyes flare to a soft, playful glow, and it leans in toward the radio with a small, confident, unapologetic nod, gloved hands still on the wheel. The camera pushes in slowly.",
+     "expected": "A fast reaction: the waveform jumps, Marlowe turns quickly, its eyes glow a soft amber, and it leans in with a small nod while the camera pushes in slowly.",
+     "start": "/runs/164107-d277/S19.jpg",
+     "seed": 115,
+     "ctx_goal": "The radio crackles. Marlowe, with a small, almost mischievous glow in its eyes, answers without apology.",
+     "ctx_cons": [
+      "Eyes soft amber with a playful glow, never menacing",
+      "Radio brass plate reads DISPATCH"
+     ],
+     "ctx_beats": [
+      "The DISPATCH radio crackles, its amber waveform flickering on the display.",
+      "Marlowe, the robot bus driver, turns its head slightly toward the radio.",
+      "Its amber eyes brighten into a soft, playful glow.",
+      "Marlowe leans a little toward the radio to answer, unapologetic, hands still on the wheel."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 18.2,
+       "caption": {
+        "video_style": "Cinematic sci-fi short, one continuous shot, no cuts. Rainy neon-lit night bus interior with moody atmosphere.",
+        "lighting": "Warm amber interior glow from dashboard instruments and the radio's waveform display, contrasted with cool pink and cyan neon city lights bleeding through rain-streaked windows.",
+        "perspective_view": "Medium shot from the passenger side, framing the driver's upper body and the radio on the dash.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "Robot bus driver with dark metallic head, glowing amber eyes, navy peaked cap with badge, navy uniform jacket with Route 9 shield patch on left shoulder, black leather gloves."
+         },
+         {
+          "subject_id": "<|Subject2|>",
+          "display_name": "DISPATCH radio",
+          "subject_attribute": "Vintage cream-colored box radio with round speaker grille, amber waveform display panel, and the word DISPATCH printed on its front face."
+         }
+        ],
+        "init_frame_visual_description": "Inside a dimly lit vintage bus cab at night, rain streams down the large front and side windows. Through the glass, blurred neon signs glow in pink, cyan, and white. On the left side of the dark dashboard sits a cream-colored vintage radio with a round speaker grille and an amber waveform display reading DISPATCH. To the right, a robot driver sits in a worn leather seat, both black-gloved hands resting on the steering wheel. The robot wears a navy peaked cap with a small badge, a navy uniform jacket bearing a Route 9 shield patch on the left shoulder, and has a dark metallic head with two glowing amber eyes. Its head faces forward toward the windshield. Dashboard gauges emit a faint warm glow beneath the steering column.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "The DISPATCH radio's amber waveform display flickers and jumps with a crackling pulse. Immediately upon the signal, the robot driver snaps its head sharply to the left toward the radio, amber eyes flaring to a brighter, playful glow. It leans its upper body slightly toward the radio and gives a small, confident nod, gloved hands remaining on the steering wheel throughout. The camera pushes in slowly, tightening the frame on the driver and radio.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "dolly_forward"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 1",
+            "action": "<|Subject2|> amber waveform display flickers and jumps with a visible pulse."
+           },
+           {
+            "time_range_sec": "0.5 to 2",
+            "action": "<|Subject1|> snaps its head sharply to the left toward the radio, amber eyes brightening to a playful glow."
+           },
+           {
+            "time_range_sec": "2 to 4",
+            "action": "<|Subject1|> leans its upper body slightly toward the radio and gives a small confident nod, both gloved hands remaining on the steering wheel."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Cinematic, sharp detail on subject faces and materials, shallow depth of field on background neon.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/164107-d277/c15/v1/output.mp4",
+       "last_frame": "/runs/164107-d277/c15/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "The DISPATCH radio crackles, its amber waveform flickering on the display.",
+          "pass": true,
+          "note": "The DISPATCH radio's amber waveform visibly flickers and changes shape from 0s to 5s, with a larger crackle spike pattern around 1.7s and 3.3-5.0s."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe, the robot bus driver, turns its head slightly toward the radio.",
+          "pass": true,
+          "note": "The head turns from facing the camera at 0s to a profile facing the radio by 4.4-5.0s."
+         },
+         {
+          "kind": "beat",
+          "item": "Its amber eyes brighten into a soft, playful glow.",
+          "pass": false,
+          "note": "The eyes are amber/orange but get dimmer as the head turns. At 1.7-2.8s they look brighter with blue-white centers, but by 4.4-5.0s only one dim eye is visible. There is no clear sustained soft playful glow."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe leans a little toward the radio to answer, unapologetic, hands still on the wheel.",
+          "pass": true,
+          "note": "The robot's torso and head shift toward the radio and the radio appears larger, with the hands staying on the wheel throughout. The lean is subtle, and part of it looks like camera movement."
+         },
+         {
+          "kind": "rule",
+          "item": "Eyes soft amber with a playful glow, never menacing",
+          "pass": false,
+          "note": "The eyes are amber at 0-0.6s, but they take on a blue-white tint at 1.7-3.3s and the face is dark and blank at 1.1s. The glow reads as neutral or slightly eerie rather than clearly playful."
+         },
+         {
+          "kind": "rule",
+          "item": "Radio brass plate reads DISPATCH",
+          "pass": true,
+          "note": "The plate reads DISPATCH in every frame."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "partial_beats_eye_glow_weak",
+        "plausible": true,
+        "progress": 0.6,
+        "goal_reached": false,
+        "confidence": 0.6,
+        "key_moment_sec": 3.3,
+        "summary": "The radio crackles and Marlowe turns toward it with hands on the wheel, but its eyes dim and shift color instead of brightening into a playful amber glow.",
+        "issues": "The eye color shifts to blue-white and then dims. The eyes vanish at 1.1s, and the head briefly looks like a blank face. The camera framing drifts.",
+        "violation": true,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c16",
+     "step": 3,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Eyes brighten first, then lean",
+     "prompt": "The camera drifts in slowly toward the DISPATCH radio. The amber waveform on the radio flickers and jumps. Marlowe, the robot bus driver in the blue RTP cap, keeps its head in profile and both gloved hands on the steering wheel. Its two round amber eyes swell from a dim glow to a clearly brighter, warm, soft amber, like a sly little grin. Then Marlowe tilts its head and shoulders a few degrees toward the radio and holds still. The eyes stay warm amber, with no white or blue tint.",
+     "expected": "The radio waveform flickers, Marlowe's amber eyes visibly brighten to a warm soft glow, then it leans slightly toward the radio with both hands on the wheel as the camera pushes in.",
+     "start": "/runs/164107-d277/S19.jpg",
+     "seed": 116,
+     "ctx_goal": "The radio crackles. Marlowe, with a small, almost mischievous glow in its eyes, answers without apology.",
+     "ctx_cons": [
+      "Eyes soft amber with a playful glow, never menacing",
+      "Radio brass plate reads DISPATCH"
+     ],
+     "ctx_beats": [
+      "The DISPATCH radio crackles, its amber waveform flickering on the display.",
+      "Marlowe, the robot bus driver, turns its head slightly toward the radio.",
+      "Its amber eyes brighten into a soft, playful glow.",
+      "Marlowe leans a little toward the radio to answer, unapologetic, hands still on the wheel."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 17.2,
+       "caption": {
+        "video_style": "Cinematic sci-fi short, one continuous slow dolly-in shot with no cuts. Rainy night mood, warm interior glow against cool neon exterior.",
+        "lighting": "Warm amber interior light from the radio and dashboard instruments, cool blue and magenta neon city glow through rain-streaked windows, soft reflections on wet metal surfaces.",
+        "perspective_view": "Medium shot from slightly behind and left of the driver, framing the DISPATCH radio on the left console and Marlowe in profile on the right, camera slowly pushing forward throughout.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "Robot bus driver with dark metallic head, two round amber eyes, dark blue RTP cap with gold badge, dark blue uniform jacket with ROUTE 9 shield patch on left shoulder, black leather gloves, seated at steering wheel."
+         }
+        ],
+        "init_frame_visual_description": "Inside a dimly lit vintage bus cabin at night. On the left, a small beige retro radio sits on a dark teal metal console, its front panel showing a glowing amber waveform display and the word DISPATCH below a round speaker grille. To the right, Marlowe the robot driver sits in a worn leather seat, head in right-facing profile, both black-gloved hands resting on a large dark steering wheel. Its dark metallic head wears a navy blue cap with a small gold RTP badge. Two round amber eyes glow at a dim warm level. Rain streams down the large windows behind, revealing blurred pink, blue and white neon city signs outside. Dashboard gauges emit faint warm light below the windshield.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "The camera begins a slow steady dolly forward toward the DISPATCH radio and Marlowe. The amber waveform on the radio display flickers and jumps in amplitude. Simultaneously, Marlowe's two round amber eyes gradually swell from their dim glow to a noticeably brighter, warm soft amber, radiating a sly warmth. Around the three-second mark, Marlowe tilts its head and shoulders a few degrees toward the radio on its left, then holds still. The eyes remain warm amber throughout with no white or blue tint. The camera continues its gentle forward push until the end of the shot.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "dolly_forward"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 5",
+            "action": "<|Subject1|> keeps both gloved hands on the steering wheel, head in profile, eyes glowing dim amber at start."
+           },
+           {
+            "time_range_sec": "0 to 3",
+            "action": "<|Subject1|>'s amber eyes gradually brighten from dim to clearly brighter warm soft amber."
+           },
+           {
+            "time_range_sec": "3 to 4",
+            "action": "<|Subject1|> tilts head and shoulders a few degrees toward the radio, then holds still."
+           },
+           {
+            "time_range_sec": "0 to 5",
+            "action": "<|Subject1|>'s amber eyes remain warm amber throughout with no white or blue tint shift."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Sharp cinematic detail, stable robot form and facial features throughout motion, warm interior tones with cool exterior contrast.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/164107-d277/c16/v1/output.mp4",
+       "last_frame": "/runs/164107-d277/c16/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "The DISPATCH radio crackles, its amber waveform flickering on the display.",
+          "pass": true,
+          "note": "The amber waveform on the DISPATCH radio display is visible in every frame. It changes shape and brightens from about 2.8s to 3.9s, which reads as crackling."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe, the robot bus driver, turns its head slightly toward the radio.",
+          "pass": true,
+          "note": "From 0s to 5.0s Marlowe's head rotates from facing the viewer to facing left, toward the radio. In the last frames it is clearly in profile toward the radio."
+         },
+         {
+          "kind": "beat",
+          "item": "Its amber eyes brighten into a soft, playful glow.",
+          "pass": true,
+          "note": "The eyes are small and dim at 0-1.7s. They brighten into a larger, glowing amber at 2.8-3.3s. They dim again to one visible eye by 4.4s, but the brightening is shown."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe leans a little toward the radio to answer, unapologetic, hands still on the wheel.",
+          "pass": true,
+          "note": "Over 2.2-5.0s the torso and head shift forward and toward the radio. Both hands stay on the wheel throughout. The lean is slight and there is no clear speaking motion, but the beat is satisfied."
+         },
+         {
+          "kind": "rule",
+          "item": "Eyes soft amber with a playful glow, never menacing",
+          "pass": true,
+          "note": "The eyes are soft amber, glowing and warm. They are not red or harsh. The expression is neutral to playful and never menacing."
+         },
+         {
+          "kind": "rule",
+          "item": "Radio brass plate reads DISPATCH",
+          "pass": true,
+          "note": "The plate reads DISPATCH in all frames."
+         }
+        ],
+        "outcome": "success",
+        "observed_mode": "nominal",
+        "plausible": true,
+        "progress": 0.9,
+        "goal_reached": true,
+        "confidence": 0.75,
+        "key_moment_sec": 3.3,
+        "summary": "The radio's amber waveform flickers while Marlowe turns its head toward the radio, its amber eyes brighten, and it leans slightly toward the radio with both hands on the wheel.",
+        "issues": "Minor: the robot's visible eye count changes with head angle, and the camera drifts slightly. There is no visible speech motion.",
+        "violation": false,
+        "matches_intent": true
+       }
+      }
+     ]
+    },
+    {
+     "id": "c17",
+     "step": 3,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Small lean, sustained warm glow",
+     "prompt": "The camera pushes in slowly on the DISPATCH radio. The radio's amber waveform pulses twice. Marlowe, the robot driver in the blue uniform and cap, sits in profile with both gloved hands gripping the wheel. It gives a small, smug lean toward the radio, with its head dipping slightly. As it leans, its round amber eyes glow brighter and stay brightly lit, warm and friendly, until the end of the clip. Its hands never leave the wheel.",
+     "expected": "A small head-and-torso lean toward the radio, eyes noticeably brighter warm amber and staying lit, hands on the wheel, slow push-in.",
+     "start": "/runs/164107-d277/S19.jpg",
+     "seed": 117,
+     "ctx_goal": "The radio crackles. Marlowe, with a small, almost mischievous glow in its eyes, answers without apology.",
+     "ctx_cons": [
+      "Eyes soft amber with a playful glow, never menacing",
+      "Radio brass plate reads DISPATCH"
+     ],
+     "ctx_beats": [
+      "The DISPATCH radio crackles, its amber waveform flickering on the display.",
+      "Marlowe, the robot bus driver, turns its head slightly toward the radio.",
+      "Its amber eyes brighten into a soft, playful glow.",
+      "Marlowe leans a little toward the radio to answer, unapologetic, hands still on the wheel."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 17.5,
+       "caption": {
+        "video_style": "Cinematic sci-fi short, one continuous shot, no cuts, with a slow deliberate camera push.",
+        "lighting": "Warm amber interior glow from the radio and dashboard, contrasted with cool blue and pink neon city light filtering through rain-streaked windows.",
+        "perspective_view": "Medium shot from the passenger side, framing the DISPATCH radio on the left and the robot driver in profile on the right.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "DISPATCH radio",
+          "subject_attribute": "Vintage beige box radio with a circular speaker grille, an amber glowing waveform display, and the word DISPATCH printed on its lower front panel."
+         },
+         {
+          "subject_id": "<|Subject2|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "Robot driver with a dark metallic face, two round amber glowing eyes, a dark blue uniform jacket with a ROUTE 9 shield patch on the left shoulder, a matching dark blue cap with an RTP badge, and black leather gloves."
+         }
+        ],
+        "init_frame_visual_description": "Inside a dimly lit vintage bus cabin at night, rain streams down the large side windows revealing blurred neon city signs in pink and blue. On the left, a beige vintage radio labeled DISPATCH sits on a dark teal metal cabinet, its amber waveform display glowing steadily. To the right, Marlowe the robot driver sits in profile facing left toward the radio, both black-gloved hands gripping the large steering wheel. Warm amber light from the radio illuminates the left side of the scene while cool neon light filters through the wet windows behind.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "The camera slowly pushes in toward the DISPATCH radio. The radio's amber waveform pulses twice in a rhythmic beat. Marlowe leans slightly toward the radio with a small smug tilt, its head dipping a fraction. As it leans, its round amber eyes brighten noticeably and remain brightly lit, warm and steady, through the end of the clip. Both gloved hands stay on the steering wheel throughout.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "dolly_forward"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 2.5",
+            "action": "<|Subject1|> amber waveform display pulses twice in a rhythmic beat."
+           },
+           {
+            "time_range_sec": "1 to 5",
+            "action": "<|Subject2|> leans slightly toward the radio with a small smug tilt, head dipping a fraction, while its round amber eyes brighten and remain brightly lit through the end."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Cinematic, sharp detail with warm-cool color contrast and atmospheric rain.",
+         "text_logos_overlays": "DISPATCH text on the radio front panel, ROUTE 9 patch on the shoulder, RTP badge on the cap.",
+         "artifacts": null
+        }
+       },
+       "video": "/runs/164107-d277/c17/v1/output.mp4",
+       "last_frame": "/runs/164107-d277/c17/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "The DISPATCH radio crackles, its amber waveform flickering on the display.",
+          "pass": true,
+          "note": "The DISPATCH radio's amber waveform is visible throughout and changes shape between frames (t=0 to 5.0s), which reads as flickering. The crackle itself can't be heard."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe, the robot bus driver, turns its head slightly toward the radio.",
+          "pass": true,
+          "note": "From t=0 to 5.0s the head turns from facing mostly forward to angled toward the radio side, with the face rotating left."
+         },
+         {
+          "kind": "beat",
+          "item": "Its amber eyes brighten into a soft, playful glow.",
+          "pass": false,
+          "note": "The eyes are amber and glow the whole time, but no clear brightening is visible. Brightness looks roughly constant, with only a slight increase at t=1.7-2.2s."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe leans a little toward the radio to answer, unapologetic, hands still on the wheel.",
+          "pass": true,
+          "note": "The torso and head lean forward and left toward the radio from t=2.2s to 5.0s, and both hands stay on the wheel."
+         },
+         {
+          "kind": "rule",
+          "item": "Eyes soft amber with a playful glow, never menacing",
+          "pass": true,
+          "note": "The eyes are soft amber circles with a warm glow and don't look menacing. A playful tone is only weakly conveyed, since the expression is fixed."
+         },
+         {
+          "kind": "rule",
+          "item": "Radio brass plate reads DISPATCH",
+          "pass": true,
+          "note": "The plate reads DISPATCH in every frame."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "nominal",
+        "plausible": true,
+        "progress": 0.8,
+        "goal_reached": true,
+        "confidence": 0.6,
+        "key_moment_sec": 3.3,
+        "summary": "Marlowe turns and leans toward the DISPATCH radio while the amber waveform flickers and its hands stay on the wheel, but no distinct eye brightening or answer is shown.",
+        "issues": "Minor: the radio drifts and scales slightly across frames, and the camera pushes in, so the radio's position and size change slightly. The cap badge text also wobbles.",
+        "violation": false,
+        "matches_intent": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "c18",
+     "step": 3,
+     "kind": "candidate",
+     "intent": "success",
+     "mode": "nominal",
+     "title": "Radio crackle, playful eye flare",
+     "prompt": "The camera stays at eye level on the radio and drifts in slowly. The DISPATCH radio's orange waveform spikes and wobbles as it crackles. In the background, Marlowe the robot driver glances toward the radio without moving its hands from the wheel. Its amber eyes flare up once to a bright, soft, playful glow, dim slightly, then brighten again, like a quiet wink. Marlowe gives one small, confident nod at the radio and settles back, still in profile.",
+     "expected": "Radio waveform spikes, Marlowe's amber eyes visibly flare brighter in a playful pulse, then it gives a small nod toward the radio with hands on the wheel.",
+     "start": "/runs/164107-d277/S19.jpg",
+     "seed": 118,
+     "ctx_goal": "The radio crackles. Marlowe, with a small, almost mischievous glow in its eyes, answers without apology.",
+     "ctx_cons": [
+      "Eyes soft amber with a playful glow, never menacing",
+      "Radio brass plate reads DISPATCH"
+     ],
+     "ctx_beats": [
+      "The DISPATCH radio crackles, its amber waveform flickering on the display.",
+      "Marlowe, the robot bus driver, turns its head slightly toward the radio.",
+      "Its amber eyes brighten into a soft, playful glow.",
+      "Marlowe leans a little toward the radio to answer, unapologetic, hands still on the wheel."
+     ],
+     "versions": [
+      {
+       "v": 1,
+       "status": "done",
+       "source": "prompt",
+       "gen_seconds": 17.3,
+       "caption": {
+        "video_style": "Cinematic sci-fi short, one continuous slow-dolly shot with no cuts, rain-streaked nighttime atmosphere.",
+        "lighting": "Warm amber interior glow from the radio and dashboard, cool blue-teal neon seeping through rain-covered windows, pink and cyan city bokeh outside.",
+        "perspective_view": "Eye-level medium shot from the radio's position, slowly drifting forward toward the driver.",
+        "subjects_lifecycle": [
+         {
+          "subject_id": "<|Subject1|>",
+          "display_name": "DISPATCH Radio",
+          "subject_attribute": "Small vintage beige box radio with circular speaker grille, orange waveform display panel, and the word DISPATCH printed on its front face."
+         },
+         {
+          "subject_id": "<|Subject2|>",
+          "display_name": "Marlowe",
+          "subject_attribute": "Humanoid robot driver in dark navy uniform jacket with a ROUTE 9 shield patch on the left shoulder, dark peaked cap with a small badge, round amber glowing eyes behind a dark visor, black gloves, seated in profile facing left toward the steering wheel."
+         }
+        ],
+        "init_frame_visual_description": "Inside a dimly lit vintage bus cabin at night, rain streams down the large side windows revealing blurred pink and cyan neon city lights outside. On the left foreground, a small beige vintage radio sits on a dark teal metal console shelf; its circular speaker grille and orange waveform display glow warmly, with the word DISPATCH printed on its front face. In the right midground, Marlowe the robot driver sits in profile facing left, both black-gloved hands resting on the large steering wheel. Marlowe wears a dark navy uniform jacket with a ROUTE 9 shield patch on the left shoulder and a dark peaked cap with a small badge. Round amber eyes glow steadily behind a dark visor. Warm amber light from the radio and dashboard illuminates the near side of Marlowe's face and uniform, while cool blue-teal neon from outside rims the far side. The cabin interior is aged metal and worn surfaces.",
+        "events": [
+         {
+          "event_index": 0,
+          "time_range_sec": "0 to 5",
+          "event_description": "The camera begins at eye level near the radio and drifts slowly forward. The radio's orange waveform display spikes upward and wobbles with a crackling rhythm. Marlowe, hands remaining on the wheel, shifts its gaze toward the radio. Its amber eyes flare once to a bright soft playful glow, dim slightly, then brighten again like a quiet wink. Marlowe gives one small confident nod toward the radio and settles back into profile, still seated with hands on the wheel.",
+          "camera_motion": [
+           {
+            "time_range_sec": "0 to 5",
+            "camera_motion": [
+             "dolly_forward"
+            ]
+           }
+          ],
+          "contained_actions": [
+           {
+            "time_range_sec": "0 to 1.5",
+            "action": "<|Subject1|> orange waveform display spikes upward and wobbles with a crackling rhythm."
+           },
+           {
+            "time_range_sec": "0.5 to 2",
+            "action": "<|Subject2|> shifts its gaze toward the radio while both hands remain on the steering wheel."
+           },
+           {
+            "time_range_sec": "2 to 3.5",
+            "action": "<|Subject2|> amber eyes flare once to a bright soft playful glow, dim slightly, then brighten again like a quiet wink."
+           },
+           {
+            "time_range_sec": "3.5 to 5",
+            "action": "<|Subject2|> gives one small confident nod toward the radio and settles back into profile with hands still on the wheel."
+           }
+          ]
+         }
+        ],
+        "quality": {
+         "video_quality": "Cinematic, shallow depth of field, stable forms, natural motion blur on rain streaks.",
+         "text_logos_overlays": null,
+         "artifacts": null
+        }
+       },
+       "video": "/runs/164107-d277/c18/v1/output.mp4",
+       "last_frame": "/runs/164107-d277/c18/v1/last_frame.png",
+       "verdict": {
+        "checks": [
+         {
+          "kind": "beat",
+          "item": "The DISPATCH radio crackles, its amber waveform flickering on the display.",
+          "pass": true,
+          "note": "The DISPATCH radio's amber waveform is lit and its shape changes between frames (0.0s to 5.0s). The amplitude grows around 2.8-3.9s, which reads as crackling. There is no audio, so the evidence is visual only."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe, the robot bus driver, turns its head slightly toward the radio.",
+          "pass": false,
+          "note": "Marlowe's head turns away from the camera and toward the window or the right side of the frame, not toward the radio. By 4.4-5.0s the face is in near-profile, looking away from the radio. The head moves, but not toward the radio."
+         },
+         {
+          "kind": "beat",
+          "item": "Its amber eyes brighten into a soft, playful glow.",
+          "pass": false,
+          "note": "The eyes stay amber but do not visibly brighten. By 3.3-5.0s one eye is hidden by the turn and the other is dimmer, so there is no clear brightening into a playful glow."
+         },
+         {
+          "kind": "beat",
+          "item": "Marlowe leans a little toward the radio to answer, unapologetic, hands still on the wheel.",
+          "pass": false,
+          "note": "Marlowe does not lean toward the radio. The torso stays against the seat and the head rotates away. The hands stay on the wheel."
+         },
+         {
+          "kind": "rule",
+          "item": "Eyes soft amber with a playful glow, never menacing",
+          "pass": true,
+          "note": "The eyes are soft amber throughout and never look menacing. The playful quality is only weakly shown."
+         },
+         {
+          "kind": "rule",
+          "item": "Radio brass plate reads DISPATCH",
+          "pass": true,
+          "note": "The plate reads DISPATCH in every frame."
+         }
+        ],
+        "outcome": "failure",
+        "observed_mode": "head_turns_away_from_radio",
+        "plausible": true,
+        "progress": 0.3,
+        "goal_reached": false,
+        "confidence": 0.8,
+        "key_moment_sec": 3.9,
+        "summary": "The radio's amber waveform pulses, but Marlowe turns its head away from the radio, does not lean toward it, and its eye glow does not visibly brighten, so there is no answer to the radio.",
+        "issues": "The camera drifts and the robot's head shifts in shape between frames, but there is no major glitch.",
+        "violation": false,
+        "matches_intent": false
+       }
+      }
+     ]
+    }
+   ],
+   "chosen": "c16",
+   "action": "S19: Eyes brighten first, then lean",
+   "brief": "The radio crackles. Marlowe, with a small, almost mischievous glow in its eyes, answers without apology.",
+   "qc": [
+    "Eyes soft amber with a playful glow, never menacing",
+    "Radio brass plate reads DISPATCH"
+   ],
+   "camera": "eye level on the dash radio, Marlowe in profile behind, PUSH_IN_SLOW, radio foreground left, Marlowe in profile background right, windshield neon behind",
+   "n": 18,
+   "end": null,
+   "beats": [
+    "The DISPATCH radio crackles, its amber waveform flickering on the display.",
+    "Marlowe, the robot bus driver, turns its head slightly toward the radio.",
+    "Its amber eyes brighten into a soft, playful glow.",
+    "Marlowe leans a little toward the radio to answer, unapologetic, hands still on the wheel."
+   ],
+   "partial": false
+  }
+ ],
+ "generations": 20,
+ "n_sc": 20,
+ "plan_video": "/runs/164107-d277/plan.mp4?t=1797209091"
+}
